@@ -1,0 +1,1746 @@
+{
+  "id": "labels",
+  "index": 3,
+  "title": "说明书与类似药物：功能与机制检索",
+  "ok": true,
+  "data": {
+    "label": {
+      "source": "DailyMed SPL XML",
+      "spl_setid": "4c2a1403-3862-1efd-0a91-444989222b37",
+      "spl_title": "DURLAZA (ACETYLSALICYLIC ACID) CAPSULE, EXTENDED RELEASE [NEW HAVEN PHARMACEUTICALS, INC.]",
+      "spl_date": "2015-10-15",
+      "spl_version": 6,
+      "spl_url": "https://dailymed.nlm.nih.gov/dailymed/services/drug.cfm?setid=4c2a1403-3862-1efd-0a91-444989222b37",
+      "xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/4c2a1403-3862-1efd-0a91-444989222b37.xml",
+      "doc_type": "HUMAN PRESCRIPTION DRUG LABEL",
+      "active_ingredients": [
+        "ASPIRIN"
+      ],
+      "single_ingredient": true,
+      "selection_score": 217,
+      "sections": {
+        "indications": [
+          "DURLAZA is indicated to:\n• Reduce the risk of death and myocardial infarction (MI) in patients with chronic coronary artery disease, such as patients with a history of MI or unstable angina pectoris or with chronic stable angina\n• Reduce the risk of death and recurrent stroke in patients who have had an ischemic stroke or transient ischemic attack\nLimitation of Use: Use immediate-release aspirin, not DURLAZA in situations where a rapid onset of action is required (such as acute treatment of myocardial infarction or before percutaneous coronary intervention)."
+        ],
+        "dosage_and_administration": [
+          "The recommended dose of DURLAZA is one capsule (162.5 mg) once daily.  Take the capsules with a full glass of water at the same time each day.\nSwallow DURLAZA capsules whole. Do not cut, crush or chew capsules.\nDo not take DURLAZA 2 hours before or 1 hour after consuming alcohol [see Warnings and Precautions (5)]."
+        ],
+        "contraindications": [
+          "DURLAZA is contraindicated:\n• In patients with a hypersensitivity to nonsteroidal anti-inflammatory drugs (NSAIDs).\n• In patients with the syndrome of asthma, rhinitis, and nasal polyps.  DURLAZA may cause severe urticaria, angioedema, or bronchospasm."
+        ],
+        "warnings": [
+          "DURLAZA increases the risk of bleeding. Risk factors for bleeding include the use of other drugs that increase the risk of bleeding (e.g., anticoagulants, antiplatelet agents, and chronic use of NSAIDs) [see Drug Interactions (7)].\nDURLAZA may cause gastric ulceration and bleeding. Avoid DURLAZA in patients with active peptic ulcer disease.\nDURLAZA can cause fetal harm when administered to a pregnant woman. Maternal aspirin use during later stages of pregnancy may cause low birth weight, increased incidence for intracranial hemorrhage in premature infants, stillbirths and neonatal death.  Because NSAIDs may cause premature closure of the fetal ductus arteriosus, avoid DURLAZA in the third trimester of pregnancy [see Use in Specific Populations (8.1)]."
+        ],
+        "adverse_reactions": [
+          "The following is a list of adverse reactions that have been reported in the literature for products containing low dose aspirin [see Warnings and Precautions (5)].\nCentral Nervous System:  Agitation, cerebral edema, coma, confusion, dizziness, headache, lethargy, seizures.\nFluid and Electrolyte:  Hyperkalemia, metabolic acidosis, respiratory alkalosis.\nGastrointestinal:  Dyspepsia, hepatic enzyme elevation, hepatitis, Reye's Syndrome.\nRenal:  Interstitial nephritis, papillary necrosis, proteinuria, renal insufficiency and failure."
+        ],
+        "drug_interactions": [
+          "Alcohol:\n  Do not take DURLAZA 2 hours before or 1 hour after consuming alcohol. Alcohol can interfere with the controlled release properties of DURLAZA.\nRenin-angiotensin system (RAS) inhibitors:\nIn patients who are elderly, volume-depleted (including those on diuretic therapy), or who have compromised renal function, coadministration of NSAIDs, including DURLAZA, with RAS inhibitors may result in deterioration of renal function, including possible acute renal failure. These effects are usually reversible. Monitor renal function periodically in patients receiving RAS inhibitors and DURLAZA.\nNSAIDs, including DURLAZA may attenuate the antihypertensive effects of RAS inhibitors.\nAnticoagulant and antiplatelets:\nIncreased risk of bleeding\nAnticonvulsants:\n  Salicylate can displace protein-bound phenytoin and valproic acid, leading to a decrease in the total concentration of phenytoin and an increase in serum valproic acid levels.\nMethotrexate:  Salicylate can inhibit renal clearance of methotrexate, leading to bone marrow toxicity, especially in the elderly or renal impaired.\nNonsteroidal Anti-inflammatory Drugs (NSAIDs):\n  The concurrent use of DURLAZA with other NSAIDs increases the risk of bleeding and may result in renal impairment.\nIbuprofen can interfere with the anti-platelet effect of low dose aspirin.  Patients who use DURLAZA and take a single dose of ibuprofen 400 mg should dose the ibuprofen at least 2-4 hours or longer after ingestion of DURLAZA. Wait 8 hours after ibuprofen dosing, before giving aspirin, to avoid significant interference.\nNonselective NSAIDs may interfere with the antiplatelet effect of low-dose aspirin."
+        ],
+        "clinical_pharmacology": [
+          "Aspirin [acetylsalicylic acid (ASA)] inhibits prostaglandin synthesis resulting in inhibition of platelet aggregation for their lifespan of about 7-10 days.  The acetyl group of aspirin binds with a serine residue of cyclooxygenase-1 (COX-1), resulting in irreversible inactivation of the enzyme. Inhibition of COX-1 prevents conversion of arachidonic acid to thromboxane A2 (TXA2), which is a potent agonist of platelet aggregation.\nThe dose-response relationship for DURLAZA and immediate release (IR) aspirin towards COX-1 inhibition was characterized by examining the inhibition of serum TXB2 and urine 11-dehydro-TXB2 at 24 h following a single dose. Doses over the range of 20 mg to 325 mg for DURLAZA and 5 mg to 81 mg for IR aspirin respectively were studied. Half-maximal inhibition of serum TXB2 and urine 11-dehydro-TXB2 occurred with doses of DURLAZA (ID50) about 2-fold the dose of immediate release (IR) aspirin. Based on this relationship, the pharmacodynamic effect of DURLAZA 162.5 mg is similar to that attained with IR aspirin 81 mg.  The mean inhibition of serum TXB2 following DURLAZA (82%) is lower when compared to IR aspirin 81 mg (93%) following the first dose. However, upon repeat administration, near maximal inhibition of serum TXB2 is achieved, similar to what is achieved following repeated daily doses of IR aspirin.\nFollowing oral administration, DURLAZA exhibits extended release of aspirin from the encapsulated microparticles, thereby prolonging the absorption of aspirin across the GI tract compared to IR aspirin (Figure 1).  Once absorbed, aspirin is metabolized, distributed, and excreted in a manner similar to that of aspirin absorbed from IR dosage forms.\nAbsorption:  Following administration of DURLAZA, the time to reach peak plasma concentration of aspirin is slightly longer compared to following IR aspirin dosage form. Median Tmax for DURLAZA is about 2 h when compared to 1 h following IR aspirin (see Figure 1). The mean Cmax for DURLAZA is approxi"
+        ],
+        "mechanism_of_action": [
+          "Aspirin [acetylsalicylic acid (ASA)] inhibits prostaglandin synthesis resulting in inhibition of platelet aggregation for their lifespan of about 7-10 days.  The acetyl group of aspirin binds with a serine residue of cyclooxygenase-1 (COX-1), resulting in irreversible inactivation of the enzyme. Inhibition of COX-1 prevents conversion of arachidonic acid to thromboxane A2 (TXA2), which is a potent agonist of platelet aggregation."
+        ]
+      },
+      "section_titles": {
+        "indications": "1 INDICATIONS AND USAGE",
+        "dosage_and_administration": "2 DOSAGE AND ADMINISTRATION",
+        "contraindications": "4 CONTRAINDICATIONS",
+        "warnings": "5 WARNINGS AND PRECAUTIONS",
+        "adverse_reactions": "6 ADVERSE REACTIONS",
+        "drug_interactions": "7 DRUG INTERACTIONS",
+        "clinical_pharmacology": "12 CLINICAL PHARMACOLOGY",
+        "mechanism_of_action": "12.1 Mechanism of Action"
+      },
+      "sections_available": [
+        "adverse_reactions",
+        "clinical_pharmacology",
+        "contraindications",
+        "dosage_and_administration",
+        "drug_interactions",
+        "indications",
+        "mechanism_of_action",
+        "warnings"
+      ],
+      "sections_unavailable": [
+        "boxed_warning"
+      ],
+      "sections_scanned": 36,
+      "section_inventory": [
+        {
+          "code": "48780-1",
+          "title": "",
+          "level": 0,
+          "chars": 0,
+          "text_from_children": false
+        },
+        {
+          "code": "34067-9",
+          "title": "1 INDICATIONS AND USAGE",
+          "level": 0,
+          "chars": 564,
+          "text_from_children": false
+        },
+        {
+          "code": "34068-7",
+          "title": "2 DOSAGE AND ADMINISTRATION",
+          "level": 0,
+          "chars": 315,
+          "text_from_children": false
+        },
+        {
+          "code": "43678-2",
+          "title": "3 DOSAGE FORMS AND STRENGTHS",
+          "level": 0,
+          "chars": 131,
+          "text_from_children": false
+        },
+        {
+          "code": "34070-3",
+          "title": "4 CONTRAINDICATIONS",
+          "level": 0,
+          "chars": 252,
+          "text_from_children": false
+        },
+        {
+          "code": "43685-7",
+          "title": "5 WARNINGS AND PRECAUTIONS",
+          "level": 0,
+          "chars": 761,
+          "text_from_children": true
+        },
+        {
+          "code": "42229-5",
+          "title": "5.1 Risk of Bleeding",
+          "level": 1,
+          "chars": 231,
+          "text_from_children": false
+        },
+        {
+          "code": "42229-5",
+          "title": "5.2 Peptic Ulcer Disease",
+          "level": 1,
+          "chars": 110,
+          "text_from_children": false
+        },
+        {
+          "code": "42229-5",
+          "title": "5.3 Fetal Toxicity",
+          "level": 1,
+          "chars": 418,
+          "text_from_children": false
+        },
+        {
+          "code": "34084-4",
+          "title": "6 ADVERSE REACTIONS",
+          "level": 0,
+          "chars": 536,
+          "text_from_children": true
+        },
+        {
+          "code": "34075-2",
+          "title": "6.1 Clinical Trials Experience",
+          "level": 1,
+          "chars": 536,
+          "text_from_children": false
+        },
+        {
+          "code": "34073-7",
+          "title": "7 DRUG INTERACTIONS",
+          "level": 0,
+          "chars": 1660,
+          "text_from_children": false
+        },
+        {
+          "code": "43684-0",
+          "title": "8 USE IN SPECIFIC POPULATIONS",
+          "level": 0,
+          "chars": 1269,
+          "text_from_children": true
+        },
+        {
+          "code": "42228-7",
+          "title": "8.1 Pregnancy",
+          "level": 1,
+          "chars": 306,
+          "text_from_children": false
+        },
+        {
+          "code": "34079-4",
+          "title": "8.2 Labor and Delivery",
+          "level": 1,
+          "chars": 211,
+          "text_from_children": false
+        },
+        {
+          "code": "34080-2",
+          "title": "8.3 Nursing Mothers",
+          "level": 1,
+          "chars": 148,
+          "text_from_children": false
+        },
+        {
+          "code": "34081-0",
+          "title": "8.4 Pediatric Use",
+          "level": 1,
+          "chars": 73,
+          "text_from_children": false
+        },
+        {
+          "code": "34082-8",
+          "title": "8.5 Geriatric Use",
+          "level": 1,
+          "chars": 361,
+          "text_from_children": false
+        },
+        {
+          "code": "42229-5",
+          "title": "8.6 Hepatic Impairment",
+          "level": 1,
+          "chars": 60,
+          "text_from_children": false
+        },
+        {
+          "code": "42229-5",
+          "title": "8.7 Renal Impairment",
+          "level": 1,
+          "chars": 104,
+          "text_from_children": false
+        },
+        {
+          "code": "34088-5",
+          "title": "10 OVERDOSAGE",
+          "level": 0,
+          "chars": 2013,
+          "text_from_children": false
+        },
+        {
+          "code": "34089-3",
+          "title": "11 DESCRIPTION",
+          "level": 0,
+          "chars": 780,
+          "text_from_children": false
+        },
+        {
+          "code": "34090-1",
+          "title": "12 CLINICAL PHARMACOLOGY",
+          "level": 0,
+          "chars": 3168,
+          "text_from_children": true
+        },
+        {
+          "code": "43679-0",
+          "title": "12.1 Mechanism of Action",
+          "level": 1,
+          "chars": 433,
+          "text_from_children": false
+        },
+        {
+          "code": "43681-6",
+          "title": "12.2 Pharmacodynamics",
+          "level": 1,
+          "chars": 914,
+          "text_from_children": false
+        },
+        {
+          "code": "43682-4",
+          "title": "12.3 Pharmacokinetics",
+          "level": 1,
+          "chars": 1819,
+          "text_from_children": false
+        },
+        {
+          "code": "43680-8",
+          "title": "13 NONCLINICAL TOXICOLOGY",
+          "level": 0,
+          "chars": 554,
+          "text_from_children": true
+        },
+        {
+          "code": "34083-6",
+          "title": "13.1 Carcinogenesis, Mutagenesis, Impairment of Fertility",
+          "level": 1,
+          "chars": 324,
+          "text_from_children": false
+        },
+        {
+          "code": "34091-9",
+          "title": "13.2 Animal Toxicology and/or Pharmacology",
+          "level": 1,
+          "chars": 229,
+          "text_from_children": false
+        },
+        {
+          "code": "34092-7",
+          "title": "14 CLINICAL STUDIES",
+          "level": 0,
+          "chars": 1188,
+          "text_from_children": true
+        },
+        {
+          "code": "42229-5",
+          "title": "14.1 Chronic Coronary Artery Disease",
+          "level": 1,
+          "chars": 962,
+          "text_from_children": false
+        },
+        {
+          "code": "42229-5",
+          "title": "14.2 Ischemic Stroke and Transient Ischemic Attack (TIA)",
+          "level": 1,
+          "chars": 225,
+          "text_from_children": false
+        },
+        {
+          "code": "34069-5",
+          "title": "16 HOW SUPPLIED/STORAGE AND HANDLING",
+          "level": 0,
+          "chars": 363,
+          "text_from_children": false
+        },
+        {
+          "code": "34076-0",
+          "title": "17 PATIENT COUNSELING INFORMATION",
+          "level": 0,
+          "chars": 2089,
+          "text_from_children": false
+        },
+        {
+          "code": "51945-4",
+          "title": "PACKAGE LABEL",
+          "level": 0,
+          "chars": 565,
+          "text_from_children": false
+        },
+        {
+          "code": "51945-4",
+          "title": "PACKAGE LABEL",
+          "level": 0,
+          "chars": 564,
+          "text_from_children": false
+        }
+      ],
+      "missing_reasons": {
+        "boxed_warning": {
+          "status": "not_in_label",
+          "note": "该标签（4c2a1403…）本身不含这一节——这是文档属性，不是抓取失败"
+        }
+      },
+      "missing_is_document_property": true
+    },
+    "atc": [
+      {
+        "code": "A",
+        "code_length": 1,
+        "level": 1,
+        "level_name": "解剖主类 anatomical main group",
+        "meaning": "ALIMENTARY TRACT AND METABOLISM",
+        "who_name": "",
+        "combination": false,
+        "source": "ChEMBL atc_class"
+      },
+      {
+        "code": "B",
+        "code_length": 1,
+        "level": 1,
+        "level_name": "解剖主类 anatomical main group",
+        "meaning": "BLOOD AND BLOOD FORMING ORGANS",
+        "who_name": "",
+        "combination": false,
+        "source": "ChEMBL atc_class"
+      },
+      {
+        "code": "N",
+        "code_length": 1,
+        "level": 1,
+        "level_name": "解剖主类 anatomical main group",
+        "meaning": "NERVOUS SYSTEM",
+        "who_name": "",
+        "combination": false,
+        "source": "ChEMBL atc_class"
+      },
+      {
+        "code": "A01",
+        "code_length": 3,
+        "level": 2,
+        "level_name": "治疗主类 therapeutic subgroup",
+        "meaning": "STOMATOLOGICAL PREPARATIONS",
+        "who_name": "",
+        "combination": false,
+        "source": "ChEMBL atc_class"
+      },
+      {
+        "code": "B01",
+        "code_length": 3,
+        "level": 2,
+        "level_name": "治疗主类 therapeutic subgroup",
+        "meaning": "ANTITHROMBOTIC AGENTS",
+        "who_name": "",
+        "combination": false,
+        "source": "ChEMBL atc_class"
+      },
+      {
+        "code": "N02",
+        "code_length": 3,
+        "level": 2,
+        "level_name": "治疗主类 therapeutic subgroup",
+        "meaning": "ANALGESICS",
+        "who_name": "",
+        "combination": false,
+        "source": "ChEMBL atc_class"
+      },
+      {
+        "code": "A01A",
+        "code_length": 4,
+        "level": 3,
+        "level_name": "药理亚类 pharmacological subgroup",
+        "meaning": "STOMATOLOGICAL PREPARATIONS",
+        "who_name": "",
+        "combination": false,
+        "source": "ChEMBL atc_class"
+      },
+      {
+        "code": "B01A",
+        "code_length": 4,
+        "level": 3,
+        "level_name": "药理亚类 pharmacological subgroup",
+        "meaning": "ANTITHROMBOTIC AGENTS",
+        "who_name": "",
+        "combination": false,
+        "source": "ChEMBL atc_class"
+      },
+      {
+        "code": "N02B",
+        "code_length": 4,
+        "level": 3,
+        "level_name": "药理亚类 pharmacological subgroup",
+        "meaning": "OTHER ANALGESICS AND ANTIPYRETICS",
+        "who_name": "",
+        "combination": false,
+        "source": "ChEMBL atc_class"
+      },
+      {
+        "code": "A01AD",
+        "code_length": 5,
+        "level": 4,
+        "level_name": "化学主类 chemical subgroup",
+        "meaning": "Other agents for local oral treatment",
+        "who_name": "",
+        "combination": false,
+        "source": "ChEMBL atc_class"
+      },
+      {
+        "code": "B01AC",
+        "code_length": 5,
+        "level": 4,
+        "level_name": "化学主类 chemical subgroup",
+        "meaning": "Platelet aggregation inhibitors excl. heparin",
+        "who_name": "",
+        "combination": false,
+        "source": "ChEMBL atc_class"
+      },
+      {
+        "code": "N02AJ",
+        "code_length": 5,
+        "level": 4,
+        "level_name": "化学主类 chemical subgroup",
+        "meaning": "Opioids in combination with non-opioid analgesics",
+        "who_name": "",
+        "combination": true,
+        "source": "RxNorm rxclass"
+      },
+      {
+        "code": "N02BA",
+        "code_length": 5,
+        "level": 4,
+        "level_name": "化学主类 chemical subgroup",
+        "meaning": "Salicylic acid and derivatives",
+        "who_name": "",
+        "combination": false,
+        "source": "ChEMBL atc_class"
+      },
+      {
+        "code": "A01AD05",
+        "code_length": 7,
+        "level": 5,
+        "level_name": "化学物质 chemical substance",
+        "meaning": "acetylsalicylic acid",
+        "who_name": "acetylsalicylic acid",
+        "combination": false,
+        "source": "ChEMBL atc_class"
+      },
+      {
+        "code": "B01AC06",
+        "code_length": 7,
+        "level": 5,
+        "level_name": "化学物质 chemical substance",
+        "meaning": "acetylsalicylic acid",
+        "who_name": "acetylsalicylic acid",
+        "combination": false,
+        "source": "ChEMBL atc_class"
+      },
+      {
+        "code": "N02BA01",
+        "code_length": 7,
+        "level": 5,
+        "level_name": "化学物质 chemical substance",
+        "meaning": "acetylsalicylic acid",
+        "who_name": "acetylsalicylic acid",
+        "combination": false,
+        "source": "ChEMBL atc_class"
+      },
+      {
+        "code": "N02BA51",
+        "code_length": 7,
+        "level": 5,
+        "level_name": "化学物质 chemical substance",
+        "meaning": "acetylsalicylic acid, combinations excl. psycholeptics",
+        "who_name": "acetylsalicylic acid, combinations excl. psycholeptics",
+        "combination": true,
+        "source": "ChEMBL atc_class"
+      },
+      {
+        "code": "N02BA71",
+        "code_length": 7,
+        "level": 5,
+        "level_name": "化学物质 chemical substance",
+        "meaning": "acetylsalicylic acid, combinations with psycholeptics",
+        "who_name": "acetylsalicylic acid, combinations with psycholeptics",
+        "combination": true,
+        "source": "ChEMBL atc_class"
+      }
+    ],
+    "own_mechanisms": [
+      {
+        "mechanism": "Cyclooxygenase inhibitor",
+        "target": "CHEMBL2094253",
+        "action_type": "INHIBITOR",
+        "target_name": "Cyclooxygenase"
+      }
+    ],
+    "own_targets": [
+      {
+        "target_chembl_id": "CHEMBL2094253",
+        "name": "Cyclooxygenase"
+      }
+    ],
+    "similar_drugs": [
+      {
+        "cid": 71586929,
+        "name": "Aloxiprin",
+        "smiles": "CC(=O)OC1=CC=CC=C1C(=O)O.[O-2].[O-2].[O-2].[Al+3].[Al+3]",
+        "mw": 282.12,
+        "inchikey": "BSYNRYMUTXBXSQ-UHFFFAOYSA-N",
+        "pubchem_inchikey": "MXCPYJZDGPQDRA-UHFFFAOYSA-N",
+        "similarity": 1.0,
+        "scaffold": "c1ccccc1",
+        "scaffold_shared": true,
+        "shared_groups": [],
+        "shared_targets": [
+          "CHEMBL2094253"
+        ],
+        "shared_target_names": [
+          "Cyclooxygenase"
+        ],
+        "atc": [
+          "B01AC06",
+          "N02BA01",
+          "N02BA51",
+          "A01AD05",
+          "N02BA71"
+        ],
+        "chembl_id": "CHEMBL25",
+        "note": "已上市药物 ASPIRIN，与本药相同 Murcko 骨架（c1ccccc1），与本药共享靶点 1 个",
+        "tier": "高度相似",
+        "threshold": 99,
+        "max_phase": 4.0,
+        "chembl_name": "ASPIRIN",
+        "mechanisms": [
+          {
+            "mechanism": "Cyclooxygenase inhibitor",
+            "target": "CHEMBL2094253",
+            "action_type": "INHIBITOR",
+            "target_name": "Cyclooxygenase"
+          }
+        ],
+        "drug_status": "approved",
+        "drug_status_note": "去盐后与本药同一结构（本药的盐/衍生物形式，不是独立药物）",
+        "is_named_drug": true,
+        "deep": true
+      },
+      {
+        "cid": 10745,
+        "name": "Acetylsalicylsalicylic acid",
+        "smiles": "CC(=O)OC1=CC=CC=C1C(=O)OC2=CC=CC=C2C(=O)O",
+        "mw": 300.26,
+        "inchikey": "DDSFKIFGAPZBSR-UHFFFAOYSA-N",
+        "pubchem_inchikey": "DDSFKIFGAPZBSR-UHFFFAOYSA-N",
+        "similarity": 0.8571,
+        "scaffold": "O=C(Oc1ccccc1)c1ccccc1",
+        "scaffold_shared": false,
+        "shared_groups": [
+          "多 1×酯键"
+        ],
+        "shared_targets": [],
+        "shared_target_names": [],
+        "atc": [],
+        "chembl_id": "CHEMBL350343",
+        "note": "DIPLOSALSALATE，骨架不同，靶点与本药不重叠，多 1×酯键",
+        "tier": "高度相似",
+        "threshold": 95,
+        "max_phase": null,
+        "chembl_name": "DIPLOSALSALATE",
+        "mechanisms": [],
+        "drug_status": "investigational",
+        "drug_status_note": "在研化合物（ChEMBL 有记录，最高临床阶段 未标注）",
+        "is_named_drug": true,
+        "deep": true
+      },
+      {
+        "cid": 16716,
+        "name": "2-Acetylphenyl acetate",
+        "smiles": "CC(=O)C1=CC=CC=C1OC(=O)C",
+        "mw": 178.18,
+        "inchikey": "WWEDAIJJBDFOOK-UHFFFAOYSA-N",
+        "pubchem_inchikey": "WWEDAIJJBDFOOK-UHFFFAOYSA-N",
+        "similarity": 0.7407,
+        "scaffold": "c1ccccc1",
+        "scaffold_shared": true,
+        "shared_groups": [
+          "多 1×乙酰基",
+          "多 1×甲基",
+          "少 1×羧基"
+        ],
+        "shared_targets": [],
+        "shared_target_names": [],
+        "atc": [],
+        "chembl_id": "CHEMBL5282669",
+        "note": "与本药相同 Murcko 骨架（c1ccccc1），靶点与本药不重叠，多 1×乙酰基；多 1×甲基；少 1×羧基",
+        "tier": "同类",
+        "threshold": 90,
+        "max_phase": null,
+        "mechanisms": [],
+        "drug_status": "investigational",
+        "drug_status_note": "在研化合物（ChEMBL 有记录，最高临床阶段 未标注）",
+        "is_named_drug": true,
+        "deep": true
+      },
+      {
+        "cid": 44186792,
+        "name": "2-((2-Oxopropanoyl)oxy)benzoic acid",
+        "smiles": "CC(=O)C(=O)OC1=CC=CC=C1C(=O)O",
+        "mw": 208.17,
+        "inchikey": "ULWCDKMLERRCJA-UHFFFAOYSA-N",
+        "pubchem_inchikey": "ULWCDKMLERRCJA-UHFFFAOYSA-N",
+        "similarity": 0.7241,
+        "scaffold": "c1ccccc1",
+        "scaffold_shared": true,
+        "shared_groups": [
+          "多 2×乙酰基"
+        ],
+        "shared_targets": [],
+        "shared_target_names": [],
+        "atc": [],
+        "chembl_id": "",
+        "note": "与本药相同 Murcko 骨架（c1ccccc1），靶点与本药不重叠，多 2×乙酰基，ChEMBL 无药物记录，属结构邻居",
+        "tier": "同类",
+        "threshold": 95,
+        "mechanisms": [],
+        "drug_status": "no_drug_record",
+        "drug_status_note": "无药物记录（PubChem 结构邻居，多为合成中间体/代谢物/试剂）",
+        "is_named_drug": false,
+        "deep": true
+      },
+      {
+        "cid": 198203,
+        "name": "2-((2-Methyl-1-oxo-2-propen-1-yl)oxy)benzoic acid",
+        "smiles": "CC(=C)C(=O)OC1=CC=CC=C1C(=O)O",
+        "mw": 206.19,
+        "inchikey": "QFPKSTNFHFEHJL-UHFFFAOYSA-N",
+        "pubchem_inchikey": "QFPKSTNFHFEHJL-UHFFFAOYSA-N",
+        "similarity": 0.7,
+        "scaffold": "c1ccccc1",
+        "scaffold_shared": true,
+        "shared_groups": [],
+        "shared_targets": [],
+        "shared_target_names": [],
+        "atc": [],
+        "chembl_id": "",
+        "note": "与本药相同 Murcko 骨架（c1ccccc1），靶点与本药不重叠，ChEMBL 无药物记录，属结构邻居",
+        "tier": "同类",
+        "threshold": 99,
+        "mechanisms": [],
+        "drug_status": "no_drug_record",
+        "drug_status_note": "无药物记录（PubChem 结构邻居，多为合成中间体/代谢物/试剂）",
+        "is_named_drug": false,
+        "deep": true
+      },
+      {
+        "cid": 68093,
+        "name": "Tosiben",
+        "smiles": "CC(=O)OC1=CC=CC(=C1OC(=O)C)C(=O)O",
+        "mw": 238.19,
+        "inchikey": "NYIZXMGNIUSNKL-UHFFFAOYSA-N",
+        "pubchem_inchikey": "NYIZXMGNIUSNKL-UHFFFAOYSA-N",
+        "similarity": 0.7,
+        "scaffold": "c1ccccc1",
+        "scaffold_shared": true,
+        "shared_groups": [
+          "多 1×乙酰基",
+          "多 1×甲基",
+          "多 1×酯键"
+        ],
+        "shared_targets": [],
+        "shared_target_names": [],
+        "atc": [
+          "N02BA09",
+          "N02BA59",
+          "N02BA79"
+        ],
+        "chembl_id": "CHEMBL1451173",
+        "note": "DIPYROCETYL（临床 2 期），与本药相同 Murcko 骨架（c1ccccc1），靶点与本药不重叠，多 1×乙酰基；多 1×甲基；多 1×酯键",
+        "tier": "同类",
+        "threshold": 90,
+        "max_phase": 2.0,
+        "chembl_name": "DIPYROCETYL",
+        "mechanisms": [],
+        "drug_status": "approved",
+        "drug_status_note": "已上市（ChEMBL 有记录且已进入上市阶段/有 ATC 分类）",
+        "is_named_drug": true,
+        "deep": true
+      },
+      {
+        "cid": 176721110,
+        "name": "(2-Acetyloxybenzoyl)oxidanium",
+        "smiles": "CC(=O)OC1=CC=CC=C1C(=O)[OH2+]",
+        "mw": 181.16,
+        "inchikey": "BSYNRYMUTXBXSQ-UHFFFAOYSA-O",
+        "pubchem_inchikey": "BSYNRYMUTXBXSQ-UHFFFAOYSA-O",
+        "similarity": 0.6897,
+        "scaffold": "c1ccccc1",
+        "scaffold_shared": true,
+        "shared_groups": [
+          "少 1×羧基"
+        ],
+        "shared_targets": [],
+        "shared_target_names": [],
+        "atc": [],
+        "chembl_id": "",
+        "note": "与本药相同 Murcko 骨架（c1ccccc1），靶点与本药不重叠，少 1×羧基，ChEMBL 无药物记录，属结构邻居",
+        "tier": "有共同骨架",
+        "threshold": 99,
+        "mechanisms": [],
+        "drug_status": "no_drug_record",
+        "drug_status_note": "无药物记录（PubChem 结构邻居，多为合成中间体/代谢物/试剂）",
+        "is_named_drug": false,
+        "deep": true
+      },
+      {
+        "cid": 3434975,
+        "name": "Acetylsalicylate",
+        "smiles": "CC(=O)OC1=CC=CC=C1C(=O)[O-]",
+        "mw": 179.15,
+        "inchikey": "BSYNRYMUTXBXSQ-UHFFFAOYSA-M",
+        "pubchem_inchikey": "BSYNRYMUTXBXSQ-UHFFFAOYSA-M",
+        "similarity": 0.6897,
+        "scaffold": "c1ccccc1",
+        "scaffold_shared": true,
+        "shared_groups": [
+          "少 1×羧基"
+        ],
+        "shared_targets": [],
+        "shared_target_names": [],
+        "atc": [],
+        "chembl_id": "",
+        "note": "与本药相同 Murcko 骨架（c1ccccc1），靶点与本药不重叠，少 1×羧基，ChEMBL 无药物记录，属结构邻居",
+        "tier": "有共同骨架",
+        "threshold": 95,
+        "mechanisms": [],
+        "drug_status": "no_drug_record",
+        "drug_status_note": "无药物记录（PubChem 结构邻居，多为合成中间体/代谢物/试剂）",
+        "is_named_drug": false,
+        "deep": true
+      },
+      {
+        "cid": 54244160,
+        "name": "Acetylsalicylsaureperoxyd",
+        "smiles": "CC(=O)OC1=CC=CC=C1C(=O)OO",
+        "mw": 196.16,
+        "inchikey": "QSBKEJGFZAANDI-UHFFFAOYSA-N",
+        "pubchem_inchikey": "QSBKEJGFZAANDI-UHFFFAOYSA-N",
+        "similarity": 0.6897,
+        "scaffold": "c1ccccc1",
+        "scaffold_shared": true,
+        "shared_groups": [
+          "少 1×羧基"
+        ],
+        "shared_targets": [],
+        "shared_target_names": [],
+        "atc": [],
+        "chembl_id": "",
+        "note": "与本药相同 Murcko 骨架（c1ccccc1），靶点与本药不重叠，少 1×羧基，ChEMBL 无药物记录，属结构邻居",
+        "tier": "有共同骨架",
+        "threshold": 95,
+        "mechanisms": [],
+        "drug_status": "no_drug_record",
+        "drug_status_note": "无药物记录（PubChem 结构邻居，多为合成中间体/代谢物/试剂）",
+        "is_named_drug": false,
+        "deep": true
+      },
+      {
+        "cid": 15110,
+        "name": "Acetylsalicylic anhydride",
+        "smiles": "CC(=O)OC1=CC=CC=C1C(=O)OC(=O)C2=CC=CC=C2OC(=O)C",
+        "mw": 342.3,
+        "inchikey": "OAWXYINGQXLWOE-UHFFFAOYSA-N",
+        "pubchem_inchikey": "OAWXYINGQXLWOE-UHFFFAOYSA-N",
+        "similarity": 0.6897,
+        "scaffold": "O=C(OC(=O)c1ccccc1)c1ccccc1",
+        "scaffold_shared": false,
+        "shared_groups": [
+          "多 1×乙酰基",
+          "多 1×甲基",
+          "少 1×羧基",
+          "多 3×酯键"
+        ],
+        "shared_targets": [],
+        "shared_target_names": [],
+        "atc": [],
+        "chembl_id": "",
+        "note": "骨架不同，靶点与本药不重叠，多 1×乙酰基；多 1×甲基；少 1×羧基，ChEMBL 无药物记录，属结构邻居",
+        "tier": "有共同骨架",
+        "threshold": 90,
+        "mechanisms": [],
+        "drug_status": "no_drug_record",
+        "drug_status_note": "无药物记录（PubChem 结构邻居，多为合成中间体/代谢物/试剂）",
+        "is_named_drug": false,
+        "deep": true
+      },
+      {
+        "cid": 67256,
+        "name": "Phenyl acetylsalicylate",
+        "smiles": "CC(=O)OC1=CC=CC=C1C(=O)OC2=CC=CC=C2",
+        "mw": 256.25,
+        "inchikey": "PSBAIJVSCTZDDB-UHFFFAOYSA-N",
+        "pubchem_inchikey": "PSBAIJVSCTZDDB-UHFFFAOYSA-N",
+        "similarity": 0.6774,
+        "scaffold": "O=C(Oc1ccccc1)c1ccccc1",
+        "scaffold_shared": false,
+        "shared_groups": [
+          "少 1×羧基",
+          "多 1×酯键"
+        ],
+        "shared_targets": [],
+        "shared_target_names": [],
+        "atc": [],
+        "chembl_id": "CHEMBL163612",
+        "note": "PHENYLASPIRINATE，骨架不同，靶点与本药不重叠，少 1×羧基；多 1×酯键",
+        "tier": "有共同骨架",
+        "threshold": 90,
+        "max_phase": null,
+        "chembl_name": "PHENYLASPIRINATE",
+        "mechanisms": [],
+        "drug_status": "investigational",
+        "drug_status_note": "在研化合物（ChEMBL 有记录，最高临床阶段 未标注）",
+        "is_named_drug": true,
+        "deep": true
+      },
+      {
+        "cid": 20056445,
+        "name": "Schembl31169318",
+        "smiles": "CC(=O)OC1=CC=CC=C1COC2=CC=CC=C2C(=O)O",
+        "mw": 286.28,
+        "inchikey": "XMGHZZPQXKOLHQ-UHFFFAOYSA-N",
+        "pubchem_inchikey": "XMGHZZPQXKOLHQ-UHFFFAOYSA-N",
+        "similarity": 0.6765,
+        "scaffold": "c1ccc(COc2ccccc2)cc1",
+        "scaffold_shared": false,
+        "shared_groups": [],
+        "shared_targets": [],
+        "shared_target_names": [],
+        "atc": [],
+        "chembl_id": "",
+        "note": "骨架不同，靶点与本药不重叠，ChEMBL 无药物记录，属结构邻居",
+        "tier": "有共同骨架",
+        "threshold": 95,
+        "mechanisms": [],
+        "drug_status": "no_drug_record",
+        "drug_status_note": "无药物记录（PubChem 结构邻居，多为合成中间体/代谢物/试剂）",
+        "is_named_drug": false,
+        "deep": true
+      },
+      {
+        "cid": 68484,
+        "name": "Methyl acetylsalicylic acid",
+        "smiles": "CC(=O)OC1=CC=CC=C1C(=O)OC",
+        "mw": 194.18,
+        "inchikey": "ONWPLBKWMAUFGZ-UHFFFAOYSA-N",
+        "pubchem_inchikey": "ONWPLBKWMAUFGZ-UHFFFAOYSA-N",
+        "similarity": 0.6667,
+        "scaffold": "c1ccccc1",
+        "scaffold_shared": false,
+        "shared_groups": [],
+        "shared_targets": [],
+        "shared_target_names": [],
+        "atc": [],
+        "chembl_id": "",
+        "note": "未做深度补全（超出 12 个上限），仅结构相似",
+        "tier": "有共同骨架",
+        "threshold": 95,
+        "deep": false,
+        "drug_status": "no_drug_record",
+        "drug_status_note": "未做深度补全，未核实药物记录",
+        "is_named_drug": false
+      },
+      {
+        "cid": 54404402,
+        "name": "Acetic 2-acetoxybenzoic anhydride",
+        "smiles": "CC(=O)OC1=CC=CC=C1C(=O)OC(=O)C",
+        "mw": 222.19,
+        "inchikey": "VPQJVLFFIPVMAB-UHFFFAOYSA-N",
+        "pubchem_inchikey": "VPQJVLFFIPVMAB-UHFFFAOYSA-N",
+        "similarity": 0.6667,
+        "scaffold": "c1ccccc1",
+        "scaffold_shared": false,
+        "shared_groups": [],
+        "shared_targets": [],
+        "shared_target_names": [],
+        "atc": [],
+        "chembl_id": "",
+        "note": "未做深度补全（超出 12 个上限），仅结构相似",
+        "tier": "有共同骨架",
+        "threshold": 95,
+        "deep": false,
+        "drug_status": "no_drug_record",
+        "drug_status_note": "未做深度补全，未核实药物记录",
+        "is_named_drug": false
+      },
+      {
+        "cid": 26579,
+        "name": "2-((Methoxycarbonyl)oxy)benzoic acid",
+        "smiles": "COC(=O)OC1=CC=CC=C1C(=O)O",
+        "mw": 196.16,
+        "inchikey": "IIHSMXMTENPGDE-UHFFFAOYSA-N",
+        "pubchem_inchikey": "IIHSMXMTENPGDE-UHFFFAOYSA-N",
+        "similarity": 0.6667,
+        "scaffold": "c1ccccc1",
+        "scaffold_shared": false,
+        "shared_groups": [],
+        "shared_targets": [],
+        "shared_target_names": [],
+        "atc": [],
+        "chembl_id": "",
+        "note": "未做深度补全（超出 12 个上限），仅结构相似",
+        "tier": "有共同骨架",
+        "threshold": 90,
+        "deep": false,
+        "drug_status": "no_drug_record",
+        "drug_status_note": "未做深度补全，未核实药物记录",
+        "is_named_drug": false
+      },
+      {
+        "cid": 173611641,
+        "name": "Schembl17292869",
+        "smiles": "CC=C(C)C(=O)OC1=CC=CC=C1C(=O)O.[Bi]",
+        "mw": 429.2,
+        "inchikey": "VUHMLZQTHHWFIA-UHFFFAOYSA-N",
+        "pubchem_inchikey": "VZZJSRAGUIHQKA-UHFFFAOYSA-N",
+        "similarity": 0.6562,
+        "scaffold": "c1ccccc1",
+        "scaffold_shared": false,
+        "shared_groups": [],
+        "shared_targets": [],
+        "shared_target_names": [],
+        "atc": [],
+        "chembl_id": "",
+        "note": "未做深度补全（超出 12 个上限），仅结构相似",
+        "tier": "有共同骨架",
+        "threshold": 99,
+        "deep": false,
+        "drug_status": "no_drug_record",
+        "drug_status_note": "未做深度补全，未核实药物记录",
+        "is_named_drug": false
+      },
+      {
+        "cid": 301958,
+        "name": "2-(3-Methylbut-2-enoyloxy)benzoic acid",
+        "smiles": "CC(=CC(=O)OC1=CC=CC=C1C(=O)O)C",
+        "mw": 220.22,
+        "inchikey": "SRLLSDWMSFOSGY-UHFFFAOYSA-N",
+        "pubchem_inchikey": "SRLLSDWMSFOSGY-UHFFFAOYSA-N",
+        "similarity": 0.6562,
+        "scaffold": "c1ccccc1",
+        "scaffold_shared": false,
+        "shared_groups": [],
+        "shared_targets": [],
+        "shared_target_names": [],
+        "atc": [],
+        "chembl_id": "",
+        "note": "未做深度补全（超出 12 个上限），仅结构相似",
+        "tier": "有共同骨架",
+        "threshold": 99,
+        "deep": false,
+        "drug_status": "no_drug_record",
+        "drug_status_note": "未做深度补全，未核实药物记录",
+        "is_named_drug": false
+      },
+      {
+        "cid": 95938,
+        "name": "2-Propionyloxybenzoic acid",
+        "smiles": "CCC(=O)OC1=CC=CC=C1C(=O)O",
+        "mw": 194.18,
+        "inchikey": "MDLKHAVFIDFTBO-UHFFFAOYSA-N",
+        "pubchem_inchikey": "MDLKHAVFIDFTBO-UHFFFAOYSA-N",
+        "similarity": 0.6452,
+        "scaffold": "c1ccccc1",
+        "scaffold_shared": false,
+        "shared_groups": [],
+        "shared_targets": [],
+        "shared_target_names": [],
+        "atc": [],
+        "chembl_id": "",
+        "note": "未做深度补全（超出 12 个上限），仅结构相似",
+        "tier": "有共同骨架",
+        "threshold": 99,
+        "deep": false,
+        "drug_status": "no_drug_record",
+        "drug_status_note": "未做深度补全，未核实药物记录",
+        "is_named_drug": false
+      },
+      {
+        "cid": 21481530,
+        "name": "2-(2,2-Dimethylpropionyloxy)benzoic acid",
+        "smiles": "CC(C)(C)C(=O)OC1=CC=CC=C1C(=O)O",
+        "mw": 222.24,
+        "inchikey": "OPARZKXAKOJBQN-UHFFFAOYSA-N",
+        "pubchem_inchikey": "OPARZKXAKOJBQN-UHFFFAOYSA-N",
+        "similarity": 0.6452,
+        "scaffold": "c1ccccc1",
+        "scaffold_shared": false,
+        "shared_groups": [],
+        "shared_targets": [],
+        "shared_target_names": [],
+        "atc": [],
+        "chembl_id": "",
+        "note": "未做深度补全（超出 12 个上限），仅结构相似",
+        "tier": "有共同骨架",
+        "threshold": 99,
+        "deep": false,
+        "drug_status": "no_drug_record",
+        "drug_status_note": "未做深度补全，未核实药物记录",
+        "is_named_drug": false
+      },
+      {
+        "cid": 54224926,
+        "name": "2-(2-Methylpropanoyloxy)benzoic acid",
+        "smiles": "CC(C)C(=O)OC1=CC=CC=C1C(=O)O",
+        "mw": 208.21,
+        "inchikey": "GIYFVAGHDPOPBV-UHFFFAOYSA-N",
+        "pubchem_inchikey": "GIYFVAGHDPOPBV-UHFFFAOYSA-N",
+        "similarity": 0.6452,
+        "scaffold": "c1ccccc1",
+        "scaffold_shared": false,
+        "shared_groups": [],
+        "shared_targets": [],
+        "shared_target_names": [],
+        "atc": [],
+        "chembl_id": "",
+        "note": "未做深度补全（超出 12 个上限），仅结构相似",
+        "tier": "有共同骨架",
+        "threshold": 99,
+        "deep": false,
+        "drug_status": "no_drug_record",
+        "drug_status_note": "未做深度补全，未核实药物记录",
+        "is_named_drug": false
+      },
+      {
+        "cid": 21624563,
+        "name": "Acetyl o-acetoxybenzoyl peroxide",
+        "smiles": "CC(=O)OC1=CC=CC=C1C(=O)OOC(=O)C",
+        "mw": 238.19,
+        "inchikey": "JXKNXGLTVDXYKG-UHFFFAOYSA-N",
+        "pubchem_inchikey": "JXKNXGLTVDXYKG-UHFFFAOYSA-N",
+        "similarity": 0.6452,
+        "scaffold": "c1ccccc1",
+        "scaffold_shared": false,
+        "shared_groups": [],
+        "shared_targets": [],
+        "shared_target_names": [],
+        "atc": [],
+        "chembl_id": "",
+        "note": "未做深度补全（超出 12 个上限），仅结构相似",
+        "tier": "有共同骨架",
+        "threshold": 95,
+        "deep": false,
+        "drug_status": "no_drug_record",
+        "drug_status_note": "未做深度补全，未核实药物记录",
+        "is_named_drug": false
+      },
+      {
+        "cid": 129856671,
+        "name": "Water o-methoxybenzoic acid",
+        "smiles": "COC1=CC=CC=C1C(=O)O.O",
+        "mw": 170.16,
+        "inchikey": "ILUJQPXNXACGAN-UHFFFAOYSA-N",
+        "pubchem_inchikey": "ZMRDVMBVEGFTEF-UHFFFAOYSA-N",
+        "similarity": 0.6429,
+        "scaffold": "c1ccccc1",
+        "scaffold_shared": false,
+        "shared_groups": [],
+        "shared_targets": [],
+        "shared_target_names": [],
+        "atc": [],
+        "chembl_id": "",
+        "note": "未做深度补全（超出 12 个上限），仅结构相似",
+        "tier": "有共同骨架",
+        "threshold": 95,
+        "deep": false,
+        "drug_status": "no_drug_record",
+        "drug_status_note": "未做深度补全，未核实药物记录",
+        "is_named_drug": false
+      },
+      {
+        "cid": 16667734,
+        "name": "Bissalicyl fumarate",
+        "smiles": "C1=CC=C(C(=C1)C(=O)O)OC(=O)C=CC(=O)OC2=CC=CC=C2C(=O)O",
+        "mw": 356.3,
+        "inchikey": "DMCJLRGWPYVYCQ-UHFFFAOYSA-N",
+        "pubchem_inchikey": "DMCJLRGWPYVYCQ-MDZDMXLPSA-N",
+        "similarity": 0.6333,
+        "scaffold": "O=C(C=CC(=O)Oc1ccccc1)Oc1ccccc1",
+        "scaffold_shared": false,
+        "shared_groups": [],
+        "shared_targets": [],
+        "shared_target_names": [],
+        "atc": [],
+        "chembl_id": "",
+        "note": "未做深度补全（超出 12 个上限），仅结构相似",
+        "tier": "有共同骨架",
+        "threshold": 95,
+        "deep": false,
+        "drug_status": "no_drug_record",
+        "drug_status_note": "未做深度补全，未核实药物记录",
+        "is_named_drug": false
+      },
+      {
+        "cid": 78331,
+        "name": "2-(Benzoyloxy)benzoic acid",
+        "smiles": "C1=CC=C(C=C1)C(=O)OC2=CC=CC=C2C(=O)O",
+        "mw": 242.23,
+        "inchikey": "QSOVSKMNRYAVJR-UHFFFAOYSA-N",
+        "pubchem_inchikey": "QSOVSKMNRYAVJR-UHFFFAOYSA-N",
+        "similarity": 0.6333,
+        "scaffold": "O=C(Oc1ccccc1)c1ccccc1",
+        "scaffold_shared": false,
+        "shared_groups": [],
+        "shared_targets": [],
+        "shared_target_names": [],
+        "atc": [],
+        "chembl_id": "",
+        "note": "未做深度补全（超出 12 个上限），仅结构相似",
+        "tier": "有共同骨架",
+        "threshold": 95,
+        "deep": false,
+        "drug_status": "no_drug_record",
+        "drug_status_note": "未做深度补全，未核实药物记录",
+        "is_named_drug": false
+      },
+      {
+        "cid": 65042,
+        "name": "Diaspirin",
+        "smiles": "C1=CC=C(C(=C1)C(=O)O)OC(=O)CCC(=O)OC2=CC=CC=C2C(=O)O",
+        "mw": 358.3,
+        "inchikey": "PREOBXYMXLETCA-UHFFFAOYSA-N",
+        "pubchem_inchikey": "PREOBXYMXLETCA-UHFFFAOYSA-N",
+        "similarity": 0.6333,
+        "scaffold": "O=C(CCC(=O)Oc1ccccc1)Oc1ccccc1",
+        "scaffold_shared": false,
+        "shared_groups": [],
+        "shared_targets": [],
+        "shared_target_names": [],
+        "atc": [],
+        "chembl_id": "",
+        "note": "未做深度补全（超出 12 个上限），仅结构相似",
+        "tier": "有共同骨架",
+        "threshold": 90,
+        "deep": false,
+        "drug_status": "no_drug_record",
+        "drug_status_note": "未做深度补全，未核实药物记录",
+        "is_named_drug": false
+      },
+      {
+        "cid": 423920,
+        "name": "2,2'-Oxydibenzoic acid",
+        "smiles": "C1=CC=C(C(=C1)C(=O)O)OC2=CC=CC=C2C(=O)O",
+        "mw": 258.23,
+        "inchikey": "UOFDVLCOMURSTA-UHFFFAOYSA-N",
+        "pubchem_inchikey": "UOFDVLCOMURSTA-UHFFFAOYSA-N",
+        "similarity": 0.6296,
+        "scaffold": "c1ccc(Oc2ccccc2)cc1",
+        "scaffold_shared": false,
+        "shared_groups": [],
+        "shared_targets": [],
+        "shared_target_names": [],
+        "atc": [],
+        "chembl_id": "",
+        "note": "未做深度补全（超出 12 个上限），仅结构相似",
+        "tier": "有共同骨架",
+        "threshold": 95,
+        "deep": false,
+        "drug_status": "no_drug_record",
+        "drug_status_note": "未做深度补全，未核实药物记录",
+        "is_named_drug": false
+      },
+      {
+        "cid": 5314989,
+        "name": "2-Acetyloxy-5-fluorobenzoic acid",
+        "smiles": "CC(=O)OC1=C(C=C(C=C1)F)C(=O)O",
+        "mw": 198.15,
+        "inchikey": "KTXWQAHMSLBFKW-UHFFFAOYSA-N",
+        "pubchem_inchikey": "KTXWQAHMSLBFKW-UHFFFAOYSA-N",
+        "similarity": 0.625,
+        "scaffold": "c1ccccc1",
+        "scaffold_shared": false,
+        "shared_groups": [],
+        "shared_targets": [],
+        "shared_target_names": [],
+        "atc": [],
+        "chembl_id": "",
+        "note": "未做深度补全（超出 12 个上限），仅结构相似",
+        "tier": "有共同骨架",
+        "threshold": 95,
+        "deep": false,
+        "drug_status": "no_drug_record",
+        "drug_status_note": "未做深度补全，未核实药物记录",
+        "is_named_drug": false
+      },
+      {
+        "cid": 15902067,
+        "name": "2-Acetoxy-4-fluorobenzoic acid",
+        "smiles": "CC(=O)OC1=C(C=CC(=C1)F)C(=O)O",
+        "mw": 198.15,
+        "inchikey": "SZRURFBLYYTXDN-UHFFFAOYSA-N",
+        "pubchem_inchikey": "SZRURFBLYYTXDN-UHFFFAOYSA-N",
+        "similarity": 0.625,
+        "scaffold": "c1ccccc1",
+        "scaffold_shared": false,
+        "shared_groups": [],
+        "shared_targets": [],
+        "shared_target_names": [],
+        "atc": [],
+        "chembl_id": "",
+        "note": "未做深度补全（超出 12 个上限），仅结构相似",
+        "tier": "有共同骨架",
+        "threshold": 95,
+        "deep": false,
+        "drug_status": "no_drug_record",
+        "drug_status_note": "未做深度补全，未核实药物记录",
+        "is_named_drug": false
+      },
+      {
+        "cid": 94716,
+        "name": "2-(1-Oxobutoxy)benzoic acid",
+        "smiles": "CCCC(=O)OC1=CC=CC=C1C(=O)O",
+        "mw": 208.21,
+        "inchikey": "WYPOHFPDZTUCMQ-UHFFFAOYSA-N",
+        "pubchem_inchikey": "WYPOHFPDZTUCMQ-UHFFFAOYSA-N",
+        "similarity": 0.6061,
+        "scaffold": "c1ccccc1",
+        "scaffold_shared": false,
+        "shared_groups": [],
+        "shared_targets": [],
+        "shared_target_names": [],
+        "atc": [],
+        "chembl_id": "",
+        "note": "未做深度补全（超出 12 个上限），仅结构相似",
+        "tier": "有共同骨架",
+        "threshold": 99,
+        "deep": false,
+        "drug_status": "no_drug_record",
+        "drug_status_note": "未做深度补全，未核实药物记录",
+        "is_named_drug": false
+      },
+      {
+        "cid": 22619483,
+        "name": "2-(3-Methylbutanoyloxy)benzoic acid",
+        "smiles": "CC(C)CC(=O)OC1=CC=CC=C1C(=O)O",
+        "mw": 222.24,
+        "inchikey": "WGPXFMSGCKHJPH-UHFFFAOYSA-N",
+        "pubchem_inchikey": "WGPXFMSGCKHJPH-UHFFFAOYSA-N",
+        "similarity": 0.6061,
+        "scaffold": "c1ccccc1",
+        "scaffold_shared": false,
+        "shared_groups": [],
+        "shared_targets": [],
+        "shared_target_names": [],
+        "atc": [],
+        "chembl_id": "",
+        "note": "未做深度补全（超出 12 个上限），仅结构相似",
+        "tier": "有共同骨架",
+        "threshold": 99,
+        "deep": false,
+        "drug_status": "no_drug_record",
+        "drug_status_note": "未做深度补全，未核实药物记录",
+        "is_named_drug": false
+      },
+      {
+        "cid": 22619484,
+        "name": "2-[(E)-but-2-enoyl]oxybenzoic acid",
+        "smiles": "CC=CC(=O)OC1=CC=CC=C1C(=O)O",
+        "mw": 206.19,
+        "inchikey": "JIMGZDGSYPCXPF-UHFFFAOYSA-N",
+        "pubchem_inchikey": "JIMGZDGSYPCXPF-GORDUTHDSA-N",
+        "similarity": 0.6061,
+        "scaffold": "c1ccccc1",
+        "scaffold_shared": false,
+        "shared_groups": [],
+        "shared_targets": [],
+        "shared_target_names": [],
+        "atc": [],
+        "chembl_id": "",
+        "note": "未做深度补全（超出 12 个上限），仅结构相似",
+        "tier": "有共同骨架",
+        "threshold": 99,
+        "deep": false,
+        "drug_status": "no_drug_record",
+        "drug_status_note": "未做深度补全，未核实药物记录",
+        "is_named_drug": false
+      },
+      {
+        "cid": 89411042,
+        "name": "2-(2,2-Difluoropropanoyloxy)benzoic acid",
+        "smiles": "CC(C(=O)OC1=CC=CC=C1C(=O)O)(F)F",
+        "mw": 230.16,
+        "inchikey": "IDTLBGSXNRWZGQ-UHFFFAOYSA-N",
+        "pubchem_inchikey": "IDTLBGSXNRWZGQ-UHFFFAOYSA-N",
+        "similarity": 0.6061,
+        "scaffold": "c1ccccc1",
+        "scaffold_shared": false,
+        "shared_groups": [],
+        "shared_targets": [],
+        "shared_target_names": [],
+        "atc": [],
+        "chembl_id": "",
+        "note": "未做深度补全（超出 12 个上限），仅结构相似",
+        "tier": "有共同骨架",
+        "threshold": 95,
+        "deep": false,
+        "drug_status": "no_drug_record",
+        "drug_status_note": "未做深度补全，未核实药物记录",
+        "is_named_drug": false
+      },
+      {
+        "cid": 298996,
+        "name": "2-(4-Methylpent-3-enoyloxy)benzoic acid",
+        "smiles": "CC(=CCC(=O)OC1=CC=CC=C1C(=O)O)C",
+        "mw": 234.25,
+        "inchikey": "XYQAWHKIEFVVPW-UHFFFAOYSA-N",
+        "pubchem_inchikey": "XYQAWHKIEFVVPW-UHFFFAOYSA-N",
+        "similarity": 0.6,
+        "scaffold": "c1ccccc1",
+        "scaffold_shared": false,
+        "shared_groups": [],
+        "shared_targets": [],
+        "shared_target_names": [],
+        "atc": [],
+        "chembl_id": "",
+        "note": "未做深度补全（超出 12 个上限），仅结构相似",
+        "tier": "有共同骨架",
+        "threshold": 99,
+        "deep": false,
+        "drug_status": "no_drug_record",
+        "drug_status_note": "未做深度补全，未核实药物记录",
+        "is_named_drug": false
+      },
+      {
+        "cid": 10176491,
+        "name": "Acryloylsalicylic Acid",
+        "smiles": "C=CC(=O)OC1=CC=CC=C1C(=O)O",
+        "mw": 192.17,
+        "inchikey": "ZKFOEDSYSPDTEB-UHFFFAOYSA-N",
+        "pubchem_inchikey": "ZKFOEDSYSPDTEB-UHFFFAOYSA-N",
+        "similarity": 0.5938,
+        "scaffold": "c1ccccc1",
+        "scaffold_shared": false,
+        "shared_groups": [],
+        "shared_targets": [],
+        "shared_target_names": [],
+        "atc": [],
+        "chembl_id": "",
+        "note": "未做深度补全（超出 12 个上限），仅结构相似",
+        "tier": "有共同骨架",
+        "threshold": 99,
+        "deep": false,
+        "drug_status": "no_drug_record",
+        "drug_status_note": "未做深度补全，未核实药物记录",
+        "is_named_drug": false
+      },
+      {
+        "cid": 5161,
+        "name": "Salsalate",
+        "smiles": "C1=CC=C(C(=C1)C(=O)OC2=CC=CC=C2C(=O)O)O",
+        "mw": 258.23,
+        "inchikey": "WVYADZUPLLSGPU-UHFFFAOYSA-N",
+        "pubchem_inchikey": "WVYADZUPLLSGPU-UHFFFAOYSA-N",
+        "similarity": 0.5938,
+        "scaffold": "O=C(Oc1ccccc1)c1ccccc1",
+        "scaffold_shared": false,
+        "shared_groups": [],
+        "shared_targets": [],
+        "shared_target_names": [],
+        "atc": [],
+        "chembl_id": "",
+        "note": "未做深度补全（超出 12 个上限），仅结构相似",
+        "tier": "有共同骨架",
+        "threshold": 95,
+        "deep": false,
+        "drug_status": "no_drug_record",
+        "drug_status_note": "未做深度补全，未核实药物记录",
+        "is_named_drug": false
+      },
+      {
+        "cid": 67766,
+        "name": "2-((2-Fluoroacetyl)oxy)benzoic acid",
+        "smiles": "C1=CC=C(C(=C1)C(=O)O)OC(=O)CF",
+        "mw": 198.15,
+        "inchikey": "ISJRKJAXVBVDDK-UHFFFAOYSA-N",
+        "pubchem_inchikey": "ISJRKJAXVBVDDK-UHFFFAOYSA-N",
+        "similarity": 0.5938,
+        "scaffold": "c1ccccc1",
+        "scaffold_shared": false,
+        "shared_groups": [],
+        "shared_targets": [],
+        "shared_target_names": [],
+        "atc": [],
+        "chembl_id": "",
+        "note": "未做深度补全（超出 12 个上限），仅结构相似",
+        "tier": "有共同骨架",
+        "threshold": 95,
+        "deep": false,
+        "drug_status": "no_drug_record",
+        "drug_status_note": "未做深度补全，未核实药物记录",
+        "is_named_drug": false
+      },
+      {
+        "cid": 15278258,
+        "name": "2-(Acetyloxy)-4-methylbenzoic acid",
+        "smiles": "CC1=CC(=C(C=C1)C(=O)O)OC(=O)C",
+        "mw": 194.18,
+        "inchikey": "TYAIGNOSODVIHJ-UHFFFAOYSA-N",
+        "pubchem_inchikey": "TYAIGNOSODVIHJ-UHFFFAOYSA-N",
+        "similarity": 0.5938,
+        "scaffold": "c1ccccc1",
+        "scaffold_shared": false,
+        "shared_groups": [],
+        "shared_targets": [],
+        "shared_target_names": [],
+        "atc": [],
+        "chembl_id": "",
+        "note": "未做深度补全（超出 12 个上限），仅结构相似",
+        "tier": "有共同骨架",
+        "threshold": 95,
+        "deep": false,
+        "drug_status": "no_drug_record",
+        "drug_status_note": "未做深度补全，未核实药物记录",
+        "is_named_drug": false
+      },
+      {
+        "cid": 23251958,
+        "name": "2-(Acetyloxy)-5-methylbenzoic acid",
+        "smiles": "CC1=CC(=C(C=C1)OC(=O)C)C(=O)O",
+        "mw": 194.18,
+        "inchikey": "FYMUQQMPOYILBF-UHFFFAOYSA-N",
+        "pubchem_inchikey": "FYMUQQMPOYILBF-UHFFFAOYSA-N",
+        "similarity": 0.5938,
+        "scaffold": "c1ccccc1",
+        "scaffold_shared": false,
+        "shared_groups": [],
+        "shared_targets": [],
+        "shared_target_names": [],
+        "atc": [],
+        "chembl_id": "",
+        "note": "未做深度补全（超出 12 个上限），仅结构相似",
+        "tier": "有共同骨架",
+        "threshold": 95,
+        "deep": false,
+        "drug_status": "no_drug_record",
+        "drug_status_note": "未做深度补全，未核实药物记录",
+        "is_named_drug": false
+      },
+      {
+        "cid": 80184,
+        "name": "Salicylic acid, chloroacetate",
+        "smiles": "C1=CC=C(C(=C1)C(=O)O)OC(=O)CCl",
+        "mw": 214.6,
+        "inchikey": "LAZUHOPLTJOKNS-UHFFFAOYSA-N",
+        "pubchem_inchikey": "LAZUHOPLTJOKNS-UHFFFAOYSA-N",
+        "similarity": 0.5938,
+        "scaffold": "c1ccccc1",
+        "scaffold_shared": false,
+        "shared_groups": [],
+        "shared_targets": [],
+        "shared_target_names": [],
+        "atc": [],
+        "chembl_id": "",
+        "note": "未做深度补全（超出 12 个上限），仅结构相似",
+        "tier": "有共同骨架",
+        "threshold": 90,
+        "deep": false,
+        "drug_status": "no_drug_record",
+        "drug_status_note": "未做深度补全，未核实药物记录",
+        "is_named_drug": false
+      },
+      {
+        "cid": 223348,
+        "name": "2,4-Bis(acetyloxy)benzoic acid",
+        "smiles": "CC(=O)OC1=CC(=C(C=C1)C(=O)O)OC(=O)C",
+        "mw": 238.19,
+        "inchikey": "GZVIEFAFWBQDLQ-UHFFFAOYSA-N",
+        "pubchem_inchikey": "GZVIEFAFWBQDLQ-UHFFFAOYSA-N",
+        "similarity": 0.5938,
+        "scaffold": "c1ccccc1",
+        "scaffold_shared": false,
+        "shared_groups": [],
+        "shared_targets": [],
+        "shared_target_names": [],
+        "atc": [],
+        "chembl_id": "",
+        "note": "未做深度补全（超出 12 个上限），仅结构相似",
+        "tier": "有共同骨架",
+        "threshold": 90,
+        "deep": false,
+        "drug_status": "no_drug_record",
+        "drug_status_note": "未做深度补全，未核实药物记录",
+        "is_named_drug": false
+      }
+    ],
+    "similar_drugs_meta": {
+      "counts": {
+        "approved": 2,
+        "investigational": 3,
+        "no_drug_record": 35
+      },
+      "named_drugs": [
+        {
+          "cid": 71586929,
+          "name": "ASPIRIN",
+          "similarity": 1.0,
+          "drug_status": "approved",
+          "max_phase": 4.0
+        },
+        {
+          "cid": 10745,
+          "name": "DIPLOSALSALATE",
+          "similarity": 0.8571,
+          "drug_status": "investigational",
+          "max_phase": null
+        },
+        {
+          "cid": 16716,
+          "name": "2-Acetylphenyl acetate",
+          "similarity": 0.7407,
+          "drug_status": "investigational",
+          "max_phase": null
+        },
+        {
+          "cid": 68093,
+          "name": "DIPYROCETYL",
+          "similarity": 0.7,
+          "drug_status": "approved",
+          "max_phase": 2.0
+        },
+        {
+          "cid": 67256,
+          "name": "PHENYLASPIRINATE",
+          "similarity": 0.6774,
+          "drug_status": "investigational",
+          "max_phase": null
+        }
+      ]
+    },
+    "function_summary": "说明书「1 INDICATIONS AND USAGE」原文：「DURLAZA is indicated to:」（术语：适用于）；「Reduce the risk of death and myocardial infarction (MI) in patients with chronic coronary artery disease, such as patients with a history of MI or unstable angina pectoris or with chronic stable angina」（术语：降低死亡风险、心肌梗死、慢性冠状动脉疾病、不稳定型心绞痛、慢性稳定型心绞痛）。ATC 化学主类：A01AD Other agents for local oral treatment、B01AC Platelet aggregation inhibitors excl. heparin、N02BA Salicylic acid and derivatives。说明书页面 https://dailymed.nlm.nih.gov/dailymed/services/drug.cfm?setid=4c2a1403-3862-1efd-0a91-444989222b37。",
+    "mechanism_summary": "说明书「12.1 Mechanism of Action」原文：「Aspirin [acetylsalicylic acid (ASA)] inhibits prostaglandin synthesis resulting in inhibition of platelet aggregation for their lifespan of about 7-10 days」（术语：抑制、前列腺素、血小板聚集） 「The acetyl group of aspirin binds with a serine residue of cyclooxygenase-1 (COX-1), resulting in irreversible inactivation of the enzyme」（术语：丝氨酸残基、环氧合酶、不可逆失活） 「Inhibition of COX-1 prevents conversion of arachidonic acid to thromboxane A2 (TXA2), which is a potent agonist of platelet aggregation」（术语：抑制、环氧合酶、预防、花生四烯酸、血栓素、血小板聚集）。来源 DailyMed 说明书 12.1 Mechanism of Action。ChEMBL 机制记录：Cyclooxygenase inhibitor。",
+    "function_summary_zh": {
+      "text": "DURLAZA的适应症为：用于有慢性冠状动脉疾病的患者，降低死亡与心肌梗死的风险。在需要快速起效的情况下（如心肌梗死的急性期治疗或经皮冠状动脉介入），应使用速释阿司匹林而不是DURLAZA。",
+      "sentences": [
+        {
+          "zh": "DURLAZA的适应症为：用于有慢性冠状动脉疾病的患者，降低死亡与心肌梗死的风险",
+          "template": "I1+I2",
+          "source_index": 0,
+          "source_en": "DURLAZA is indicated to Reduce the risk of death and myocardial infarction (MI) in patients with chronic coronary artery disease, such as patients with a history of MI or unstable angina pectoris or with chronic stable angina"
+        },
+        {
+          "zh": "在需要快速起效的情况下（如心肌梗死的急性期治疗或经皮冠状动脉介入），应使用速释阿司匹林而不是DURLAZA",
+          "template": "I4",
+          "source_index": 3,
+          "source_en": "Use immediate-release aspirin, not DURLAZA in situations where a rapid onset of action is required (such as acute treatment of myocardial infarction or before percutaneous coronary intervention)"
+        }
+      ],
+      "unmatched": [
+        {
+          "source_index": 2,
+          "source_en": "Reduce the risk of death and recurrent stroke in patients who have had an ischemic stroke or transient ischemic attack Limitation of Use"
+        }
+      ],
+      "coverage": {
+        "sentences_total": 4,
+        "sentences_rewritten": 3
+      },
+      "section_title": "1 INDICATIONS AND USAGE",
+      "policy": "每句 zh 都带 source_index 指回说明书原句，模板 ID 可审计；槽位含术语表未覆盖内容时整句不译，未命中模板的句子只留在 unmatched 里，绝不新增原文没有的信息"
+    },
+    "mechanism_summary_zh": {
+      "text": "Aspirin抑制前列腺素合成，从而抑制血小板聚集。aspirin的乙酰基与环氧合酶-1（COX-1）的丝氨酸残基结合，导致该酶的不可逆失活。抑制环氧合酶-1（COX-1）可阻止花生四烯酸转化为血栓素 A2（TXA2）。",
+      "sentences": [
+        {
+          "zh": "Aspirin抑制前列腺素合成，从而抑制血小板聚集",
+          "template": "M1",
+          "source_index": 0,
+          "source_en": "Aspirin [acetylsalicylic acid (ASA)] inhibits prostaglandin synthesis resulting in inhibition of platelet aggregation for their lifespan of about 7-10 days"
+        },
+        {
+          "zh": "aspirin的乙酰基与环氧合酶-1（COX-1）的丝氨酸残基结合，导致该酶的不可逆失活",
+          "template": "M2",
+          "source_index": 1,
+          "source_en": "The acetyl group of aspirin binds with a serine residue of cyclooxygenase-1 (COX-1), resulting in irreversible inactivation of the enzyme"
+        },
+        {
+          "zh": "抑制环氧合酶-1（COX-1）可阻止花生四烯酸转化为血栓素 A2（TXA2）",
+          "template": "M3",
+          "source_index": 2,
+          "source_en": "Inhibition of COX-1 prevents conversion of arachidonic acid to thromboxane A2 (TXA2), which is a potent agonist of platelet aggregation"
+        }
+      ],
+      "unmatched": [],
+      "coverage": {
+        "sentences_total": 3,
+        "sentences_rewritten": 3
+      },
+      "section_title": "12.1 Mechanism of Action",
+      "policy": "每句 zh 都带 source_index 指回说明书原句，模板 ID 可审计；槽位含术语表未覆盖内容时整句不译，未命中模板的句子只留在 unmatched 里，绝不新增原文没有的信息",
+      "source": "DailyMed 说明书 12.1 Mechanism of Action"
+    },
+    "indication_keywords": [
+      "myocardial infarction",
+      "coronary artery disease",
+      "angina",
+      "stroke",
+      "transient ischemic attack"
+    ],
+    "coverage": {
+      "label_source": "DailyMed SPL XML",
+      "spl_setid": "4c2a1403-3862-1efd-0a91-444989222b37",
+      "sections_available": [
+        "adverse_reactions",
+        "clinical_pharmacology",
+        "contraindications",
+        "dosage_and_administration",
+        "drug_interactions",
+        "indications",
+        "mechanism_of_action",
+        "warnings"
+      ],
+      "sections_unavailable": [
+        "boxed_warning"
+      ],
+      "similar_count": 40,
+      "similar_deep": 12,
+      "similar_named_drugs": 5,
+      "atc_count": 18,
+      "has_function_summary": true,
+      "has_mechanism_summary": true,
+      "mechanism_zh_sentences": 3,
+      "function_zh_sentences": 3,
+      "missing_is_document_property": true
+    }
+  },
+  "evidence": [
+    {
+      "source": "PubChem 化合物记录",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/2244",
+      "note": "CID 2244",
+      "retrieved": "2026-12-18T07:11:46+00:00"
+    },
+    {
+      "source": "ChEMBL 分子记录",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__standard_inchi_key=BSYNRYMUTXBXSQ-UHFFFAOYSA-N",
+      "note": "CHEMBL25 ASPIRIN",
+      "retrieved": "2026-12-18T07:11:54+00:00"
+    },
+    {
+      "source": "RxNorm ATC 分类",
+      "url": "https://rxnav.nlm.nih.gov/REST/rxclass/class/byDrugName.json?drugName=Aspirin&relaSource=ATC",
+      "note": "drugName=Aspirin 命中 4 个 ATC 类",
+      "retrieved": "2026-12-18T07:11:54+00:00"
+    },
+    {
+      "source": "DailyMed SPL 检索",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Aspirin",
+      "note": "drug_name=Aspirin 命中 50 条",
+      "retrieved": "2026-12-18T07:11:58+00:00"
+    },
+    {
+      "source": "DailyMed SPL 检索",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=ACETYLSALICYLIC%20ACID",
+      "note": "drug_name=ACETYLSALICYLIC ACID 命中 23 条",
+      "retrieved": "2026-12-18T07:11:58+00:00"
+    },
+    {
+      "source": "ChEMBL ATC 分类表",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/atc_class.json?level5__in=B01AC06%2CN02BA01%2CN02BA51%2CA01AD05%2CN02BA71%2CA01AD%2CB01AC%2CN02BA%2CN02AJ",
+      "note": "取到 5 个代码的各级描述",
+      "retrieved": "2026-12-18T07:12:03+00:00"
+    },
+    {
+      "source": "DailyMed SPL 说明书",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/4c2a1403-3862-1efd-0a91-444989222b37.xml",
+      "note": "DURLAZA (ACETYLSALICYLIC ACID) CAPSULE, EXTENDED RELEASE [NEW HAVEN PHARMACEUTIC（HUMAN PRESCRIPTION DRUG LABEL）",
+      "retrieved": "2026-12-18T07:12:04+00:00"
+    },
+    {
+      "source": "ChEMBL 分子记录",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__standard_inchi_key=BSYNRYMUTXBXSQ-UHFFFAOYSA-N",
+      "note": "CHEMBL25 ASPIRIN",
+      "retrieved": "2026-12-18T07:12:05+00:00"
+    },
+    {
+      "source": "ChEMBL 机制记录",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json?molecule_chembl_id=CHEMBL25",
+      "note": "1 条机制",
+      "retrieved": "2026-12-18T07:12:05+00:00"
+    },
+    {
+      "source": "PubChem 结构相似搜索",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/fastsimilarity_2d/cid/2244/cids/JSON?Threshold=85&MaxRecords=100",
+      "note": "fastsimilarity_2d cid=2244，4 档阈值并发复核；RDKit ECFP4 复核 ≥ 0.5",
+      "retrieved": "2026-12-18T07:12:05+00:00"
+    },
+    {
+      "source": "ChEMBL 分子记录（批量）",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__standard_inchi_key__in=…",
+      "note": "命中 5/12 个类似药",
+      "retrieved": "2026-12-18T07:12:05+00:00"
+    },
+    {
+      "source": "ChEMBL 机制记录（批量）",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json?molecule_chembl_id__in=…",
+      "note": "命中 1 个类似药的机制",
+      "retrieved": "2026-12-18T07:12:05+00:00"
+    },
+    {
+      "source": "类似药药物状态（ChEMBL）",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__standard_inchi_key__in=…",
+      "note": "已上市 2 个、在研 3 个、无药物记录 35 个",
+      "retrieved": "2026-12-18T07:12:05+00:00"
+    }
+  ],
+  "warnings": [
+    "说明书节：拿到 8 个（adverse_reactions, clinical_pharmacology, contraindications, dosage_and_administration, drug_interactions, indications, mechanism_of_action, warnings）；缺失 1 个（boxed_warning）"
+  ],
+  "errors": [],
+  "started_at": "2026-12-18T07:11:46+00:00",
+  "duration_ms": 19349,
+  "skipped": false
+}

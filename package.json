@@ -1,0 +1,29 @@
+{
+  "name": "biopredict",
+  "version": "0.1.0",
+  "description": "BioPredict — 药物分子多模块分析流水线：官能团/化学本体、3D 结构、说明书与类似药物检索、知识图谱机理与副作用，输出 HTML 控制台与 PDF 报告。",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "python",
+    "web",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.2.2-rc.1 <0.3.0-0"
+  },
+  "license": "MIT"
+}

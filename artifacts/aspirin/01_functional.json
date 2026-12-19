@@ -1,0 +1,883 @@
+{
+  "id": "functional",
+  "index": 1,
+  "title": "官能团与化学本体：官能团识别 + 物化性质",
+  "ok": true,
+  "data": {
+    "functional_groups": [
+      {
+        "key": "carboxylic_acid",
+        "name": "羧酸",
+        "name_en": "carboxylic acid",
+        "category": "酸性/极性",
+        "polarity": "极性可电离",
+        "smarts": "[CX3](=O)[OX2H1]",
+        "count": 1,
+        "count_basis": "centre",
+        "match_count": 1,
+        "centres": [
+          10
+        ],
+        "atoms": [
+          10,
+          11,
+          12
+        ],
+        "description": "pKa 常在 3–5，生理 pH 下电离成阴离子；提供氢键给体，也常是金属配位点"
+      },
+      {
+        "key": "ester",
+        "name": "酯",
+        "name_en": "ester",
+        "category": "极性",
+        "polarity": "极性弱",
+        "smarts": "[#6][CX3](=O)[OX2H0][#6]",
+        "count": 1,
+        "count_basis": "centre",
+        "match_count": 1,
+        "centres": [
+          1
+        ],
+        "atoms": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "氢键给体能力弱，常作前药或降低极性；体内可被酯酶水解"
+      },
+      {
+        "key": "benzene",
+        "name": "苯环",
+        "name_en": "benzene ring",
+        "category": "芳环",
+        "polarity": "非极性",
+        "smarts": "c1ccccc1",
+        "count": 1,
+        "count_basis": "match",
+        "match_count": 1,
+        "centres": [],
+        "atoms": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "description": "最基本的芳香骨架，提供疏水堆积；取代模式决定代谢与毒性"
+      }
+    ],
+    "ring_systems": [
+      {
+        "type": "aromatic",
+        "size": 6,
+        "heteroatoms": [],
+        "atoms": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "fused": false
+      }
+    ],
+    "physchem": {
+      "mw": {
+        "label": "分子量",
+        "value": 180.159,
+        "unit": "g/mol",
+        "basis": "predicted",
+        "method": "RDKit Descriptors.MolWt",
+        "source_url": ""
+      },
+      "exact_mass": {
+        "label": "精确质量",
+        "value": 180.0423,
+        "unit": "Da",
+        "basis": "predicted",
+        "method": "RDKit ExactMolWt",
+        "source_url": ""
+      },
+      "logp": {
+        "label": "logP（Crippen）",
+        "value": 1.3101,
+        "unit": "",
+        "basis": "predicted",
+        "method": "RDKit Crippen MolLogP",
+        "source_url": ""
+      },
+      "tpsa": {
+        "label": "TPSA",
+        "value": 63.6,
+        "unit": "Å²",
+        "basis": "predicted",
+        "method": "Ertl TPSA (RDKit)",
+        "source_url": ""
+      },
+      "hbd": {
+        "label": "氢键给体数",
+        "value": 1.0,
+        "unit": "",
+        "basis": "predicted",
+        "method": "RDKit Lipinski.NumHDonors",
+        "source_url": ""
+      },
+      "hba": {
+        "label": "氢键受体数",
+        "value": 3.0,
+        "unit": "",
+        "basis": "predicted",
+        "method": "RDKit Lipinski.NumHAcceptors",
+        "source_url": ""
+      },
+      "rotatable_bonds": {
+        "label": "可旋转键",
+        "value": 2.0,
+        "unit": "",
+        "basis": "predicted",
+        "method": "RDKit Lipinski.NumRotatableBonds",
+        "source_url": ""
+      },
+      "rings": {
+        "label": "环数",
+        "value": 1.0,
+        "unit": "",
+        "basis": "predicted",
+        "method": "RDKit CalcNumRings",
+        "source_url": ""
+      },
+      "aromatic_rings": {
+        "label": "芳香环数",
+        "value": 1.0,
+        "unit": "",
+        "basis": "predicted",
+        "method": "RDKit CalcNumAromaticRings",
+        "source_url": ""
+      },
+      "heavy_atoms": {
+        "label": "重原子数",
+        "value": 13.0,
+        "unit": "",
+        "basis": "predicted",
+        "method": "RDKit",
+        "source_url": ""
+      },
+      "fraction_csp3": {
+        "label": "sp³ 碳比例",
+        "value": 0.1111,
+        "unit": "",
+        "basis": "predicted",
+        "method": "RDKit CalcFractionCSP3",
+        "source_url": ""
+      },
+      "molar_refractivity": {
+        "label": "摩尔折射率",
+        "value": 44.7103,
+        "unit": "",
+        "basis": "predicted",
+        "method": "RDKit Crippen MolMR",
+        "source_url": ""
+      },
+      "charge": {
+        "label": "形式电荷",
+        "value": 0.0,
+        "unit": "",
+        "basis": "predicted",
+        "method": "RDKit GetFormalCharge",
+        "source_url": ""
+      },
+      "boiling_point": {
+        "label": "Boiling Point",
+        "value": "284 °F at 760 mmHg (decomposes) (NTP, 1992)",
+        "unit": "°F",
+        "basis": "measured",
+        "method": "PubChem PUG-View 收录的实验值（原文照录，含温度/条件）",
+        "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/2244#section=Boiling-Point"
+      },
+      "melting_point": {
+        "label": "Melting Point",
+        "value": "275 °F (NTP, 1992)",
+        "unit": "°F",
+        "basis": "measured",
+        "method": "PubChem PUG-View 收录的实验值（原文照录，含温度/条件）",
+        "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/2244#section=Melting-Point"
+      },
+      "flash_point": {
+        "label": "Flash Point",
+        "value": "482 °F (NTP, 1992)",
+        "unit": "°F",
+        "basis": "measured",
+        "method": "PubChem PUG-View 收录的实验值（原文照录，含温度/条件）",
+        "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/2244#section=Flash-Point"
+      },
+      "solubility": {
+        "label": "Solubility",
+        "value": "less than 1 mg/mL at 73 °F (NTP, 1992)",
+        "unit": "°F",
+        "basis": "measured",
+        "method": "PubChem PUG-View 收录的实验值（原文照录，含温度/条件）",
+        "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/2244#section=Solubility"
+      },
+      "density": {
+        "label": "Density",
+        "value": "1.4 (NTP, 1992) - Denser than water; will sink",
+        "unit": "g/cm³",
+        "basis": "measured",
+        "method": "PubChem PUG-View 收录的实验值（原文照录，含温度/条件）",
+        "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/2244#section=Density"
+      },
+      "vapor_pressure": {
+        "label": "Vapor Pressure",
+        "value": "0 mmHg (approx) (NIOSH, 2024)",
+        "unit": "mmHg",
+        "basis": "measured",
+        "method": "PubChem PUG-View 收录的实验值（原文照录，含温度/条件）",
+        "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/2244#section=Vapor-Pressure"
+      },
+      "logp_measured": {
+        "label": "LogP",
+        "value": "1.18",
+        "unit": "",
+        "basis": "measured",
+        "method": "PubChem PUG-View 收录的实验值（原文照录，含温度/条件）",
+        "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/2244#section=LogP"
+      },
+      "pka_measured": {
+        "label": "Dissociation Constants",
+        "value": "3.47",
+        "unit": "",
+        "basis": "measured",
+        "method": "PubChem PUG-View 收录的实验值（原文照录，含温度/条件）",
+        "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/2244#section=Dissociation-Constants"
+      },
+      "chembl_alogp": {
+        "label": "ALOGP（ChEMBL）",
+        "value": 1.31,
+        "unit": "",
+        "basis": "predicted",
+        "method": "ChEMBL 计算的 ALOGP",
+        "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL25/"
+      },
+      "oral_absorption": {
+        "label": "口服吸收（Egan 规则）",
+        "value": "很可能良好",
+        "basis": "heuristic",
+        "method": "Egan：TPSA 63.6 ≤ 131.6 且 logP 1.31 ≤ 5.88",
+        "source_url": ""
+      },
+      "bbb_penetration": {
+        "label": "血脑屏障通透（启发式）",
+        "value": "较可能透过",
+        "basis": "heuristic",
+        "method": "常用经验阈值：TPSA ≤ 90（当前 63.6）、HBD ≤ 3（1）、MW ≤ 450（180.2）、logP ≥ 1（1.3101）",
+        "source_url": ""
+      }
+    },
+    "druglikeness": {
+      "qed": 0.5501,
+      "lipinski": {
+        "name": "Lipinski 五规则",
+        "pass": true,
+        "violations": 0,
+        "failed": [],
+        "criteria": [
+          "MW 180.2 ≤ 500",
+          "logP 1.31 ≤ 5",
+          "HBD 1 ≤ 5",
+          "HBA 3 ≤ 10"
+        ],
+        "total": 4
+      },
+      "veber": {
+        "name": "Veber 规则",
+        "pass": true,
+        "violations": 0,
+        "failed": [],
+        "criteria": [
+          "可旋转键 2 ≤ 10",
+          "TPSA 63.6 ≤ 140 Å²"
+        ],
+        "total": 2
+      },
+      "egan": {
+        "name": "Egan 口服吸收",
+        "pass": true,
+        "violations": 0,
+        "failed": [],
+        "criteria": [
+          "TPSA 63.6 ≤ 131.6 Å²",
+          "logP 1.31 ≤ 5.88"
+        ],
+        "total": 2
+      },
+      "ghose": {
+        "name": "Ghose 类药性",
+        "pass": true,
+        "violations": 0,
+        "failed": [],
+        "criteria": [
+          "MW 180.2 在 160–480",
+          "logP 1.31 在 -0.4–5.6",
+          "可旋转键 2 ≤ 10"
+        ],
+        "total": 3
+      },
+      "muegge": {
+        "name": "Muegge 类药性",
+        "pass": false,
+        "violations": 1,
+        "failed": [
+          "MW 180.2 在 200–600"
+        ],
+        "criteria": [
+          "MW 180.2 在 200–600",
+          "可旋转键 2 ≤ 15"
+        ],
+        "total": 2
+      }
+    },
+    "druglikeness_conclusion": "满足 Lipinski、Veber、Egan、Ghose；Muegge 违反 1/2（MW 180.2 在 200–600）；QED 0.550（综合类药性中等）。以上均为规则性判断，不代表实际可成药性。",
+    "ontology": {
+      "chebi_ids": [
+        "CHEBI:15365"
+      ],
+      "chebi_label": "acetylsalicylic acid",
+      "chebi_url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:15365",
+      "chebi_parents": [
+        "salicylic acid",
+        "benzoic acids",
+        "phenyl acetates",
+        "salicylates"
+      ],
+      "chebi_parent_terms": [
+        {
+          "label": "salicylic acid",
+          "chebi_id": "CHEBI:16914",
+          "relation": "has functional parent"
+        },
+        {
+          "label": "benzoic acids",
+          "chebi_id": "CHEBI:22723",
+          "relation": "is a"
+        },
+        {
+          "label": "phenyl acetates",
+          "chebi_id": "CHEBI:140310",
+          "relation": "is a"
+        },
+        {
+          "label": "salicylates",
+          "chebi_id": "CHEBI:26596",
+          "relation": "is a"
+        }
+      ],
+      "chebi_roles": [
+        {
+          "label": "non-steroidal anti-inflammatory drug",
+          "chebi_id": "CHEBI:35475",
+          "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:35475",
+          "categories": [
+            "application"
+          ],
+          "definition": "An anti-inflammatory drug that is not a steroid. In addition to anti-inflammatory actions, non-steroidal anti-inflammatory drugs have analgesic, antipyretic, and platelet-inhibitory actions. They act by blocking the synthesis of prostaglandins by inhibiting cyclooxygenase, which converts arachidonic acid to cyclic endoperoxides, precursors of prostaglandins."
+        },
+        {
+          "label": "non-narcotic analgesic",
+          "chebi_id": "CHEBI:35481",
+          "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:35481",
+          "categories": [
+            "application",
+            "biological_role"
+          ],
+          "definition": "A drug that has principally analgesic, antipyretic and anti-inflammatory actions. Non-narcotic analgesics do not bind to opioid receptors."
+        },
+        {
+          "label": "antiatherosclerotic agent",
+          "chebi_id": "CHEBI:145947",
+          "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:145947",
+          "categories": [
+            "application"
+          ],
+          "definition": "A cardiovascular drug that prevents atherosclerosis (a disease in which the inside of an artery narrows due to the build up of plaque). Compare with <a href=\"https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:50855\" target=\"_blank\">antiatherogenic agent</a>."
+        },
+        {
+          "label": "antitubercular agent",
+          "chebi_id": "CHEBI:33231",
+          "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:33231",
+          "categories": [
+            "application",
+            "biological_role"
+          ],
+          "definition": "A substance that kills or slows the growth of <em>Mycobacterium tuberculosis</em> and is used in the treatment of tuberculosis."
+        },
+        {
+          "label": "vulnerary",
+          "chebi_id": "CHEBI:73336",
+          "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:73336",
+          "categories": [
+            "application"
+          ],
+          "definition": "A drug used in treating and healing of wounds."
+        },
+        {
+          "label": "anti-HIV agent",
+          "chebi_id": "CHEBI:64946",
+          "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:64946",
+          "categories": [
+            "biological_role"
+          ],
+          "definition": "An antiviral agent that destroys or inhibits the replication of the human immunodeficiency virus."
+        },
+        {
+          "label": "geroprotector",
+          "chebi_id": "CHEBI:176497",
+          "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:176497",
+          "categories": [
+            "application"
+          ],
+          "definition": "Any compound that supports healthy aging, slows the biological aging process, or extends lifespan."
+        },
+        {
+          "label": "plant activator",
+          "chebi_id": "CHEBI:73182",
+          "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:73182",
+          "categories": [
+            "application"
+          ],
+          "definition": "Any compound that protects plants by activating their defence mechanisms."
+        },
+        {
+          "label": "drug allergen",
+          "chebi_id": "CHEBI:88188",
+          "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:88188",
+          "categories": [
+            "application",
+            "biological_role"
+          ],
+          "definition": "Any drug which causes the onset of an allergic reaction."
+        },
+        {
+          "label": "platelet aggregation inhibitor",
+          "chebi_id": "CHEBI:50427",
+          "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:50427",
+          "categories": [
+            "application"
+          ],
+          "definition": "A drug or agent which antagonizes or impairs any mechanism leading to blood platelet aggregation, whether during the phases of activation and shape change or following the dense-granule release reaction and stimulation of the prostaglandin-thromboxane system."
+        },
+        {
+          "label": "antipyretic",
+          "chebi_id": "CHEBI:35493",
+          "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:35493",
+          "categories": [
+            "application"
+          ],
+          "definition": "A drug that prevents or reduces fever by lowering the body temperature from a raised state. An antipyretic will not affect the normal body temperature if one does not have fever. Antipyretics cause the hypothalamus to override an interleukin-induced increase in temperature. The body will then work to lower the temperature and the result is a reduction in fever."
+        },
+        {
+          "label": "cyclooxygenase 2 inhibitor",
+          "chebi_id": "CHEBI:50629",
+          "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:50629",
+          "categories": [
+            "biological_role"
+          ],
+          "definition": "A cyclooxygenase inhibitor that interferes with the action of cyclooxygenase 2."
+        },
+        {
+          "label": "cyclooxygenase 1 inhibitor",
+          "chebi_id": "CHEBI:50630",
+          "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:50630",
+          "categories": [
+            "biological_role"
+          ],
+          "definition": "A cyclooxygenase inhibitor that interferes with the action of cyclooxygenase 1."
+        },
+        {
+          "label": "prostaglandin antagonist",
+          "chebi_id": "CHEBI:49023",
+          "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:49023",
+          "categories": [
+            "application",
+            "biological_role"
+          ],
+          "definition": "A compound that inhibits the action of prostaglandins."
+        },
+        {
+          "label": "teratogenic agent",
+          "chebi_id": "CHEBI:50905",
+          "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:50905",
+          "categories": [
+            "biological_role"
+          ],
+          "definition": "A role played by a chemical compound  in biological systems with adverse consequences in embryo developments, leading to birth defects, embryo death or altered development, growth retardation and functional defect."
+        },
+        {
+          "label": "anticoagulant",
+          "chebi_id": "CHEBI:50249",
+          "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:50249",
+          "categories": [
+            "application"
+          ],
+          "definition": "An agent that prevents blood clotting."
+        },
+        {
+          "label": "EC 1.1.1.188 (prostaglandin-F synthase) inhibitor",
+          "chebi_id": "CHEBI:77425",
+          "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:77425",
+          "categories": [
+            "biological_role"
+          ],
+          "definition": "An EC 1.1.1.* (oxidoreductase acting on donor CH-OH group, NAD<small><sup>+</small></sup> or NADP<small><sup>+</small></sup> acceptor) inhibitor that interferes with the action of prostaglandin-F synthase (EC 1.1.1.188)."
+        },
+        {
+          "label": "cardiovascular drug",
+          "chebi_id": "CHEBI:35554",
+          "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:35554",
+          "categories": [
+            "application"
+          ],
+          "definition": "A drug that affects the rate or intensity of cardiac contraction, blood vessel diameter or blood volume."
+        },
+        {
+          "label": "antineoplastic agent",
+          "chebi_id": "CHEBI:35610",
+          "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:35610",
+          "categories": [
+            "application"
+          ],
+          "definition": "A substance that inhibits or prevents the proliferation of neoplasms."
+        },
+        {
+          "label": "anti-anaemic agent",
+          "chebi_id": "CHEBI:75835",
+          "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:75835",
+          "categories": [
+            "application"
+          ],
+          "definition": "A compound which increases either the number of red cells or the amount of haemoglobin in the blood."
+        },
+        {
+          "label": "anti-asthmatic agent",
+          "chebi_id": "CHEBI:65023",
+          "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:65023",
+          "categories": [
+            "application"
+          ],
+          "definition": "Any compound that has anti-asthmatic effects."
+        },
+        {
+          "label": "anti-arrhythmia drug",
+          "chebi_id": "CHEBI:38070",
+          "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:38070",
+          "categories": [
+            "application"
+          ],
+          "definition": "A drug used for the treatment or prevention of cardiac arrhythmias. Anti-arrhythmia drugs may affect the polarisation-repolarisation phase of the action potential, its excitability or refractoriness, or impulse conduction or membrane responsiveness within cardiac fibres."
+        },
+        {
+          "label": "analgesic",
+          "chebi_id": "CHEBI:35480",
+          "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:35480",
+          "categories": [
+            "application",
+            "biological_role"
+          ],
+          "definition": "An agent capable of relieving pain without the loss of consciousness or without producing anaesthesia. In addition, analgesic is a role played by a compound which is exhibited by a capability to cause a reduction of pain symptoms."
+        },
+        {
+          "label": "antipsychotic agent",
+          "chebi_id": "CHEBI:35476",
+          "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:35476",
+          "categories": [
+            "application"
+          ],
+          "definition": "Antipsychotic drugs are agents that control agitated psychotic behaviour, alleviate acute psychotic states, reduce psychotic symptoms, and exert a quieting effect."
+        },
+        {
+          "label": "ophthalmology drug",
+          "chebi_id": "CHEBI:66981",
+          "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:66981",
+          "categories": [
+            "application"
+          ],
+          "definition": "Any compound used for the treatment of eye conditions or eye diseases."
+        },
+        {
+          "label": "anti-inflammatory agent",
+          "chebi_id": "CHEBI:67079",
+          "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:67079",
+          "categories": [
+            "application"
+          ],
+          "definition": "Any compound that has anti-inflammatory effects."
+        },
+        {
+          "label": "antidepressant",
+          "chebi_id": "CHEBI:35469",
+          "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:35469",
+          "categories": [
+            "application"
+          ],
+          "definition": "Antidepressants are mood-stimulating drugs used primarily in the treatment of affective disorders and related conditions."
+        },
+        {
+          "label": "hypoglycemic agent",
+          "chebi_id": "CHEBI:35526",
+          "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:35526",
+          "categories": [
+            "application"
+          ],
+          "definition": "A drug which lowers the blood glucose level."
+        },
+        {
+          "label": "anti-ulcer drug",
+          "chebi_id": "CHEBI:49201",
+          "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:49201",
+          "categories": [
+            "application"
+          ],
+          "definition": "One of various classes of drugs with different action mechanisms used to treat or ameliorate peptic ulcer or irritation of the gastrointestinal tract."
+        },
+        {
+          "label": "antihypertensive agent",
+          "chebi_id": "CHEBI:35674",
+          "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:35674",
+          "categories": [
+            "application"
+          ],
+          "definition": "Any drug used in the treatment of acute or chronic vascular hypertension regardless of pharmacological mechanism."
+        },
+        {
+          "label": "antiviral agent",
+          "chebi_id": "CHEBI:22587",
+          "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:22587",
+          "categories": [
+            "biological_role"
+          ],
+          "definition": "A substance that destroys or inhibits replication of viruses."
+        },
+        {
+          "label": "antimicrobial agent",
+          "chebi_id": "CHEBI:33281",
+          "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:33281",
+          "categories": [
+            "biological_role"
+          ],
+          "definition": "A substance that kills or slows the growth of microorganisms, including bacteria, viruses, fungi and protozoans."
+        },
+        {
+          "label": "immunosuppressive agent",
+          "chebi_id": "CHEBI:35705",
+          "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:35705",
+          "categories": [
+            "application",
+            "biological_role"
+          ],
+          "definition": "An agent that suppresses immune function by one of several mechanisms of action. Classical cytotoxic immunosuppressants act by inhibiting DNA synthesis. Others may act through activation of T-cells or by inhibiting the activation of helper cells. In addition, an immunosuppressive agent is a role played by a compound which is exhibited by a capability to diminish the extent and/or voracity of an immune response."
+        },
+        {
+          "label": "antibacterial agent",
+          "chebi_id": "CHEBI:33282",
+          "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:33282",
+          "categories": [
+            "biological_role"
+          ],
+          "definition": "A substance (or active part thereof) that kills or slows the growth of bacteria."
+        },
+        {
+          "label": "antispasmodic drug",
+          "chebi_id": "CHEBI:53784",
+          "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:53784",
+          "categories": [
+            "application"
+          ],
+          "definition": "A drug that suppresses spasms. These are usually caused by smooth muscle contraction, especially in tubular organs. The effect is to prevent spasms of the stomach, intestine or urinary bladder."
+        }
+      ],
+      "mesh_terms": [
+        "Aspirin"
+      ],
+      "mesh_tree_numbers": [
+        "D02.455.426.559.389.657.410.595.176"
+      ],
+      "mesh_descriptors": [
+        {
+          "id": "D001241",
+          "label": "Aspirin",
+          "url": "https://id.nlm.nih.gov/mesh/D001241.json",
+          "tree_numbers": [
+            "D02.455.426.559.389.657.410.595.176"
+          ],
+          "broader_descriptors": [
+            {
+              "id": "D012459",
+              "label": "Salicylates",
+              "url": "https://id.nlm.nih.gov/mesh/D012459"
+            }
+          ],
+          "pharmacological_actions": [
+            {
+              "id": "D010975",
+              "label": "Platelet Aggregation Inhibitors",
+              "url": "https://id.nlm.nih.gov/mesh/D010975"
+            },
+            {
+              "id": "D058633",
+              "label": "Antipyretics",
+              "url": "https://id.nlm.nih.gov/mesh/D058633"
+            },
+            {
+              "id": "D000894",
+              "label": "Anti-Inflammatory Agents, Non-Steroidal",
+              "url": "https://id.nlm.nih.gov/mesh/D000894"
+            },
+            {
+              "id": "D005343",
+              "label": "Fibrinolytic Agents",
+              "url": "https://id.nlm.nih.gov/mesh/D005343"
+            },
+            {
+              "id": "D016861",
+              "label": "Cyclooxygenase Inhibitors",
+              "url": "https://id.nlm.nih.gov/mesh/D016861"
+            }
+          ]
+        }
+      ],
+      "atc": [
+        {
+          "code": "A01AD",
+          "meaning": "Other agents for local oral treatment",
+          "level": 4,
+          "url": "https://www.whocc.no/atc_ddd_index/?code=A01AD"
+        },
+        {
+          "code": "B01AC",
+          "meaning": "Platelet aggregation inhibitors excl. heparin",
+          "level": 4,
+          "url": "https://www.whocc.no/atc_ddd_index/?code=B01AC"
+        },
+        {
+          "code": "N02AJ",
+          "meaning": "Opioids in combination with non-opioid analgesics",
+          "level": 4,
+          "url": "https://www.whocc.no/atc_ddd_index/?code=N02AJ"
+        },
+        {
+          "code": "N02BA",
+          "meaning": "Salicylic acid and derivatives",
+          "level": 4,
+          "url": "https://www.whocc.no/atc_ddd_index/?code=N02BA"
+        }
+      ],
+      "classyfire": {
+        "kingdom": "Organic compounds",
+        "superclass": "Benzenoids",
+        "cls": "Benzene and substituted derivatives",
+        "subclass": "Benzoic acids and derivatives",
+        "direct_parent": "Acylsalicylic acids",
+        "molecular_framework": "Aromatic homomonocyclic compounds",
+        "ancestors": [
+          "Acylsalicylic acids",
+          "Acylsalicylic acids and derivatives",
+          "Benzene and substituted derivatives",
+          "Benzenoids",
+          "Benzoic acids",
+          "Benzoic acids and derivatives",
+          "Benzoyl derivatives",
+          "Carbonyl compounds",
+          "Carboxylic acid derivatives",
+          "Carboxylic acid esters",
+          "Carboxylic acids",
+          "Carboxylic acids and derivatives",
+          "Chemical entities",
+          "Dicarboxylic acids and derivatives",
+          "Hydrocarbon derivatives",
+          "Hydroxybenzoic acid derivatives",
+          "Organic acids and derivatives",
+          "Organic compounds",
+          "Organic oxides",
+          "Organic oxygen compounds",
+          "Organooxygen compounds",
+          "Phenol esters",
+          "Phenoxy compounds",
+          "Salicylic acid and derivatives"
+        ],
+        "classification_version": "2.1",
+        "transport": "https"
+      },
+      "classyfire_basis": "ClassyFire 基于规范 InChIKey 的结构分类；分类层级按其原始响应映射，并非 ChEBI 祖先路径",
+      "source_urls": {
+        "chebi": "https://www.ebi.ac.uk/chebi/backend/api/public/compound/CHEBI%3A15365",
+        "classyfire": "https://classyfire.wishartlab.com/entities/BSYNRYMUTXBXSQ-UHFFFAOYSA-N.json",
+        "mesh": "https://meshb.nlm.nih.gov/record/ui?name=Aspirin",
+        "atc": "https://www.whocc.no/atc_ddd_index/?code=A01AD"
+      }
+    },
+    "scaffold_smiles": "c1ccccc1",
+    "alerts": [
+      {
+        "catalog": "Brenk",
+        "name": "phenol_ester",
+        "level": "warn",
+        "note": "含毒性/不稳定/反应性片段，需人工评估"
+      }
+    ],
+    "smarts_library_size": 92,
+    "rdkit_version": "2026.09.2",
+    "notes": [
+      "官能团由 SMARTS 子结构匹配，一个原子可能同时属于多个类别（如酯与醚）",
+      "物化性质中 basis=measured 为 PubChem 收录的实验值，predicted 为算法计算值，heuristic 为按规则推断，unavailable 为数据源未提供",
+      "pKa 无开源预测器；此处只给按官能团的近似区间，不冒充预测值"
+    ]
+  },
+  "evidence": [
+    {
+      "source": "ChEBI",
+      "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:15365",
+      "note": "acetylsalicylic acid（InChIKey 精确核验）",
+      "retrieved": "2026-12-18T07:11:37+00:00"
+    },
+    {
+      "source": "ClassyFire",
+      "url": "https://classyfire.wishartlab.com/entities/BSYNRYMUTXBXSQ-UHFFFAOYSA-N.json",
+      "note": "结构键查询返回化学分类层级",
+      "retrieved": "2026-12-18T07:11:37+00:00"
+    },
+    {
+      "source": "MeSH",
+      "url": "https://meshb.nlm.nih.gov/record/ui?name=Aspirin",
+      "note": "Aspirin",
+      "retrieved": "2026-12-18T07:11:41+00:00"
+    },
+    {
+      "source": "ATC / RxClass",
+      "url": "https://www.whocc.no/atc_ddd_index/?code=A01AD",
+      "note": "A01AD Other agents for local oral treatment",
+      "retrieved": "2026-12-18T07:11:44+00:00"
+    },
+    {
+      "source": "local:rdkit",
+      "url": "",
+      "note": "命中 3 类官能团，SMARTS 库 92 种",
+      "retrieved": "2026-12-18T07:11:45+00:00"
+    },
+    {
+      "source": "local:rdkit",
+      "url": "",
+      "note": "8 项实测值（PubChem），14 项预测值（RDKit）",
+      "retrieved": "2026-12-18T07:11:45+00:00"
+    }
+  ],
+  "warnings": [
+    "命中 1 条结构警报，需人工判断"
+  ],
+  "errors": [],
+  "started_at": "2026-12-18T07:11:24+00:00",
+  "duration_ms": 20915,
+  "skipped": false
+}

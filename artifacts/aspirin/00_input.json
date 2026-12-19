@@ -1,0 +1,147 @@
+{
+  "id": "input",
+  "index": 0,
+  "title": "输入解析：名称 / SMILES / InChI / PDF → 唯一分子",
+  "ok": true,
+  "data": {
+    "molecule": {
+      "query": "aspirin",
+      "query_kind": "name",
+      "name": "Aspirin",
+      "synonyms": [
+        "aspirin",
+        "ACETYLSALICYLIC ACID",
+        "50-78-2",
+        "2-Acetoxybenzoic acid",
+        "2-(Acetyloxy)benzoic acid",
+        "Acylpyrin",
+        "Acetophen",
+        "O-Acetylsalicylic acid",
+        "Acenterine",
+        "o-Acetoxybenzoic acid",
+        "Ecotrin",
+        "Aceticyl",
+        "Salicylic acid acetate",
+        "Acetonyl",
+        "Acetosalin",
+        "Polopiryna",
+        "Acetosalic acid",
+        "Acetylsal",
+        "Aspirdrops",
+        "Pharmacin",
+        "Premaspin",
+        "Salcetogen",
+        "Benaspir",
+        "Empirin",
+        "Endydol",
+        "Measurin",
+        "Rhodine",
+        "Saletin",
+        "Temperal",
+        "Ecolen"
+      ],
+      "smiles": "CC(=O)Oc1ccccc1C(=O)O",
+      "isomeric_smiles": "CC(=O)Oc1ccccc1C(=O)O",
+      "inchi": "InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12)",
+      "inchikey": "BSYNRYMUTXBXSQ-UHFFFAOYSA-N",
+      "formula": "C9H8O4",
+      "mw": 180.16,
+      "cid": 2244,
+      "chebi": "15365",
+      "chembl_id": "CHEMBL25",
+      "rxcui": "1191",
+      "drugbank_id": "",
+      "unii": "R16CO5Y76E",
+      "charge": 0,
+      "stereocenters": 0,
+      "domain": "cardiovascular",
+      "resolution": {
+        "query_kind": "name",
+        "chosen_cid": 2244,
+        "chosen_name": "Aspirin",
+        "score": 95.0,
+        "why": "PubChem 名称精确命中",
+        "rule": "名称命中优先级：中文词典 > PubChem 名称 > Cactus > ChEMBL 同义词"
+      },
+      "notes": []
+    },
+    "resolution": {
+      "query_kind": "name",
+      "candidates": [
+        {
+          "cid": 2244,
+          "source": "pubchem:name",
+          "name": "aspirin",
+          "score": 95.0,
+          "why": "PubChem 名称精确命中",
+          "tie_rule": "",
+          "selection_rule": "名称命中优先级：中文词典 > PubChem 名称 > Cactus > ChEMBL 同义词"
+        }
+      ],
+      "considered": 1,
+      "total_isomers": 1,
+      "chosen": {
+        "cid": 2244,
+        "name": "Aspirin",
+        "source": "pubchem:name",
+        "score": 95.0,
+        "why": "PubChem 名称精确命中"
+      },
+      "rule": "名称命中优先级：中文词典 > PubChem 名称 > Cactus > ChEMBL 同义词",
+      "tie_rule": ""
+    },
+    "attempts": [
+      {
+        "layer": "pubchem_name",
+        "input": "aspirin",
+        "result": "hit",
+        "detail": "PubChem 名称命中 1 个 CID: [2244]"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "source": "PubChem",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/2244/property/JSON",
+      "note": "CID 2244 基础属性",
+      "retrieved": "2026-12-18T07:11:24+00:00"
+    },
+    {
+      "source": "PubChem",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/2244/synonyms/JSON",
+      "note": "CID 2244 同义词 737 条",
+      "retrieved": "2026-12-18T07:11:24+00:00"
+    },
+    {
+      "source": "local:rdkit",
+      "url": "",
+      "note": "canonical/isomeric SMILES、InChI、分子式由 RDKit 计算",
+      "retrieved": "2026-12-18T07:11:24+00:00"
+    },
+    {
+      "source": "PubChem 同义词前缀",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/2244/synonyms/JSON",
+      "note": "CHEBI:15365",
+      "retrieved": "2026-12-18T07:11:24+00:00"
+    },
+    {
+      "source": "ChEMBL",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__standard_inchi_key__in=BSYNRYMUTXBXSQ-UHFFFAOYSA-N&only=molecule_chembl_id,pref_name,max_phase",
+      "note": "ChEMBL CHEMBL25",
+      "retrieved": "2026-12-18T07:11:24+00:00"
+    },
+    {
+      "source": "RxNorm",
+      "url": "https://rxnav.nlm.nih.gov/REST/rxcui.json?name=Aspirin",
+      "note": "RxCUI 1191",
+      "retrieved": "2026-12-18T07:11:24+00:00"
+    }
+  ],
+  "warnings": [
+    "drugbank_id 无法获取：go.drugbank.com 返回 403，开放数据不能直连（按反幻觉规则留空）"
+  ],
+  "errors": [],
+  "started_at": "2026-12-18T07:11:14+00:00",
+  "duration_ms": 9574,
+  "skipped": false
+}

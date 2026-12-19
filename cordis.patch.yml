@@ -1,0 +1,4 @@
+# BioPredict bundle patch: mount the plugin into a DSH profile.
+- insert:
+    - id: biopredict
+      name: biopredict

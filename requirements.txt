@@ -1,0 +1,9 @@
+# Runtime dependencies for BioPredict
+rdkit>=2024.3
+reportlab>=4.0
+requests>=2.31
+portalocker>=2.7
+pypdf>=4.0
+
+# Used by selfcheck to read the generated PDF back (optional at runtime)
+pymupdf>=1.24

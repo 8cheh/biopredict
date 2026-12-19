@@ -1,0 +1,1005 @@
+{
+  "id": "kg",
+  "index": 4,
+  "title": "知识图谱推理：靶点、机理与副作用",
+  "ok": true,
+  "data": {
+    "targets": [
+      {
+        "gene": "",
+        "gene_display": "PTGS2 + PTGS1",
+        "genes": [
+          "PTGS2",
+          "PTGS1"
+        ],
+        "protein": "Cyclooxygenase",
+        "target_name": "Cyclooxygenase",
+        "target_chembl_id": "CHEMBL2094253",
+        "target_type": "PROTEIN FAMILY",
+        "is_family": true,
+        "components": [
+          {
+            "component_id": 148,
+            "description": "Prostaglandin G/H synthase 2",
+            "genes": [
+              "PTGS2"
+            ],
+            "accessions": [
+              "A8K802",
+              "P35354",
+              "Q16876"
+            ]
+          },
+          {
+            "component_id": 162,
+            "description": "Prostaglandin G/H synthase 1",
+            "genes": [
+              "PTGS1"
+            ],
+            "accessions": [
+              "A8K1V7",
+              "B4DHQ2",
+              "B4E2S5",
+              "P23219",
+              "Q15122",
+              "Q3HY28"
+            ]
+          }
+        ],
+        "uniprot": "A8K802",
+        "accessions": [
+          "A8K802",
+          "P35354",
+          "Q16876",
+          "A8K1V7",
+          "B4DHQ2",
+          "B4E2S5",
+          "P23219",
+          "Q15122"
+        ],
+        "organism": "Homo sapiens",
+        "action_type": "INHIBITOR",
+        "mechanism_comment": "Cyclooxygenase inhibitor",
+        "max_phase": 4,
+        "direct_interaction": 1,
+        "source": "ChEMBL",
+        "url": "https://www.ebi.ac.uk/chembl/target_report_card/CHEMBL2094253/",
+        "component_targets": [
+          {
+            "target_chembl_id": "CHEMBL230",
+            "gene": "PTGS2",
+            "protein": "Prostaglandin G/H synthase 2",
+            "organism": "Homo sapiens",
+            "url": "https://www.ebi.ac.uk/chembl/target_report_card/CHEMBL230/"
+          },
+          {
+            "target_chembl_id": "CHEMBL221",
+            "gene": "PTGS1",
+            "protein": "Prostaglandin G/H synthase 1",
+            "organism": "Homo sapiens",
+            "url": "https://www.ebi.ac.uk/chembl/target_report_card/CHEMBL221/"
+          }
+        ],
+        "affinity": {
+          "type": "IC50",
+          "unit": "nM",
+          "median": 15000.0,
+          "n": 1,
+          "min": 15000.0,
+          "max": 15000.0,
+          "organisms": [
+            "Homo sapiens"
+          ],
+          "other_groups": {},
+          "excluded_non_exact": 0,
+          "low_sample": true,
+          "sample_note": "仅 1 条同靶点、同类型、同单位、同物种记录，中位数参考价值有限"
+        },
+        "affinity_nm": 15000.0,
+        "affinity_text": "IC50 中位数 15000.0 nM（n=1；物种 Homo sapiens）",
+        "affinity_note": "该值只汇总此 ChEMBL 靶点记录自身、同一标准类型、单位与物种的精确测量（Homo sapiens）。不同实验条件差异很大，不能直接表达临床效力；不可逆抑制剂（如阿司匹林对 COX 的乙酰化）的效力由动力学决定，IC50 尤其不适合作强度比较。 仅 1 条同靶点、同类型、同单位、同物种记录，中位数参考价值有限",
+        "component_affinities": [
+          {
+            "target_chembl_id": "CHEMBL230",
+            "gene": "PTGS2",
+            "protein": "Prostaglandin G/H synthase 2",
+            "organism": "Homo sapiens",
+            "url": "https://www.ebi.ac.uk/chembl/target_report_card/CHEMBL230/",
+            "type": "IC50",
+            "unit": "nM",
+            "median": 16080.0,
+            "n": 18,
+            "organisms": [
+              "Homo sapiens"
+            ],
+            "low_sample": false,
+            "sample_note": ""
+          },
+          {
+            "target_chembl_id": "CHEMBL221",
+            "gene": "PTGS1",
+            "protein": "Prostaglandin G/H synthase 1",
+            "organism": "Homo sapiens",
+            "url": "https://www.ebi.ac.uk/chembl/target_report_card/CHEMBL221/",
+            "type": "IC50",
+            "unit": "nM",
+            "median": 100000.0,
+            "n": 9,
+            "organisms": [
+              "Homo sapiens"
+            ],
+            "low_sample": false,
+            "sample_note": ""
+          }
+        ]
+      }
+    ],
+    "activities_per_target": {
+      "CHEMBL230": {
+        "type": "IC50",
+        "unit": "nM",
+        "median": 16080.0,
+        "n": 18,
+        "min": 2400.0,
+        "max": 276000000.0,
+        "organisms": [
+          "Homo sapiens"
+        ],
+        "other_groups": {
+          "Ki(nM; Homo sapiens)": 1
+        },
+        "excluded_non_exact": 3,
+        "low_sample": false,
+        "sample_note": ""
+      },
+      "CHEMBL2094253": {
+        "type": "IC50",
+        "unit": "nM",
+        "median": 15000.0,
+        "n": 1,
+        "min": 15000.0,
+        "max": 15000.0,
+        "organisms": [
+          "Homo sapiens"
+        ],
+        "other_groups": {},
+        "excluded_non_exact": 0,
+        "low_sample": true,
+        "sample_note": "仅 1 条同靶点、同类型、同单位、同物种记录，中位数参考价值有限"
+      },
+      "CHEMBL221": {
+        "type": "IC50",
+        "unit": "nM",
+        "median": 100000.0,
+        "n": 9,
+        "min": 350.0,
+        "max": 1050000.0,
+        "organisms": [
+          "Homo sapiens"
+        ],
+        "other_groups": {
+          "Ki(nM; Homo sapiens)": 1
+        },
+        "excluded_non_exact": 1,
+        "low_sample": false,
+        "sample_note": ""
+      }
+    },
+    "activity_rows_total": 620,
+    "activity_rows_truncated": false,
+    "pathways": [
+      {
+        "id": "A8K802",
+        "name": "Lipid metabolism; prostaglandin biosynthesis",
+        "source": "UniProt PATHWAY 注释",
+        "url": "https://www.uniprot.org/uniprotkb/A8K802/entry"
+      },
+      {
+        "id": "P35354",
+        "name": "Lipid metabolism; prostaglandin biosynthesis",
+        "source": "UniProt PATHWAY 注释",
+        "url": "https://www.uniprot.org/uniprotkb/P35354/entry"
+      },
+      {
+        "id": "Q16876",
+        "name": "Lipid metabolism; prostaglandin biosynthesis",
+        "source": "UniProt PATHWAY 注释",
+        "url": "https://www.uniprot.org/uniprotkb/Q16876/entry"
+      }
+    ],
+    "opentargets": {
+      "name": "ASPIRIN",
+      "is_approved": null,
+      "max_phase": "APPROVAL",
+      "drug_type": "Small molecule",
+      "indications": [
+        {
+          "name": "sudden sensorineural hearing loss",
+          "efo_id": "MONDO_0043373",
+          "max_phase": "PHASE_3"
+        },
+        {
+          "name": "myocardial infarction",
+          "efo_id": "MONDO_0005068",
+          "max_phase": "APPROVAL"
+        },
+        {
+          "name": "cerebral infarction",
+          "efo_id": "MONDO_0002679",
+          "max_phase": "APPROVAL"
+        },
+        {
+          "name": "Arterial thrombosis",
+          "efo_id": "HP_0004420",
+          "max_phase": "UNKNOWN"
+        },
+        {
+          "name": "angina unstable",
+          "efo_id": "EFO_0020925",
+          "max_phase": "APPROVAL"
+        },
+        {
+          "name": "head and neck squamous cell carcinoma",
+          "efo_id": "MONDO_0010150",
+          "max_phase": "PHASE_1"
+        },
+        {
+          "name": "Moyamoya disease",
+          "efo_id": "MONDO_0016820",
+          "max_phase": "UNKNOWN"
+        },
+        {
+          "name": "major depressive disorder",
+          "efo_id": "MONDO_0002009",
+          "max_phase": "PHASE_3"
+        },
+        {
+          "name": "Increased blood pressure",
+          "efo_id": "HP_0032263",
+          "max_phase": "EARLY_PHASE_1"
+        },
+        {
+          "name": "Dysmenorrhea",
+          "efo_id": "HP_0100607",
+          "max_phase": "APPROVAL"
+        },
+        {
+          "name": "myeloproliferative disorder",
+          "efo_id": "EFO_0004251",
+          "max_phase": "PHASE_3"
+        },
+        {
+          "name": "periodontitis",
+          "efo_id": "MONDO_0005076",
+          "max_phase": "PHASE_2"
+        },
+        {
+          "name": "Back pain",
+          "efo_id": "HP_0003418",
+          "max_phase": "APPROVAL"
+        },
+        {
+          "name": "common cold",
+          "efo_id": "MONDO_0005709",
+          "max_phase": "APPROVAL"
+        },
+        {
+          "name": "ischemia",
+          "efo_id": "EFO_0000556",
+          "max_phase": "PHASE_3"
+        },
+        {
+          "name": "COVID-19",
+          "efo_id": "MONDO_0100096",
+          "max_phase": "PHASE_3"
+        },
+        {
+          "name": "drug dependence",
+          "efo_id": "MONDO_0005303",
+          "max_phase": "APPROVAL"
+        },
+        {
+          "name": "systemic lupus erythematosus",
+          "efo_id": "MONDO_0007915",
+          "max_phase": "PHASE_1"
+        },
+        {
+          "name": "toothache",
+          "efo_id": "EFO_0010072",
+          "max_phase": "APPROVAL"
+        },
+        {
+          "name": "prostate cancer",
+          "efo_id": "MONDO_0008315",
+          "max_phase": "PHASE_3"
+        }
+      ]
+    },
+    "mechanism_chain": [
+      {
+        "from": "Aspirin",
+        "relation": "inhibitor",
+        "to": "Cyclooxygenase（PTGS2 / PTGS1）",
+        "source": "ChEMBL mechanism（对蛋白家族的单一断言）",
+        "url": "https://www.ebi.ac.uk/chembl/target_report_card/CHEMBL2094253/",
+        "confidence": "curated",
+        "is_family_edge": true,
+        "derived_from_model": false
+      },
+      {
+        "from": "Aspirin",
+        "relation": "inhibitor",
+        "to": "Cyclooxygenase inhibitor（PTGS2 / PTGS1）",
+        "targets": [
+          "PTGS2",
+          "PTGS1"
+        ],
+        "source": "OpenTargets mechanismsOfAction（一行声明 2 个靶点）",
+        "url": "https://platform.opentargets.org/",
+        "confidence": "integrated",
+        "derived_from_model": true,
+        "is_family_edge": true
+      }
+    ],
+    "kg_source": "OpenTargets + ChEMBL（降级，RTX-KG2/ARAX 服务端报错）",
+    "curies_tried": [
+      "CHEMBL.COMPOUND:CHEMBL25",
+      "PUBCHEM.COMPOUND:2244",
+      "RXCUI:1191"
+    ],
+    "arax_diagnosis": {
+      "reachable": false,
+      "attempts": [
+        "CHEMBL.COMPOUND:CHEMBL25: HTTP 404：<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\"> <html><head> <title>404 Not Found</title> </head><body> <h1>Not Found</h1> <p>The requested URL was not found on this server.</p> <hr> <address>Apach",
+        "PUBCHEM.COMPOUND:2244: HTTP 404：<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\"> <html><head> <title>404 Not Found</title> </head><body> <h1>Not Found</h1> <p>The requested URL was not found on this server.</p> <hr> <address>Apach",
+        "RXCUI:1191: HTTP 404：<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\"> <html><head> <title>404 Not Found</title> </head><body> <h1>Not Found</h1> <p>The requested URL was not found on this server.</p> <hr> <address>Apach"
+      ],
+      "status": null
+    },
+    "working_curie": "",
+    "side_effects": {
+      "from_labels": [
+        {
+          "term": "The following is a list of adverse reactions that have been reported in the literature for products containing low dose aspirin [see Warnings and Precautions (5)].",
+          "label_section": "不良反应",
+          "source": "DailyMed SPL"
+        },
+        {
+          "term": "Central Nervous System: Agitation, cerebral edema, coma, confusion, dizziness, headache, lethargy, seizures.",
+          "label_section": "不良反应",
+          "source": "DailyMed SPL"
+        },
+        {
+          "term": "Fluid and Electrolyte: Hyperkalemia, metabolic acidosis, respiratory alkalosis.",
+          "label_section": "不良反应",
+          "source": "DailyMed SPL"
+        },
+        {
+          "term": "Gastrointestinal: Dyspepsia, hepatic enzyme elevation, hepatitis, Reye's Syndrome.",
+          "label_section": "不良反应",
+          "source": "DailyMed SPL"
+        },
+        {
+          "term": "Renal: Interstitial nephritis, papillary necrosis, proteinuria, renal insufficiency and failure.",
+          "label_section": "不良反应",
+          "source": "DailyMed SPL"
+        },
+        {
+          "term": "DURLAZA increases the risk of bleeding.",
+          "label_section": "警告",
+          "source": "DailyMed SPL"
+        },
+        {
+          "term": "Risk factors for bleeding include the use of other drugs that increase the risk of bleeding (e.g., anticoagulants, antiplatelet agents, and chronic use of NSAIDs) [see Drug Interactions (7)].",
+          "label_section": "警告",
+          "source": "DailyMed SPL"
+        },
+        {
+          "term": "DURLAZA may cause gastric ulceration and bleeding.",
+          "label_section": "警告",
+          "source": "DailyMed SPL"
+        },
+        {
+          "term": "Avoid DURLAZA in patients with active peptic ulcer disease.",
+          "label_section": "警告",
+          "source": "DailyMed SPL"
+        },
+        {
+          "term": "DURLAZA can cause fetal harm when administered to a pregnant woman.",
+          "label_section": "警告",
+          "source": "DailyMed SPL"
+        },
+        {
+          "term": "Maternal aspirin use during later stages of pregnancy may cause low birth weight, increased incidence for intracranial hemorrhage in premature infants, stillbirths and neonatal death.",
+          "label_section": "警告",
+          "source": "DailyMed SPL"
+        },
+        {
+          "term": "Because NSAIDs may cause premature closure of the fetal ductus arteriosus, avoid DURLAZA in the third trimester of pregnancy [see Use in Specific Populations (8.1)].",
+          "label_section": "警告",
+          "source": "DailyMed SPL"
+        }
+      ],
+      "from_faers": [
+        {
+          "term": "gastrointestinal haemorrhage",
+          "count": 3187,
+          "meddra_code": "",
+          "source": "OpenTargets adverseEvents（基于 FAERS，已做显著性筛选）",
+          "url": "https://platform.opentargets.org/",
+          "significant": true,
+          "critical_value": 433.5655
+        },
+        {
+          "term": "melaena",
+          "count": 1171,
+          "meddra_code": "",
+          "source": "OpenTargets adverseEvents（基于 FAERS，已做显著性筛选）",
+          "url": "https://platform.opentargets.org/",
+          "significant": true
+        },
+        {
+          "term": "upper gastrointestinal haemorrhage",
+          "count": 896,
+          "meddra_code": "",
+          "source": "OpenTargets adverseEvents（基于 FAERS，已做显著性筛选）",
+          "url": "https://platform.opentargets.org/",
+          "significant": true
+        },
+        {
+          "term": "anaemia",
+          "count": 2225,
+          "meddra_code": "",
+          "source": "OpenTargets adverseEvents（基于 FAERS，已做显著性筛选）",
+          "url": "https://platform.opentargets.org/",
+          "significant": true
+        },
+        {
+          "term": "labelled drug-drug interaction medication error",
+          "count": 622,
+          "meddra_code": "",
+          "source": "OpenTargets adverseEvents（基于 FAERS，已做显著性筛选）",
+          "url": "https://platform.opentargets.org/",
+          "significant": true
+        },
+        {
+          "term": "gastric haemorrhage",
+          "count": 592,
+          "meddra_code": "",
+          "source": "OpenTargets adverseEvents（基于 FAERS，已做显著性筛选）",
+          "url": "https://platform.opentargets.org/",
+          "significant": true
+        },
+        {
+          "term": "haematochezia",
+          "count": 896,
+          "meddra_code": "",
+          "source": "OpenTargets adverseEvents（基于 FAERS，已做显著性筛选）",
+          "url": "https://platform.opentargets.org/",
+          "significant": true
+        },
+        {
+          "term": "gastric ulcer",
+          "count": 657,
+          "meddra_code": "",
+          "source": "OpenTargets adverseEvents（基于 FAERS，已做显著性筛选）",
+          "url": "https://platform.opentargets.org/",
+          "significant": true
+        },
+        {
+          "term": "haematemesis",
+          "count": 722,
+          "meddra_code": "",
+          "source": "OpenTargets adverseEvents（基于 FAERS，已做显著性筛选）",
+          "url": "https://platform.opentargets.org/",
+          "significant": true
+        },
+        {
+          "term": "haemorrhage",
+          "count": 1124,
+          "meddra_code": "",
+          "source": "OpenTargets adverseEvents（基于 FAERS，已做显著性筛选）",
+          "url": "https://platform.opentargets.org/",
+          "significant": true
+        },
+        {
+          "term": "rectal haemorrhage",
+          "count": 774,
+          "meddra_code": "",
+          "source": "OpenTargets adverseEvents（基于 FAERS，已做显著性筛选）",
+          "url": "https://platform.opentargets.org/",
+          "significant": true
+        },
+        {
+          "term": "drug hypersensitivity",
+          "count": 1836,
+          "meddra_code": "",
+          "source": "OpenTargets adverseEvents（基于 FAERS，已做显著性筛选）",
+          "url": "https://platform.opentargets.org/",
+          "significant": true
+        },
+        {
+          "term": "haemoglobin decreased",
+          "count": 1223,
+          "meddra_code": "",
+          "source": "OpenTargets adverseEvents（基于 FAERS，已做显著性筛选）",
+          "url": "https://platform.opentargets.org/",
+          "significant": true
+        },
+        {
+          "term": "aspirin-exacerbated respiratory disease",
+          "count": 254,
+          "meddra_code": "",
+          "source": "OpenTargets adverseEvents（基于 FAERS，已做显著性筛选）",
+          "url": "https://platform.opentargets.org/",
+          "significant": true
+        },
+        {
+          "term": "epistaxis",
+          "count": 857,
+          "meddra_code": "",
+          "source": "OpenTargets adverseEvents（基于 FAERS，已做显著性筛选）",
+          "url": "https://platform.opentargets.org/",
+          "significant": true
+        },
+        {
+          "term": "subdural haematoma",
+          "count": 459,
+          "meddra_code": "",
+          "source": "OpenTargets adverseEvents（基于 FAERS，已做显著性筛选）",
+          "url": "https://platform.opentargets.org/",
+          "significant": true
+        },
+        {
+          "term": "haematuria",
+          "count": 686,
+          "meddra_code": "",
+          "source": "OpenTargets adverseEvents（基于 FAERS，已做显著性筛选）",
+          "url": "https://platform.opentargets.org/",
+          "significant": true
+        },
+        {
+          "term": "haemorrhage intracranial",
+          "count": 444,
+          "meddra_code": "",
+          "source": "OpenTargets adverseEvents（基于 FAERS，已做显著性筛选）",
+          "url": "https://platform.opentargets.org/",
+          "significant": true
+        },
+        {
+          "term": "lower gastrointestinal haemorrhage",
+          "count": 349,
+          "meddra_code": "",
+          "source": "OpenTargets adverseEvents（基于 FAERS，已做显著性筛选）",
+          "url": "https://platform.opentargets.org/",
+          "significant": true
+        },
+        {
+          "term": "haematoma",
+          "count": 571,
+          "meddra_code": "",
+          "source": "OpenTargets adverseEvents（基于 FAERS，已做显著性筛选）",
+          "url": "https://platform.opentargets.org/",
+          "significant": true
+        }
+      ],
+      "from_opentargets_filtered": [
+        {
+          "term": "gastrointestinal haemorrhage",
+          "count": 3187,
+          "meddra_code": "",
+          "source": "OpenTargets adverseEvents（基于 FAERS，已做显著性筛选）",
+          "url": "https://platform.opentargets.org/",
+          "significant": true,
+          "critical_value": 433.5655
+        },
+        {
+          "term": "melaena",
+          "count": 1171,
+          "meddra_code": "",
+          "source": "OpenTargets adverseEvents（基于 FAERS，已做显著性筛选）",
+          "url": "https://platform.opentargets.org/",
+          "significant": true
+        },
+        {
+          "term": "upper gastrointestinal haemorrhage",
+          "count": 896,
+          "meddra_code": "",
+          "source": "OpenTargets adverseEvents（基于 FAERS，已做显著性筛选）",
+          "url": "https://platform.opentargets.org/",
+          "significant": true
+        },
+        {
+          "term": "anaemia",
+          "count": 2225,
+          "meddra_code": "",
+          "source": "OpenTargets adverseEvents（基于 FAERS，已做显著性筛选）",
+          "url": "https://platform.opentargets.org/",
+          "significant": true
+        },
+        {
+          "term": "labelled drug-drug interaction medication error",
+          "count": 622,
+          "meddra_code": "",
+          "source": "OpenTargets adverseEvents（基于 FAERS，已做显著性筛选）",
+          "url": "https://platform.opentargets.org/",
+          "significant": true
+        },
+        {
+          "term": "gastric haemorrhage",
+          "count": 592,
+          "meddra_code": "",
+          "source": "OpenTargets adverseEvents（基于 FAERS，已做显著性筛选）",
+          "url": "https://platform.opentargets.org/",
+          "significant": true
+        },
+        {
+          "term": "haematochezia",
+          "count": 896,
+          "meddra_code": "",
+          "source": "OpenTargets adverseEvents（基于 FAERS，已做显著性筛选）",
+          "url": "https://platform.opentargets.org/",
+          "significant": true
+        },
+        {
+          "term": "gastric ulcer",
+          "count": 657,
+          "meddra_code": "",
+          "source": "OpenTargets adverseEvents（基于 FAERS，已做显著性筛选）",
+          "url": "https://platform.opentargets.org/",
+          "significant": true
+        },
+        {
+          "term": "haematemesis",
+          "count": 722,
+          "meddra_code": "",
+          "source": "OpenTargets adverseEvents（基于 FAERS，已做显著性筛选）",
+          "url": "https://platform.opentargets.org/",
+          "significant": true
+        },
+        {
+          "term": "haemorrhage",
+          "count": 1124,
+          "meddra_code": "",
+          "source": "OpenTargets adverseEvents（基于 FAERS，已做显著性筛选）",
+          "url": "https://platform.opentargets.org/",
+          "significant": true
+        },
+        {
+          "term": "rectal haemorrhage",
+          "count": 774,
+          "meddra_code": "",
+          "source": "OpenTargets adverseEvents（基于 FAERS，已做显著性筛选）",
+          "url": "https://platform.opentargets.org/",
+          "significant": true
+        },
+        {
+          "term": "drug hypersensitivity",
+          "count": 1836,
+          "meddra_code": "",
+          "source": "OpenTargets adverseEvents（基于 FAERS，已做显著性筛选）",
+          "url": "https://platform.opentargets.org/",
+          "significant": true
+        },
+        {
+          "term": "haemoglobin decreased",
+          "count": 1223,
+          "meddra_code": "",
+          "source": "OpenTargets adverseEvents（基于 FAERS，已做显著性筛选）",
+          "url": "https://platform.opentargets.org/",
+          "significant": true
+        },
+        {
+          "term": "aspirin-exacerbated respiratory disease",
+          "count": 254,
+          "meddra_code": "",
+          "source": "OpenTargets adverseEvents（基于 FAERS，已做显著性筛选）",
+          "url": "https://platform.opentargets.org/",
+          "significant": true
+        },
+        {
+          "term": "epistaxis",
+          "count": 857,
+          "meddra_code": "",
+          "source": "OpenTargets adverseEvents（基于 FAERS，已做显著性筛选）",
+          "url": "https://platform.opentargets.org/",
+          "significant": true
+        },
+        {
+          "term": "subdural haematoma",
+          "count": 459,
+          "meddra_code": "",
+          "source": "OpenTargets adverseEvents（基于 FAERS，已做显著性筛选）",
+          "url": "https://platform.opentargets.org/",
+          "significant": true
+        },
+        {
+          "term": "haematuria",
+          "count": 686,
+          "meddra_code": "",
+          "source": "OpenTargets adverseEvents（基于 FAERS，已做显著性筛选）",
+          "url": "https://platform.opentargets.org/",
+          "significant": true
+        },
+        {
+          "term": "haemorrhage intracranial",
+          "count": 444,
+          "meddra_code": "",
+          "source": "OpenTargets adverseEvents（基于 FAERS，已做显著性筛选）",
+          "url": "https://platform.opentargets.org/",
+          "significant": true
+        },
+        {
+          "term": "lower gastrointestinal haemorrhage",
+          "count": 349,
+          "meddra_code": "",
+          "source": "OpenTargets adverseEvents（基于 FAERS，已做显著性筛选）",
+          "url": "https://platform.opentargets.org/",
+          "significant": true
+        },
+        {
+          "term": "haematoma",
+          "count": 571,
+          "meddra_code": "",
+          "source": "OpenTargets adverseEvents（基于 FAERS，已做显著性筛选）",
+          "url": "https://platform.opentargets.org/",
+          "significant": true
+        }
+      ],
+      "from_openfda_raw": [
+        {
+          "term": "FATIGUE",
+          "count": 39244,
+          "source": "openFDA FAERS",
+          "url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct%3A%22ASPIRIN%22",
+          "significant": false
+        },
+        {
+          "term": "DYSPNOEA",
+          "count": 32828,
+          "source": "openFDA FAERS",
+          "url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct%3A%22ASPIRIN%22",
+          "significant": false
+        },
+        {
+          "term": "NAUSEA",
+          "count": 32296,
+          "source": "openFDA FAERS",
+          "url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct%3A%22ASPIRIN%22",
+          "significant": false
+        },
+        {
+          "term": "DIARRHOEA",
+          "count": 32271,
+          "source": "openFDA FAERS",
+          "url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct%3A%22ASPIRIN%22",
+          "significant": false
+        },
+        {
+          "term": "DRUG INEFFECTIVE",
+          "count": 27637,
+          "source": "openFDA FAERS",
+          "url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct%3A%22ASPIRIN%22",
+          "significant": false
+        },
+        {
+          "term": "DIZZINESS",
+          "count": 27233,
+          "source": "openFDA FAERS",
+          "url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct%3A%22ASPIRIN%22",
+          "significant": false
+        },
+        {
+          "term": "HEADACHE",
+          "count": 24334,
+          "source": "openFDA FAERS",
+          "url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct%3A%22ASPIRIN%22",
+          "significant": false
+        },
+        {
+          "term": "OFF LABEL USE",
+          "count": 24064,
+          "source": "openFDA FAERS",
+          "url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct%3A%22ASPIRIN%22",
+          "significant": false
+        },
+        {
+          "term": "ASTHENIA",
+          "count": 22776,
+          "source": "openFDA FAERS",
+          "url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct%3A%22ASPIRIN%22",
+          "significant": false
+        },
+        {
+          "term": "FALL",
+          "count": 22306,
+          "source": "openFDA FAERS",
+          "url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct%3A%22ASPIRIN%22",
+          "significant": false
+        },
+        {
+          "term": "PAIN",
+          "count": 22274,
+          "source": "openFDA FAERS",
+          "url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct%3A%22ASPIRIN%22",
+          "significant": false
+        },
+        {
+          "term": "PNEUMONIA",
+          "count": 19015,
+          "source": "openFDA FAERS",
+          "url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct%3A%22ASPIRIN%22",
+          "significant": false
+        },
+        {
+          "term": "VOMITING",
+          "count": 19015,
+          "source": "openFDA FAERS",
+          "url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct%3A%22ASPIRIN%22",
+          "significant": false
+        },
+        {
+          "term": "DEATH",
+          "count": 17958,
+          "source": "openFDA FAERS",
+          "url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct%3A%22ASPIRIN%22",
+          "significant": false
+        },
+        {
+          "term": "ARTHRALGIA",
+          "count": 17123,
+          "source": "openFDA FAERS",
+          "url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct%3A%22ASPIRIN%22",
+          "significant": false
+        },
+        {
+          "term": "MALAISE",
+          "count": 16608,
+          "source": "openFDA FAERS",
+          "url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct%3A%22ASPIRIN%22",
+          "significant": false
+        },
+        {
+          "term": "MYOCARDIAL INFARCTION",
+          "count": 16516,
+          "source": "openFDA FAERS",
+          "url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct%3A%22ASPIRIN%22",
+          "significant": false
+        },
+        {
+          "term": "PRURITUS",
+          "count": 15993,
+          "source": "openFDA FAERS",
+          "url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct%3A%22ASPIRIN%22",
+          "significant": false
+        },
+        {
+          "term": "WEIGHT DECREASED",
+          "count": 15979,
+          "source": "openFDA FAERS",
+          "url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct%3A%22ASPIRIN%22",
+          "significant": false
+        },
+        {
+          "term": "PAIN IN EXTREMITY",
+          "count": 15676,
+          "source": "openFDA FAERS",
+          "url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct%3A%22ASPIRIN%22",
+          "significant": false
+        }
+      ],
+      "from_faers_kind": "opentargets_filtered",
+      "from_faers_label": "统计学显著的不良事件（OpenTargets 基于 FAERS 筛选）",
+      "from_opentargets_disclaimer": "本栏来自 OpenTargets 基于 FAERS 做统计学显著性筛选后的结果：只有报告数超过其临界值（criticalValue）的事件才被保留，因此这是「有统计学信号的报告计数」，既不是原始全量计数，也不是发生率，仍不能用于比较不同药物的风险。",
+      "from_openfda_disclaimer": "FAERS 报告计数是自发性不良事件上报的原始条数，不是发生率，受上报偏倚、用药人数与上市时间影响，不能用于比较不同药物的风险。",
+      "from_kg": [
+        {
+          "term": "PTGS2 通路受 INHIBITOR",
+          "relation": "mechanism:INHIBITOR",
+          "source": "OpenTargets mechanismsOfAction",
+          "url": "https://platform.opentargets.org/",
+          "note": "上游断言「Cyclooxygenase inhibitor」；这是药理作用的延伸，可能是疗效也可能是副作用来源，属于机制外推而非独立图谱推断",
+          "kind": "mechanism_extension"
+        },
+        {
+          "term": "PTGS1 通路受 INHIBITOR",
+          "relation": "mechanism:INHIBITOR",
+          "source": "OpenTargets mechanismsOfAction",
+          "url": "https://platform.opentargets.org/",
+          "note": "上游断言「Cyclooxygenase inhibitor」；这是药理作用的延伸，可能是疗效也可能是副作用来源，属于机制外推而非独立图谱推断",
+          "kind": "mechanism_extension"
+        }
+      ],
+      "faers_disclaimer": "本栏来自 OpenTargets 基于 FAERS 做统计学显著性筛选后的结果：只有报告数超过其临界值（criticalValue）的事件才被保留，因此这是「有统计学信号的报告计数」，既不是原始全量计数，也不是发生率，仍不能用于比较不同药物的风险。",
+      "faers_critical_value": 433.5655,
+      "counts": {
+        "labels": 12,
+        "faers": 20,
+        "opentargets_filtered": 20,
+        "openfda_raw": 30,
+        "kg": 2
+      }
+    },
+    "contraindications": "DURLAZA is contraindicated:\n• In patients with a hypersensitivity to nonsteroidal anti-inflammatory drugs (NSAIDs).\n• In patients with the syndrome of asthma, rhinitis, and nasal polyps.  DURLAZA may cause severe urticaria, angioedema, or bronchospasm.",
+    "interactions": "Alcohol:\n  Do not take DURLAZA 2 hours before or 1 hour after consuming alcohol. Alcohol can interfere with the controlled release properties of DURLAZA.\nRenin-angiotensin system (RAS) inhibitors:\nIn patients who are elderly, volume-depleted (including those on diuretic therapy), or who have compromised renal function, coadministration of NSAIDs, including DURLAZA, with RAS inhibitors may result in deterioration of renal function, including possible acute renal failure. These effects are usually reversible. Monitor renal function periodically in patients receiving RAS inhibitors and DURLAZA.\nNSAIDs, including DURLAZA may attenuate the antihypertensive effects of RAS inhibitors.\nAnticoagulant and antiplatelets:\nIncreased risk of bleeding\nAnticonvulsants:\n  Salicylate can displace protein-bound phenytoin and valproic acid, leading to a decrease in the total concentration of phenytoin and an increase in serum valproic acid levels.\nMethotrexate:  Salicylate can inhibit renal clearance of methotrexate, leading to bone marrow toxicity, especially in the elderly or renal impaired.\nNonsteroidal Anti-inflammatory Drugs (NSAIDs):\n  The concurrent use of DURLAZA with other NSAIDs increases the risk of bleeding and may result in renal impairment.\nIbuprofen can interfere with the anti-platelet effect of low dose aspirin.  Patients who use DURLAZA and take a single dose of ibuprofen 400 mg should dose the ibuprofen at least 2-4 hours or longer after ingestion of DURLAZA. Wait 8 hours after ibuprofen dosing, before giving aspirin, to avoid significant interference.\nNonselective NSAIDs may",
+    "confidence_summary": {
+      "targets_conf": "med",
+      "targets_conf_basis": "ChEMBL 仅 1 条机制记录",
+      "mechanism_conf": "med",
+      "mechanism_conf_basis": "机制来自 ChEMBL/OpenTargets 的直接记录（非图推理）；其中 1 条由一次多靶点声明派生",
+      "side_effect_conf": "med",
+      "side_effect_conf_basis": "说明书列明 + OpenTargets 统计学显著的不良事件",
+      "basis": "置信度按证据类型粗分（curated > integrated > 图谱推断），不给百分比：本工具没有做校准，百分数会是假精确"
+    },
+    "mechanism_note": "",
+    "notes": [
+      "副作用分三类互不合并：说明书列明 / 不良事件计数 / 机制延伸候选",
+      "本报告的不良事件来自 OpenTargets 对 FAERS 的统计学显著性筛选，既不是原始全量计数，也不是发生率",
+      "机理链每条边都来自某次真实响应的节点与断言；一次声明多个靶点时标注 derived_from_model 并以家族/多靶点形式呈现",
+      "靶点区分单一蛋白与蛋白家族：家族靶点（如 COX = PTGS1+PTGS2）并列展示全部成员，不取单一基因代表",
+      "亲和力按靶点分组统计，只汇总本靶点、同标准类型与同单位的记录，不跨靶点求中位数"
+    ]
+  },
+  "evidence": [
+    {
+      "source": "ChEMBL",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL25/",
+      "note": "1 条机制记录，PTGS2 + PTGS1",
+      "retrieved": "2026-12-19T15:17:06+00:00"
+    },
+    {
+      "source": "ChEMBL",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/activity.json",
+      "note": "精确靶点活性汇总：1/1 个机制靶点有对应记录；另映射到 2 个家族成员靶点（共 620 条原始记录）",
+      "retrieved": "2026-12-19T15:17:06+00:00"
+    },
+    {
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb/A8K802/entry",
+      "note": "Lipid metabolism; prostaglandin biosynthesis",
+      "retrieved": "2026-12-19T15:17:06+00:00"
+    },
+    {
+      "source": "OpenTargets",
+      "url": "https://platform.opentargets.org/drug/CHEMBL25",
+      "note": "ASPIRIN",
+      "retrieved": "2026-12-19T15:17:06+00:00"
+    },
+    {
+      "source": "RTX-KG2 / ARAX",
+      "url": "https://arax.ncats.io/",
+      "note": "探针失败：CHEMBL.COMPOUND:CHEMBL25: HTTP 404：<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\"> <html><head> <title>404 Not Found</title> </head><body> <h1>Not Found</h1> <p>The requested URL was not found on this server.</p> <hr> <address>Apach",
+      "retrieved": "2026-12-19T15:17:09+00:00"
+    },
+    {
+      "source": "RTX-KG2 / ARAX",
+      "url": "https://arax.ncats.io/",
+      "note": "探针失败：PUBCHEM.COMPOUND:2244: HTTP 404：<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\"> <html><head> <title>404 Not Found</title> </head><body> <h1>Not Found</h1> <p>The requested URL was not found on this server.</p> <hr> <address>Apach",
+      "retrieved": "2026-12-19T15:17:09+00:00"
+    },
+    {
+      "source": "OpenTargets",
+      "url": "https://platform.opentargets.org/",
+      "note": "20 条统计学显著的不良事件",
+      "retrieved": "2026-12-19T15:17:09+00:00"
+    },
+    {
+      "source": "OpenTargets",
+      "url": "https://platform.opentargets.org/drug/CHEMBL25",
+      "note": "184 条适应症证据",
+      "retrieved": "2026-12-19T15:17:09+00:00"
+    }
+  ],
+  "warnings": [
+    "部分靶点是蛋白家族/复合体而非单一基因（Cyclooxygenase(PTGS2/PTGS1)），已按成员并列展示，不取单一基因代表",
+    "592 条 ChEMBL 活性记录未纳入机制靶点汇总：包括其他靶点、非蛋白目标、跨物种未映射记录或非精确关系值；已排除，避免误标为精确靶点亲和力",
+    "ARAX 探针失败：CHEMBL.COMPOUND:CHEMBL25: HTTP 404：<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\"> <html><head> <title>404 Not Found</title> </head><body> <h1>Not Found</h1> <p>The requested URL was not found on this server.</p> <hr> <address>Apach",
+    "ARAX 探针失败：PUBCHEM.COMPOUND:2244: HTTP 404：<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\"> <html><head> <title>404 Not Found</title> </head><body> <h1>Not Found</h1> <p>The requested URL was not found on this server.</p> <hr> <address>Apach",
+    "ARAX 探针失败：RXCUI:1191: HTTP 404：<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\"> <html><head> <title>404 Not Found</title> </head><body> <h1>Not Found</h1> <p>The requested URL was not found on this server.</p> <hr> <address>Apach",
+    "RTX-KG2/ARAX 不可用，机理链降级：改用 OpenTargets + ChEMBL 证据，不构造未经证实的通路"
+  ],
+  "errors": [],
+  "started_at": "2026-12-19T15:17:06+00:00",
+  "duration_ms": 3127,
+  "skipped": false
+}

@@ -1,0 +1,3095 @@
+[
+  {
+    "zh": "5-氟尿嘧啶",
+    "en": "fluorouracil",
+    "aliases": [
+      "氟尿嘧啶",
+      "5-FU"
+    ],
+    "drug_class": "抗代谢药（嘧啶拮抗）",
+    "note": "胸苷酸合成酶抑制",
+    "pubchem_cid": 3385,
+    "inchikey": "GHASVSINZRGABV-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "5-氟胞嘧啶",
+    "en": "flucytosine",
+    "aliases": [
+      "氟胞嘧啶"
+    ],
+    "drug_class": "抗真菌药（嘧啶类似物）",
+    "note": "常与两性霉素联用",
+    "pubchem_cid": 3366,
+    "inchikey": "XRECTZIEBJDKEO-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "万古霉素",
+    "en": "vancomycin",
+    "aliases": [
+      "盐酸万古霉素"
+    ],
+    "drug_class": "糖肽类抗生素",
+    "note": "MRSA 一线，静脉用",
+    "pubchem_cid": 14969,
+    "inchikey": "MYPYJXKWCTUITO-LYRMYLQWSA-N"
+  },
+  {
+    "zh": "丙戊酸",
+    "en": "valproic acid",
+    "aliases": [
+      "丙戊酸钠",
+      "德巴金"
+    ],
+    "drug_class": "抗癫痫药",
+    "note": "多机制，广谱",
+    "pubchem_cid": 3121,
+    "inchikey": "NIJJYAXOARWZEE-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "丙硫氧嘧啶",
+    "en": "propylthiouracil",
+    "aliases": [
+      "PTU"
+    ],
+    "drug_class": "抗甲状腺药",
+    "note": "T3 外周转化抑制",
+    "pubchem_cid": 657298,
+    "inchikey": "KNAHARQHSZJURB-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "两性霉素B",
+    "en": "amphotericin B",
+    "aliases": [
+      "两性霉素"
+    ],
+    "drug_class": "多烯类抗真菌药",
+    "note": "与麦角固醇结合",
+    "pubchem_cid": 5280965,
+    "inchikey": "APKFDSVGJQXUKY-INPOYWNPSA-N"
+  },
+  {
+    "zh": "乙胺丁醇",
+    "en": "ethambutol",
+    "aliases": [
+      "盐酸乙胺丁醇"
+    ],
+    "drug_class": "抗结核药",
+    "note": "结核一线",
+    "pubchem_cid": 14052,
+    "inchikey": "AEUTYOVWOVBAKS-UWVGGRQHSA-N"
+  },
+  {
+    "zh": "乙酰半胱氨酸",
+    "en": "acetylcysteine",
+    "aliases": [
+      "N-乙酰半胱氨酸",
+      "富露施"
+    ],
+    "drug_class": "祛痰/抗氧化剂",
+    "note": "巯基断二硫键",
+    "pubchem_cid": 12035,
+    "inchikey": "PWKSKIMOESPYIA-BYPYZUCNSA-N"
+  },
+  {
+    "zh": "二甲双胍",
+    "en": "metformin",
+    "aliases": [
+      "盐酸二甲双胍",
+      "格华止",
+      "甲福明"
+    ],
+    "drug_class": "双胍类降糖药",
+    "note": "AMPK 激活，一线降糖",
+    "pubchem_cid": 4091,
+    "inchikey": "XZWYZXLIPXDOLR-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "他克莫司",
+    "en": "tacrolimus",
+    "aliases": [
+      "FK506",
+      "普乐可复"
+    ],
+    "drug_class": "钙调神经磷酸酶抑制剂（免疫抑制）",
+    "note": "器官移植/特应性皮炎",
+    "pubchem_cid": 445643,
+    "inchikey": "QJJXYPPXXYFBGM-LFZNUXCKSA-N"
+  },
+  {
+    "zh": "他莫昔芬",
+    "en": "tamoxifen",
+    "aliases": [
+      "枸橼酸他莫昔芬"
+    ],
+    "drug_class": "选择性雌激素受体调节剂（SERM）",
+    "note": "乳腺癌内分泌治疗",
+    "pubchem_cid": 2733526,
+    "inchikey": "NKANXQFJJICGDU-QPLCGJKRSA-N"
+  },
+  {
+    "zh": "他达拉非",
+    "en": "tadalafil",
+    "aliases": [
+      "希爱力"
+    ],
+    "drug_class": "PDE5 抑制剂",
+    "note": "长效 PDE5 抑制",
+    "pubchem_cid": 110635,
+    "inchikey": "WOXKDUGGOYFFRN-IIBYNOLFSA-N"
+  },
+  {
+    "zh": "伊伐布雷定",
+    "en": "ivabradine",
+    "aliases": [
+      "可兰特"
+    ],
+    "drug_class": "窦房结 If 通道抑制剂",
+    "note": "单纯减慢心率",
+    "pubchem_cid": 132999,
+    "inchikey": "ACRHBAYQBXXRTO-OAQYLSRUSA-N"
+  },
+  {
+    "zh": "伊曲康唑",
+    "en": "itraconazole",
+    "aliases": [
+      "斯皮仁诺"
+    ],
+    "drug_class": "三唑类抗真菌药",
+    "note": "广谱三唑",
+    "pubchem_cid": 55283,
+    "inchikey": "VHVPQPYKVGDNFY-ZPGVKDDISA-N"
+  },
+  {
+    "zh": "伊立替康",
+    "en": "irinotecan",
+    "aliases": [
+      "开普拓",
+      "盐酸伊立替康"
+    ],
+    "drug_class": "拓扑异构酶 I 抑制剂",
+    "note": "喜树碱衍生物",
+    "pubchem_cid": 60838,
+    "inchikey": "UWKQSNNFCGGAFS-XIFFEERXSA-N"
+  },
+  {
+    "zh": "伊维菌素",
+    "en": "ivermectin B1a",
+    "aliases": [
+      "伊维菌素",
+      "ivermectin",
+      "伊维菌素B1a"
+    ],
+    "drug_class": "抗寄生虫药",
+    "note": "广谱抗寄生虫药；PubChem 仅 B1a 组分有独立条目，聚合体无 CID",
+    "pubchem_cid": 6321424,
+    "inchikey": "AZSNMRSAGSSBNP-XPNPUAGNSA-N"
+  },
+  {
+    "zh": "伊马替尼",
+    "en": "imatinib",
+    "aliases": [
+      "格列卫",
+      "甲磺酸伊马替尼"
+    ],
+    "drug_class": "酪氨酸激酶抑制剂（Bcr-Abl）",
+    "note": "CML 靶向",
+    "pubchem_cid": 5291,
+    "inchikey": "KTUFNOKKBVMGRW-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "伏立康唑",
+    "en": "voriconazole",
+    "aliases": [
+      "威凡"
+    ],
+    "drug_class": "三唑类抗真菌药",
+    "note": "侵袭性曲霉",
+    "pubchem_cid": 71616,
+    "inchikey": "BCEHBSKCWLPMDN-MGPLVRAMSA-N"
+  },
+  {
+    "zh": "伐尼克兰",
+    "en": "varenicline",
+    "aliases": [
+      "酒石酸伐尼克兰",
+      "畅沛"
+    ],
+    "drug_class": "尼古丁受体部分激动剂",
+    "note": "戒烟",
+    "pubchem_cid": 5310966,
+    "inchikey": "JQSHBVHOMNKWFT-DTORHVGOSA-N"
+  },
+  {
+    "zh": "伐昔洛韦",
+    "en": "valacyclovir",
+    "aliases": [
+      "万乃洛韦",
+      "盐酸伐昔洛韦"
+    ],
+    "drug_class": "抗疱疹病毒药",
+    "note": "阿昔洛韦前药",
+    "pubchem_cid": 135398742,
+    "inchikey": "HDOVUKNUBWVHOX-QMMMGPOBSA-N"
+  },
+  {
+    "zh": "依托泊苷",
+    "en": "etoposide",
+    "aliases": [
+      "足叶乙甙",
+      "VP-16"
+    ],
+    "drug_class": "拓扑异构酶 II 抑制剂",
+    "note": "鬼臼毒素衍生物",
+    "pubchem_cid": 36462,
+    "inchikey": "VJJPUSNTGOMMGY-MRVIYFEKSA-N"
+  },
+  {
+    "zh": "依托考昔",
+    "en": "etoricoxib",
+    "aliases": [
+      "安康信"
+    ],
+    "drug_class": "选择性 COX-2 抑制剂",
+    "note": "急性痛风常用",
+    "pubchem_cid": 123619,
+    "inchikey": "MNJVRJDLRVPLFE-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "依折麦布",
+    "en": "ezetimibe",
+    "aliases": [
+      "益适纯"
+    ],
+    "drug_class": "胆固醇吸收抑制剂",
+    "note": "抑制 NPC1L1",
+    "pubchem_cid": 150311,
+    "inchikey": "OLNTVTPDXPETLC-XPWALMASSA-N"
+  },
+  {
+    "zh": "依达拉奉",
+    "en": "edaravone",
+    "aliases": [
+      "依达拉奉注射液"
+    ],
+    "drug_class": "自由基清除剂",
+    "note": "脑保护",
+    "pubchem_cid": 4021,
+    "inchikey": "QELUYTUMUWHWMC-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "依那普利",
+    "en": "enalapril",
+    "aliases": [
+      "依苏"
+    ],
+    "drug_class": "ACE 抑制剂",
+    "note": "前药，经肝酯酶活化",
+    "pubchem_cid": 5388962,
+    "inchikey": "GBXSMTUPTTWBMN-XIRDDKMYSA-N"
+  },
+  {
+    "zh": "克唑替尼",
+    "en": "crizotinib",
+    "aliases": [
+      "赛可瑞"
+    ],
+    "drug_class": "ALK/ROS1 酪氨酸激酶抑制剂",
+    "note": "ALK 阳性 NSCLC",
+    "pubchem_cid": 11626560,
+    "inchikey": "KTEIFNKAUNYNJU-GFCCVEGCSA-N"
+  },
+  {
+    "zh": "克拉霉素",
+    "en": "clarithromycin",
+    "aliases": [
+      "甲红霉素",
+      "克拉仙"
+    ],
+    "drug_class": "大环内酯类抗生素",
+    "note": "常参与幽门螺杆菌根除",
+    "pubchem_cid": 84029,
+    "inchikey": "AGOYDEPGAOXOCK-KCBOHYOISA-N"
+  },
+  {
+    "zh": "克林霉素",
+    "en": "clindamycin",
+    "aliases": [
+      "氯洁霉素"
+    ],
+    "drug_class": "林可酰胺类抗生素",
+    "note": "抗厌氧菌与金葡菌",
+    "pubchem_cid": 446598,
+    "inchikey": "KDLRVYVGXIQJDK-AWPVFWJPSA-N"
+  },
+  {
+    "zh": "兰索拉唑",
+    "en": "lansoprazole",
+    "aliases": [
+      "达克普隆"
+    ],
+    "drug_class": "质子泵抑制剂（PPI）",
+    "note": "PPI",
+    "pubchem_cid": 3883,
+    "inchikey": "MJIHNNLFOKEZEW-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "利伐沙班",
+    "en": "rivaroxaban",
+    "aliases": [
+      "拜瑞妥"
+    ],
+    "drug_class": "Xa 因子抑制剂（抗凝）",
+    "note": "直接口服抗凝",
+    "pubchem_cid": 9875401,
+    "inchikey": "KGFYHTZWPPHNLQ-AWEZNQCLSA-N"
+  },
+  {
+    "zh": "利培酮",
+    "en": "risperidone",
+    "aliases": [
+      "维思通"
+    ],
+    "drug_class": "非典型抗精神病药",
+    "note": "D2/5-HT2A 拮抗",
+    "pubchem_cid": 5073,
+    "inchikey": "RAPZEAPATHNIPO-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "利奈唑胺",
+    "en": "linezolid",
+    "aliases": [
+      "斯沃"
+    ],
+    "drug_class": "噁唑烷酮类抗菌药",
+    "note": "MRSA/VRE 备选",
+    "pubchem_cid": 441401,
+    "inchikey": "TYZROVQLWOKYKF-ZDUSSCGKSA-N"
+  },
+  {
+    "zh": "利巴韦林",
+    "en": "ribavirin",
+    "aliases": [
+      "病毒唑"
+    ],
+    "drug_class": "广谱抗病毒药",
+    "note": "核苷类似物",
+    "pubchem_cid": 37542,
+    "inchikey": "IWUCXVSUMQZMFG-AFCXAGJDSA-N"
+  },
+  {
+    "zh": "利拉鲁肽",
+    "en": "liraglutide",
+    "aliases": [
+      "诺和力"
+    ],
+    "drug_class": "GLP-1 受体激动剂（多肽）",
+    "note": "注射用多肽，非小分子",
+    "pubchem_cid": 16134956,
+    "inchikey": "YSDQQAXHVYUZIW-QCIJIYAXSA-N"
+  },
+  {
+    "zh": "利格列汀",
+    "en": "linagliptin",
+    "aliases": [
+      "欧唐宁"
+    ],
+    "drug_class": "DPP-4 抑制剂",
+    "note": "主要经胆汁排泄",
+    "pubchem_cid": 10096344,
+    "inchikey": "LTXREWYXXSTFRX-QGZVFWFLSA-N"
+  },
+  {
+    "zh": "利福平",
+    "en": "rifampicin",
+    "aliases": [
+      "利福霉素"
+    ],
+    "drug_class": "抗结核药",
+    "note": "RNA 聚合酶抑制剂",
+    "pubchem_cid": 135398735,
+    "inchikey": "JQXXHWHPUNPDRT-WLSIYKJHSA-N"
+  },
+  {
+    "zh": "别嘌醇",
+    "en": "allopurinol",
+    "aliases": [
+      "别嘌呤醇"
+    ],
+    "drug_class": "黄嘌呤氧化酶抑制剂",
+    "note": "降尿酸",
+    "pubchem_cid": 135401907,
+    "inchikey": "OFCNXPDARWKPPY-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "加巴喷丁",
+    "en": "gabapentin",
+    "aliases": [
+      "迭力"
+    ],
+    "drug_class": "抗癫痫/神经痛药",
+    "note": "α2δ 钙通道亚基",
+    "pubchem_cid": 3446,
+    "inchikey": "UGJMXCAKCUNAIE-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "华法林",
+    "en": "warfarin",
+    "aliases": [
+      "华法令",
+      "苄丙酮香豆素"
+    ],
+    "drug_class": "维生素 K 拮抗剂（抗凝）",
+    "note": "需监测 INR",
+    "pubchem_cid": 54678486,
+    "inchikey": "PJVWKTKQMONHTI-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "单硝酸异山梨酯",
+    "en": "isosorbide mononitrate",
+    "aliases": [
+      "依姆多",
+      "鲁南欣康"
+    ],
+    "drug_class": "硝酸酯类",
+    "note": "长效抗心绞痛",
+    "pubchem_cid": 27661,
+    "inchikey": "YWXYYJSYQOXTPL-SLPGGIOYSA-N"
+  },
+  {
+    "zh": "卡培他滨",
+    "en": "capecitabine",
+    "aliases": [
+      "希罗达"
+    ],
+    "drug_class": "抗代谢药（氟尿嘧啶前药）",
+    "note": "口服 5-FU 前药",
+    "pubchem_cid": 60953,
+    "inchikey": "GAGWJHPBXLXJQN-UORFTKCHSA-N"
+  },
+  {
+    "zh": "卡托普利",
+    "en": "captopril",
+    "aliases": [
+      "开博通"
+    ],
+    "drug_class": "ACE 抑制剂",
+    "note": "含巯基，短效",
+    "pubchem_cid": 44093,
+    "inchikey": "FAKRSMQSSFJEIM-RQJHMYQMSA-N"
+  },
+  {
+    "zh": "卡比多巴",
+    "en": "carbidopa",
+    "aliases": [],
+    "drug_class": "芳香族氨基酸脱羧酶抑制剂",
+    "note": "与左旋多巴联用",
+    "pubchem_cid": 34359,
+    "inchikey": "TZFNLOMSOLWIDK-JTQLQIEISA-N"
+  },
+  {
+    "zh": "卡泊芬净",
+    "en": "caspofungin",
+    "aliases": [
+      "科赛斯"
+    ],
+    "drug_class": "棘白菌素类抗真菌药",
+    "note": "β-1,3-葡聚糖合成抑制",
+    "pubchem_cid": 16119814,
+    "inchikey": "JYIKNQVWKBUSNH-WVDDFWQHSA-N"
+  },
+  {
+    "zh": "卡维地洛",
+    "en": "carvedilol",
+    "aliases": [
+      "达利全"
+    ],
+    "drug_class": "β/α 受体阻滞剂",
+    "note": "心衰可用",
+    "pubchem_cid": 2585,
+    "inchikey": "OGHNVEJMJSYVRP-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "卡铂",
+    "en": "carboplatin",
+    "aliases": [],
+    "drug_class": "铂类抗肿瘤药",
+    "note": "肾毒性低于顺铂",
+    "pubchem_cid": 426756,
+    "inchikey": "VSRXQHXAPYXROS-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "卡马西平",
+    "en": "carbamazepine",
+    "aliases": [
+      "酰胺咪嗪",
+      "得理多"
+    ],
+    "drug_class": "抗癫痫药",
+    "note": "钠通道阻滞",
+    "pubchem_cid": 2554,
+    "inchikey": "FFGPTBGBLSHEPO-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "厄洛替尼",
+    "en": "erlotinib",
+    "aliases": [
+      "特罗凯",
+      "盐酸厄洛替尼"
+    ],
+    "drug_class": "EGFR 酪氨酸激酶抑制剂",
+    "note": "EGFR 突变 NSCLC",
+    "pubchem_cid": 176870,
+    "inchikey": "AAKJLRGGTJKAMG-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "厄贝沙坦",
+    "en": "irbesartan",
+    "aliases": [
+      "安博维"
+    ],
+    "drug_class": "血管紧张素 II 受体拮抗剂（ARB）",
+    "note": "ARB",
+    "pubchem_cid": 3749,
+    "inchikey": "YOSHYTLCDANDAN-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "去甲肾上腺素",
+    "en": "norepinephrine",
+    "aliases": [
+      "noradrenaline"
+    ],
+    "drug_class": "肾上腺素受体激动剂",
+    "note": "休克升压",
+    "pubchem_cid": 439260,
+    "inchikey": "SFLSHLFXELFNJZ-QMMMGPOBSA-N"
+  },
+  {
+    "zh": "双嘧达莫",
+    "en": "dipyridamole",
+    "aliases": [
+      "潘生丁"
+    ],
+    "drug_class": "抗血小板药",
+    "note": "PDE 抑制 + 腺苷",
+    "pubchem_cid": 3108,
+    "inchikey": "IZEKFCXSFNUWAM-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "双氯芬酸",
+    "en": "diclofenac",
+    "aliases": [
+      "双氯灭痛",
+      "扶他林"
+    ],
+    "drug_class": "解热镇痛抗炎药（NSAID）",
+    "note": "常用外用与口服 NSAID",
+    "pubchem_cid": 3033,
+    "inchikey": "DCOPUUMXTXDBNB-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "可乐定",
+    "en": "clonidine",
+    "aliases": [
+      "可乐宁",
+      "氯压定"
+    ],
+    "drug_class": "中枢性 α2 激动剂",
+    "note": "中枢降压",
+    "pubchem_cid": 2803,
+    "inchikey": "GJSURZIOUXUGAL-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "可待因",
+    "en": "codeine",
+    "aliases": [
+      "甲基吗啡",
+      "磷酸可待因"
+    ],
+    "drug_class": "阿片类镇咳镇痛药",
+    "note": "前药，经 CYP2D6 转吗啡",
+    "pubchem_cid": 5284371,
+    "inchikey": "OROGSEYTTFOCAN-DNJOTXNNSA-N"
+  },
+  {
+    "zh": "吉西他滨",
+    "en": "gemcitabine",
+    "aliases": [
+      "健择",
+      "盐酸吉西他滨"
+    ],
+    "drug_class": "抗代谢药（胞嘧啶类似物）",
+    "note": "核苷类似物",
+    "pubchem_cid": 60750,
+    "inchikey": "SDUQYLNIPVEERB-QPPQHZFASA-N"
+  },
+  {
+    "zh": "吉非替尼",
+    "en": "gefitinib",
+    "aliases": [
+      "易瑞沙"
+    ],
+    "drug_class": "EGFR 酪氨酸激酶抑制剂",
+    "note": "EGFR 突变 NSCLC",
+    "pubchem_cid": 123631,
+    "inchikey": "XGALLCVXEZPNRQ-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "吉非贝齐",
+    "en": "gemfibrozil",
+    "aliases": [
+      "诺衡"
+    ],
+    "drug_class": "贝特类降脂药",
+    "note": "PPARα 激动",
+    "pubchem_cid": 3463,
+    "inchikey": "HEMJJKBWTPKOJG-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "吗啡",
+    "en": "morphine",
+    "aliases": [
+      "盐酸吗啡"
+    ],
+    "drug_class": "阿片类镇痛药",
+    "note": "μ 受体激动剂",
+    "pubchem_cid": 5288826,
+    "inchikey": "BQJCRHHNABKAKU-KBQPJGBKSA-N"
+  },
+  {
+    "zh": "吡喹酮",
+    "en": "praziquantel",
+    "aliases": [],
+    "drug_class": "抗吸虫/绦虫药",
+    "note": "钙通道改变",
+    "pubchem_cid": 4891,
+    "inchikey": "FSVJFNAIGNNGKK-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "吡嗪酰胺",
+    "en": "pyrazinamide",
+    "aliases": [],
+    "drug_class": "抗结核药",
+    "note": "结核一线",
+    "pubchem_cid": 1046,
+    "inchikey": "IPEHBUMCGVEMRF-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "吡格列酮",
+    "en": "pioglitazone",
+    "aliases": [
+      "艾可拓",
+      "盐酸吡格列酮"
+    ],
+    "drug_class": "噻唑烷二酮类（TZD）",
+    "note": "PPARγ 激动",
+    "pubchem_cid": 4829,
+    "inchikey": "HYAFETHFCAUJAY-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "吲哚美辛",
+    "en": "indomethacin",
+    "aliases": [
+      "消炎痛",
+      "indometacin"
+    ],
+    "drug_class": "解热镇痛抗炎药（NSAID）",
+    "note": "强效 COX 抑制剂",
+    "pubchem_cid": 3715,
+    "inchikey": "CGIGDMFJXJATDK-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "吲达帕胺",
+    "en": "indapamide",
+    "aliases": [
+      "纳催离"
+    ],
+    "drug_class": "噻嗪样利尿剂",
+    "note": "降压兼利尿",
+    "pubchem_cid": 3702,
+    "inchikey": "NDDAHWYSQHTHNT-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "呋喃妥因",
+    "en": "nitrofurantoin",
+    "aliases": [
+      "呋喃坦啶"
+    ],
+    "drug_class": "硝基呋喃类抗菌药",
+    "note": "单纯性尿路感染",
+    "pubchem_cid": 6604200,
+    "inchikey": "NXFQHRVNIOXGAQ-YCRREMRBSA-N"
+  },
+  {
+    "zh": "呋塞米",
+    "en": "furosemide",
+    "aliases": [
+      "速尿",
+      "呋喃苯胺酸"
+    ],
+    "drug_class": "袢利尿剂",
+    "note": "Na-K-2Cl 抑制剂",
+    "pubchem_cid": 3440,
+    "inchikey": "ZZUFCTLCJUWOSV-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "哌拉西林",
+    "en": "piperacillin",
+    "aliases": [],
+    "drug_class": "β-内酰胺类抗生素（青霉素）",
+    "note": "抗铜绿假单胞菌青霉素",
+    "pubchem_cid": 43672,
+    "inchikey": "IVBHGBMCVLDMKU-GXNBUGAJSA-N"
+  },
+  {
+    "zh": "唑来膦酸",
+    "en": "zoledronic acid",
+    "aliases": [
+      "密固达"
+    ],
+    "drug_class": "双膦酸盐",
+    "note": "静脉用双膦酸盐",
+    "pubchem_cid": 68740,
+    "inchikey": "XRASPMIURGNCCH-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "喹硫平",
+    "en": "quetiapine",
+    "aliases": [
+      "思瑞康",
+      "富马酸喹硫平"
+    ],
+    "drug_class": "非典型抗精神病药",
+    "note": "多受体拮抗",
+    "pubchem_cid": 5002,
+    "inchikey": "URKOMYMAXPYINW-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "噻托溴铵",
+    "en": "tiotropium",
+    "aliases": [
+      "思力华"
+    ],
+    "drug_class": "长效 M 胆碱受体拮抗剂",
+    "note": "COPD 长效",
+    "pubchem_cid": 5487427,
+    "inchikey": "LERNTVKEWCAPOY-FPISHFTHSA-N"
+  },
+  {
+    "zh": "地塞米松",
+    "en": "dexamethasone",
+    "aliases": [
+      "氟美松",
+      "醋酸地塞米松"
+    ],
+    "drug_class": "糖皮质激素",
+    "note": "强效长效",
+    "pubchem_cid": 5743,
+    "inchikey": "UREBDLICKHMUKA-CXSFZGCWSA-N"
+  },
+  {
+    "zh": "地屈孕酮",
+    "en": "dydrogesterone",
+    "aliases": [
+      "达芙通"
+    ],
+    "drug_class": "孕激素",
+    "note": "逆转孕酮衍生物",
+    "pubchem_cid": 9051,
+    "inchikey": "JGMOKGBVKVMRFX-HQZYFCCVSA-N"
+  },
+  {
+    "zh": "地氯雷他定",
+    "en": "desloratadine",
+    "aliases": [
+      "地氯雷他啶"
+    ],
+    "drug_class": "第二代 H1 抗组胺药",
+    "note": "氯雷他定活性代谢物",
+    "pubchem_cid": 124087,
+    "inchikey": "JAUOIFJMECXRGI-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "地高辛",
+    "en": "digoxin",
+    "aliases": [
+      "狄戈辛",
+      "洋地黄毒苷"
+    ],
+    "drug_class": "强心苷",
+    "note": "Na-K-ATP 酶抑制",
+    "pubchem_cid": 2724385,
+    "inchikey": "LTMHDMANZUZIPE-PUGKRICDSA-N"
+  },
+  {
+    "zh": "坦索罗辛",
+    "en": "tamsulosin",
+    "aliases": [
+      "哈乐"
+    ],
+    "drug_class": "α1A 受体阻滞剂",
+    "note": "前列腺增生",
+    "pubchem_cid": 129211,
+    "inchikey": "DRHKJLXJIQTDTD-OAHLLOKOSA-N"
+  },
+  {
+    "zh": "埃索美拉唑",
+    "en": "esomeprazole",
+    "aliases": [
+      "耐信",
+      "埃索拉唑"
+    ],
+    "drug_class": "质子泵抑制剂（PPI）",
+    "note": "奥美拉唑 S-构型",
+    "pubchem_cid": 9568614,
+    "inchikey": "SUBDBMMJDZJVOS-DEOSSOPVSA-N"
+  },
+  {
+    "zh": "培美曲塞",
+    "en": "pemetrexed",
+    "aliases": [
+      "力比泰",
+      "培美曲塞二钠"
+    ],
+    "drug_class": "抗叶酸代谢药",
+    "note": "多靶点抗叶酸",
+    "pubchem_cid": 135410875,
+    "inchikey": "WBXPDJSOTKVWSJ-ZDUSSCGKSA-N"
+  },
+  {
+    "zh": "塞来昔布",
+    "en": "celecoxib",
+    "aliases": [
+      "西乐葆"
+    ],
+    "drug_class": "选择性 COX-2 抑制剂",
+    "note": "减少胃肠道不良反应",
+    "pubchem_cid": 2662,
+    "inchikey": "RZEKVGVHFLEQIL-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "复方磺胺甲噁唑",
+    "en": "sulfamethoxazole",
+    "aliases": [
+      "磺胺甲噁唑",
+      "新诺明"
+    ],
+    "drug_class": "磺胺类抗菌药",
+    "note": "常与甲氧苄啶联用",
+    "pubchem_cid": 5329,
+    "inchikey": "JLKIGFTWXXRPMT-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "多奈哌齐",
+    "en": "donepezil",
+    "aliases": [
+      "安理申",
+      "盐酸多奈哌齐"
+    ],
+    "drug_class": "胆碱酯酶抑制剂",
+    "note": "阿尔茨海默病",
+    "pubchem_cid": 3152,
+    "inchikey": "ADEBPBSSDYVVLD-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "多巴胺",
+    "en": "dopamine",
+    "aliases": [
+      "盐酸多巴胺"
+    ],
+    "drug_class": "儿茶酚胺类",
+    "note": "低剂量扩肾血管",
+    "pubchem_cid": 681,
+    "inchikey": "VYFYYTLLBUKUHU-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "多替拉韦",
+    "en": "dolutegravir",
+    "aliases": [
+      "特威凯"
+    ],
+    "drug_class": "抗 HIV 药（整合酶抑制）",
+    "note": "INSTI",
+    "pubchem_cid": 54726191,
+    "inchikey": "RHWKPHLQXYSBKR-BMIGLBTASA-N"
+  },
+  {
+    "zh": "多柔比星",
+    "en": "doxorubicin",
+    "aliases": [
+      "阿霉素",
+      "盐酸多柔比星"
+    ],
+    "drug_class": "蒽环类抗肿瘤抗生素",
+    "note": "拓扑异构酶 II 抑制",
+    "pubchem_cid": 31703,
+    "inchikey": "AOJJSUZBOXZQNB-TZSSRYMLSA-N"
+  },
+  {
+    "zh": "多潘立酮",
+    "en": "domperidone",
+    "aliases": [
+      "吗丁啉"
+    ],
+    "drug_class": "外周多巴胺 D2 拮抗剂",
+    "note": "促胃动力",
+    "pubchem_cid": 3151,
+    "inchikey": "FGXWKSZFVQUSTL-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "多西他赛",
+    "en": "docetaxel",
+    "aliases": [
+      "泰索帝"
+    ],
+    "drug_class": "微管稳定剂（紫杉烷）",
+    "note": "紫杉烷类",
+    "pubchem_cid": 148124,
+    "inchikey": "ZDZOTLJHXYCWBA-VCVYQWHSSA-N"
+  },
+  {
+    "zh": "多西环素",
+    "en": "doxycycline",
+    "aliases": [
+      "强力霉素",
+      "多西环素片"
+    ],
+    "drug_class": "四环素类抗生素",
+    "note": "广谱，痤疮与立克次体",
+    "pubchem_cid": 54671203,
+    "inchikey": "SGKRLCUYIXIAHR-AKNGSSGZSA-N"
+  },
+  {
+    "zh": "头孢克肟",
+    "en": "cefixime",
+    "aliases": [
+      "世福素"
+    ],
+    "drug_class": "β-内酰胺类抗生素（头孢菌素）",
+    "note": "口服三代头孢",
+    "pubchem_cid": 5362065,
+    "inchikey": "OKBVVJOGVLARMR-QSWIMTSFSA-N"
+  },
+  {
+    "zh": "头孢呋辛",
+    "en": "cefuroxime",
+    "aliases": [
+      "西力欣"
+    ],
+    "drug_class": "β-内酰胺类抗生素（头孢菌素）",
+    "note": "二代头孢",
+    "pubchem_cid": 5479529,
+    "inchikey": "JFPVXVDWJQMJEE-IZRZKJBUSA-N"
+  },
+  {
+    "zh": "头孢曲松",
+    "en": "ceftriaxone",
+    "aliases": [
+      "头孢三嗪",
+      "罗氏芬"
+    ],
+    "drug_class": "β-内酰胺类抗生素（头孢菌素）",
+    "note": "三代头孢，脑脊液穿透好",
+    "pubchem_cid": 5479530,
+    "inchikey": "VAAUVRVFOQPIGI-SPQHTLEESA-N"
+  },
+  {
+    "zh": "头孢氨苄",
+    "en": "cephalexin",
+    "aliases": [
+      "先锋霉素IV"
+    ],
+    "drug_class": "β-内酰胺类抗生素（头孢菌素）",
+    "note": "口服一代头孢",
+    "pubchem_cid": 27447,
+    "inchikey": "ZAIPMKNFIOOWCQ-UEKVPHQBSA-N"
+  },
+  {
+    "zh": "奈玛特韦",
+    "en": "nirmatrelvir",
+    "aliases": [
+      "Paxlovid 主成分"
+    ],
+    "drug_class": "抗新冠病毒药（3CL 蛋白酶抑制）",
+    "note": "与利托那韦联用",
+    "pubchem_cid": 155903259,
+    "inchikey": "LIENCHBZNNMNKG-OJFNHCPVSA-N"
+  },
+  {
+    "zh": "奥卡西平",
+    "en": "oxcarbazepine",
+    "aliases": [
+      "曲莱"
+    ],
+    "drug_class": "抗癫痫药",
+    "note": "卡马西平酮类",
+    "pubchem_cid": 34312,
+    "inchikey": "CTRLABGOLIVAIY-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "奥司他韦",
+    "en": "oseltamivir",
+    "aliases": [
+      "达菲",
+      "磷酸奥司他韦"
+    ],
+    "drug_class": "抗流感病毒药",
+    "note": "神经氨酸酶抑制",
+    "pubchem_cid": 65028,
+    "inchikey": "VSZGPKBBMSAYNT-RRFJBIMHSA-N"
+  },
+  {
+    "zh": "奥希替尼",
+    "en": "osimertinib",
+    "aliases": [
+      "泰瑞沙",
+      "甲磺酸奥希替尼"
+    ],
+    "drug_class": "三代 EGFR 酪氨酸激酶抑制剂",
+    "note": "T790M 与一线",
+    "pubchem_cid": 71496458,
+    "inchikey": "DUYJMQONPNNFPI-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "奥氮平",
+    "en": "olanzapine",
+    "aliases": [
+      "再普乐"
+    ],
+    "drug_class": "非典型抗精神病药",
+    "note": "D2/5-HT2A 拮抗",
+    "pubchem_cid": 135398745,
+    "inchikey": "KVWDHTXUZHCGIO-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "奥沙利铂",
+    "en": "oxaliplatin",
+    "aliases": [
+      "乐沙定"
+    ],
+    "drug_class": "铂类抗肿瘤药",
+    "note": "结直肠癌",
+    "pubchem_cid": 9887053,
+    "inchikey": "DRMCATBEKSVAPL-BNTLRKBRSA-N"
+  },
+  {
+    "zh": "奥美拉唑",
+    "en": "omeprazole",
+    "aliases": [
+      "洛赛克"
+    ],
+    "drug_class": "质子泵抑制剂（PPI）",
+    "note": "H+/K+-ATP 酶抑制",
+    "pubchem_cid": 4594,
+    "inchikey": "SUBDBMMJDZJVOS-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "孟鲁司特",
+    "en": "montelukast",
+    "aliases": [
+      "顺尔宁",
+      "孟鲁司特钠"
+    ],
+    "drug_class": "白三烯受体拮抗剂",
+    "note": "CysLT1 拮抗",
+    "pubchem_cid": 5281040,
+    "inchikey": "UCHDWCPVSPXUMX-TZIWLTJVSA-N"
+  },
+  {
+    "zh": "安非他酮",
+    "en": "bupropion",
+    "aliases": [
+      "悦亭",
+      "盐酸安非他酮"
+    ],
+    "drug_class": "抗抑郁药（NDRI）",
+    "note": "NE/DA 再摄取抑制",
+    "pubchem_cid": 444,
+    "inchikey": "SNPPWIUOZRMYNY-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "对乙酰氨基酚",
+    "en": "acetaminophen",
+    "aliases": [
+      "扑热息痛",
+      "泰诺",
+      "百服宁",
+      "paracetamol"
+    ],
+    "drug_class": "解热镇痛药",
+    "note": "镇痛解热，抗炎作用弱",
+    "pubchem_cid": 1983,
+    "inchikey": "RZVAJINKPMORJF-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "左乙拉西坦",
+    "en": "levetiracetam",
+    "aliases": [
+      "开浦兰"
+    ],
+    "drug_class": "抗癫痫药",
+    "note": "SV2A 结合",
+    "pubchem_cid": 5284583,
+    "inchikey": "HPHUVLMMVZITSG-LURJTMIESA-N"
+  },
+  {
+    "zh": "左旋多巴",
+    "en": "levodopa",
+    "aliases": [
+      "左多巴"
+    ],
+    "drug_class": "抗帕金森药（DA 前药）",
+    "note": "透过血脑屏障后脱羧",
+    "pubchem_cid": 6047,
+    "inchikey": "WTDRDQBEARUVNC-LURJTMIESA-N"
+  },
+  {
+    "zh": "左氧氟沙星",
+    "en": "levofloxacin",
+    "aliases": [
+      "可乐必妥"
+    ],
+    "drug_class": "氟喹诺酮类抗菌药",
+    "note": "抑制 DNA 旋转酶",
+    "pubchem_cid": 149096,
+    "inchikey": "GSDSWSVVBLHKDQ-JTQLQIEISA-N"
+  },
+  {
+    "zh": "左甲状腺素",
+    "en": "levothyroxine",
+    "aliases": [
+      "优甲乐",
+      "左旋甲状腺素"
+    ],
+    "drug_class": "甲状腺激素",
+    "note": "甲减替代",
+    "pubchem_cid": 5819,
+    "inchikey": "XUIIKFGFIJCVMT-LBPRGKRZSA-N"
+  },
+  {
+    "zh": "布地奈德",
+    "en": "budesonide",
+    "aliases": [
+      "普米克"
+    ],
+    "drug_class": "吸入糖皮质激素",
+    "note": "哮喘/COPD",
+    "pubchem_cid": 5281004,
+    "inchikey": "VOVIALXJUBGFJZ-KWVAZRHASA-N"
+  },
+  {
+    "zh": "布洛芬",
+    "en": "ibuprofen",
+    "aliases": [
+      "芬必得",
+      "异丁苯丙酸"
+    ],
+    "drug_class": "解热镇痛抗炎药（NSAID）",
+    "note": "非选择性 COX 抑制剂",
+    "pubchem_cid": 3672,
+    "inchikey": "HEFNNWSXXWATRW-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "帕罗西汀",
+    "en": "paroxetine",
+    "aliases": [
+      "赛乐特",
+      "盐酸帕罗西汀"
+    ],
+    "drug_class": "SSRI 抗抑郁药",
+    "note": "SSRI",
+    "pubchem_cid": 43815,
+    "inchikey": "AHOUBRCZNHFOSL-YOEHRIQHSA-N"
+  },
+  {
+    "zh": "度洛西汀",
+    "en": "duloxetine",
+    "aliases": [
+      "欣百达",
+      "盐酸度洛西汀"
+    ],
+    "drug_class": "SNRI 抗抑郁药",
+    "note": "SNRI",
+    "pubchem_cid": 60835,
+    "inchikey": "ZEUITGRIYCTCEM-KRWDZBQOSA-N"
+  },
+  {
+    "zh": "异丙嗪",
+    "en": "promethazine",
+    "aliases": [
+      "盐酸异丙嗪",
+      "非那根"
+    ],
+    "drug_class": "第一代 H1 抗组胺药",
+    "note": "吩噻嗪类",
+    "pubchem_cid": 4927,
+    "inchikey": "PWWVAXIEGOYWEE-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "异丙托溴铵",
+    "en": "ipratropium",
+    "aliases": [
+      "异丙阿托品"
+    ],
+    "drug_class": "M 胆碱受体拮抗剂",
+    "note": "吸入抗胆碱能",
+    "pubchem_cid": 657309,
+    "inchikey": "OEXHQOGQTVQTAT-BZQJJPTISA-N"
+  },
+  {
+    "zh": "异烟肼",
+    "en": "isoniazid",
+    "aliases": [
+      "雷米封"
+    ],
+    "drug_class": "抗结核药",
+    "note": "结核一线",
+    "pubchem_cid": 3767,
+    "inchikey": "QRXWMOHMRWLFEY-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "异环磷酰胺",
+    "en": "ifosfamide",
+    "aliases": [],
+    "drug_class": "烷化剂",
+    "note": "烷化剂",
+    "pubchem_cid": 3690,
+    "inchikey": "HOMGKSMUEGBAAB-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "异维A酸",
+    "en": "isotretinoin",
+    "aliases": [
+      "13-顺维A酸",
+      "泰尔丝"
+    ],
+    "drug_class": "维 A 酸类",
+    "note": "重度痤疮",
+    "pubchem_cid": 5282379,
+    "inchikey": "SHGAZHPCJJPHSC-XFYACQKRSA-N"
+  },
+  {
+    "zh": "恩替卡韦",
+    "en": "entecavir",
+    "aliases": [
+      "博路定"
+    ],
+    "drug_class": "抗乙肝病毒药",
+    "note": "HBV 聚合酶抑制",
+    "pubchem_cid": 135398508,
+    "inchikey": "QDGZDCVAUDNJFG-FXQIFTODSA-N"
+  },
+  {
+    "zh": "恩格列净",
+    "en": "empagliflozin",
+    "aliases": [
+      "欧唐静"
+    ],
+    "drug_class": "SGLT2 抑制剂",
+    "note": "肾性排糖，心肾获益",
+    "pubchem_cid": 11949646,
+    "inchikey": "OBWASQILIWPZMG-QZMOQZSNSA-N"
+  },
+  {
+    "zh": "托吡酯",
+    "en": "topiramate",
+    "aliases": [
+      "妥泰"
+    ],
+    "drug_class": "抗癫痫药",
+    "note": "多机制",
+    "pubchem_cid": 5284627,
+    "inchikey": "KJADKKWYZYXHBB-XBWDGYHZSA-N"
+  },
+  {
+    "zh": "托拉塞米",
+    "en": "torasemide",
+    "aliases": [
+      "特苏尼"
+    ],
+    "drug_class": "袢利尿剂",
+    "note": "袢利尿",
+    "pubchem_cid": 41781,
+    "inchikey": "NGBFQHCMQULJNZ-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "拉米夫定",
+    "en": "lamivudine",
+    "aliases": [
+      "贺普丁"
+    ],
+    "drug_class": "抗 HIV/HBV 药（NRTI）",
+    "note": "核苷类逆转录酶抑制",
+    "pubchem_cid": 60825,
+    "inchikey": "JTEGQNOMFQHVDC-NKWVEPMBSA-N"
+  },
+  {
+    "zh": "拉莫三嗪",
+    "en": "lamotrigine",
+    "aliases": [
+      "利必通"
+    ],
+    "drug_class": "抗癫痫药",
+    "note": "钠通道阻滞",
+    "pubchem_cid": 3878,
+    "inchikey": "PYZRQGJRPPTADH-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "文拉法辛",
+    "en": "venlafaxine",
+    "aliases": [
+      "怡诺思",
+      "盐酸文拉法辛"
+    ],
+    "drug_class": "SNRI 抗抑郁药",
+    "note": "5-HT/NE 再摄取抑制",
+    "pubchem_cid": 5656,
+    "inchikey": "PNVNVHUZROJLTJ-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "昂丹司琼",
+    "en": "ondansetron",
+    "aliases": [
+      "枢复宁",
+      "盐酸昂丹司琼"
+    ],
+    "drug_class": "5-HT3 受体拮抗剂",
+    "note": "化疗止吐",
+    "pubchem_cid": 4595,
+    "inchikey": "FELGMEQIXOGIFQ-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "普伐他汀",
+    "en": "pravastatin",
+    "aliases": [
+      "普拉固"
+    ],
+    "drug_class": "他汀类降脂药",
+    "note": "水溶性他汀",
+    "pubchem_cid": 54687,
+    "inchikey": "TUZYXOIXSAXUGO-PZAWKZKUSA-N"
+  },
+  {
+    "zh": "普拉克索",
+    "en": "pramipexole",
+    "aliases": [
+      "森福罗",
+      "盐酸普拉克索"
+    ],
+    "drug_class": "多巴胺受体激动剂",
+    "note": "D2/D3 激动",
+    "pubchem_cid": 119570,
+    "inchikey": "FASDKYOPVNHBLU-ZETCQYMHSA-N"
+  },
+  {
+    "zh": "普瑞巴林",
+    "en": "pregabalin",
+    "aliases": [
+      "乐瑞卡"
+    ],
+    "drug_class": "抗癫痫/神经痛药",
+    "note": "α2δ 钙通道亚基",
+    "pubchem_cid": 5486971,
+    "inchikey": "AYXYPKUFHZROOJ-ZETCQYMHSA-N"
+  },
+  {
+    "zh": "普罗帕酮",
+    "en": "propafenone",
+    "aliases": [
+      "心律平"
+    ],
+    "drug_class": "Ic 类抗心律失常药",
+    "note": "钠通道阻滞",
+    "pubchem_cid": 4932,
+    "inchikey": "JWHAUXFOSRPERK-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "普萘洛尔",
+    "en": "propranolol",
+    "aliases": [
+      "心得安"
+    ],
+    "drug_class": "β 受体阻滞剂",
+    "note": "非选择性",
+    "pubchem_cid": 4946,
+    "inchikey": "AQHHHDLHHXJYJD-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "曲唑酮",
+    "en": "trazodone",
+    "aliases": [
+      "盐酸曲唑酮"
+    ],
+    "drug_class": "抗抑郁药（SARI）",
+    "note": "5-HT 拮抗/再摄取抑制",
+    "pubchem_cid": 5533,
+    "inchikey": "PHLBKPHSAVXXEF-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "曲美他嗪",
+    "en": "trimetazidine",
+    "aliases": [
+      "万爽力"
+    ],
+    "drug_class": "心肌代谢调节剂",
+    "note": "部分脂肪酸氧化抑制",
+    "pubchem_cid": 21109,
+    "inchikey": "UHWVSEOVJBQKBE-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "曲马多",
+    "en": "tramadol",
+    "aliases": [
+      "奇曼丁"
+    ],
+    "drug_class": "中枢性镇痛药",
+    "note": "弱阿片 + 单胺再摄取抑制",
+    "pubchem_cid": 33741,
+    "inchikey": "TVYLLZQTGLZFBW-ZBFHGGJFSA-N"
+  },
+  {
+    "zh": "更昔洛韦",
+    "en": "ganciclovir",
+    "aliases": [
+      "丙氧鸟苷"
+    ],
+    "drug_class": "抗巨细胞病毒药",
+    "note": "CMV",
+    "pubchem_cid": 135398740,
+    "inchikey": "IRSCQMHQWWYFCW-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "替格瑞洛",
+    "en": "ticagrelor",
+    "aliases": [
+      "倍林达"
+    ],
+    "drug_class": "P2Y12 受体拮抗剂（抗血小板）",
+    "note": "可逆结合",
+    "pubchem_cid": 9871419,
+    "inchikey": "OEKWJQXRCDYSHL-FNOIDJSQSA-N"
+  },
+  {
+    "zh": "替硝唑",
+    "en": "tinidazole",
+    "aliases": [],
+    "drug_class": "硝基咪唑类抗厌氧菌/抗原虫药",
+    "note": "甲硝唑同类",
+    "pubchem_cid": 5479,
+    "inchikey": "HJLSLZFTEKNLFI-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "替米沙坦",
+    "en": "telmisartan",
+    "aliases": [
+      "美卡素"
+    ],
+    "drug_class": "血管紧张素 II 受体拮抗剂（ARB）",
+    "note": "ARB，半衰期长",
+    "pubchem_cid": 65999,
+    "inchikey": "RMMXLENWKUUMAY-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "替莫唑胺",
+    "en": "temozolomide",
+    "aliases": [
+      "泰道"
+    ],
+    "drug_class": "烷化剂",
+    "note": "胶质瘤",
+    "pubchem_cid": 5394,
+    "inchikey": "BPEGJWRSRHCHSN-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "替诺福韦",
+    "en": "tenofovir",
+    "aliases": [
+      "替诺福韦二吡呋酯",
+      "TDF"
+    ],
+    "drug_class": "抗病毒药（核苷酸类似物）",
+    "note": "HBV/HIV",
+    "pubchem_cid": 464205,
+    "inchikey": "SGOIRFVFHAKUTI-ZCFIWIBFSA-N"
+  },
+  {
+    "zh": "来曲唑",
+    "en": "letrozole",
+    "aliases": [
+      "弗隆"
+    ],
+    "drug_class": "芳香化酶抑制剂",
+    "note": "乳腺癌内分泌治疗",
+    "pubchem_cid": 3902,
+    "inchikey": "HPJKCIUCZWXJDR-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "来氟米特",
+    "en": "leflunomide",
+    "aliases": [
+      "爱若华"
+    ],
+    "drug_class": "嘧啶合成抑制剂（DMARD）",
+    "note": "类风湿关节炎",
+    "pubchem_cid": 3899,
+    "inchikey": "VHOGYURTWQBHIL-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "来那度胺",
+    "en": "lenalidomide",
+    "aliases": [
+      "雷利度胺",
+      "瑞复美"
+    ],
+    "drug_class": "免疫调节剂（IMiD）",
+    "note": "多发性骨髓瘤",
+    "pubchem_cid": 216326,
+    "inchikey": "GOTYRUGSSMKFNF-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "柳氮磺吡啶",
+    "en": "sulfasalazine",
+    "aliases": [
+      "水杨酰偶氮磺胺吡啶"
+    ],
+    "drug_class": "氨基水杨酸类/免疫调节",
+    "note": "炎症性肠病",
+    "pubchem_cid": 5339,
+    "inchikey": "NCEXYHBECQHGNR-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "格列本脲",
+    "en": "glyburide",
+    "aliases": [
+      "优降糖",
+      "glibenclamide"
+    ],
+    "drug_class": "磺脲类降糖药",
+    "note": "促胰岛素分泌",
+    "pubchem_cid": 3488,
+    "inchikey": "ZNNLBTZKUZBEKO-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "格列美脲",
+    "en": "glimepiride",
+    "aliases": [
+      "亚莫利"
+    ],
+    "drug_class": "磺脲类降糖药",
+    "note": "三代磺脲",
+    "pubchem_cid": 3476,
+    "inchikey": "WIGIZIANZCJQQY-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "格列齐特",
+    "en": "gliclazide",
+    "aliases": [
+      "达美康"
+    ],
+    "drug_class": "磺脲类降糖药",
+    "note": "二代磺脲",
+    "pubchem_cid": 3475,
+    "inchikey": "BOVGTQGAOIONJV-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "比索洛尔",
+    "en": "bisoprolol",
+    "aliases": [
+      "康忻"
+    ],
+    "drug_class": "β 受体阻滞剂",
+    "note": "高选择性 β1",
+    "pubchem_cid": 2405,
+    "inchikey": "VHYCDWMUTMEGQY-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "氟伏沙明",
+    "en": "fluvoxamine",
+    "aliases": [
+      "兰释"
+    ],
+    "drug_class": "SSRI 抗抑郁药",
+    "note": "SSRI",
+    "pubchem_cid": 5324346,
+    "inchikey": "CJOFXWAVKWHTFT-XSFVSMFZSA-N"
+  },
+  {
+    "zh": "氟哌啶醇",
+    "en": "haloperidol",
+    "aliases": [
+      "氟哌丁苯"
+    ],
+    "drug_class": "典型抗精神病药",
+    "note": "D2 强拮抗",
+    "pubchem_cid": 3559,
+    "inchikey": "LNEPOXFFQSENCJ-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "氟康唑",
+    "en": "fluconazole",
+    "aliases": [
+      "大扶康"
+    ],
+    "drug_class": "三唑类抗真菌药",
+    "note": "14α-去甲基化酶抑制",
+    "pubchem_cid": 3365,
+    "inchikey": "RFHAOTPXVQNOHP-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "氟西汀",
+    "en": "fluoxetine",
+    "aliases": [
+      "百忧解",
+      "盐酸氟西汀"
+    ],
+    "drug_class": "SSRI 抗抑郁药",
+    "note": "5-HT 再摄取抑制",
+    "pubchem_cid": 3386,
+    "inchikey": "RTHCYVBBDHJXIQ-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "氢化可的松",
+    "en": "hydrocortisone",
+    "aliases": [
+      "皮质醇",
+      "氢化考的松"
+    ],
+    "drug_class": "糖皮质激素",
+    "note": "短效天然激素",
+    "pubchem_cid": 5754,
+    "inchikey": "JYGXADMDTFJGBT-VWUMJDOOSA-N"
+  },
+  {
+    "zh": "氢氯噻嗪",
+    "en": "hydrochlorothiazide",
+    "aliases": [
+      "双氢克尿噻",
+      "双克"
+    ],
+    "drug_class": "噻嗪类利尿剂",
+    "note": "一线降压",
+    "pubchem_cid": 3639,
+    "inchikey": "JZUFKLXOESDKRF-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "氨氯地平",
+    "en": "amlodipine",
+    "aliases": [
+      "络活喜",
+      "苯磺酸氨氯地平"
+    ],
+    "drug_class": "钙通道阻滞剂（二氢吡啶）",
+    "note": "长效降压",
+    "pubchem_cid": 2162,
+    "inchikey": "HTIQEAQVCYTUBX-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "氨溴索",
+    "en": "ambroxol",
+    "aliases": [
+      "盐酸氨溴索",
+      "沐舒坦"
+    ],
+    "drug_class": "祛痰药",
+    "note": "促表面活性物质合成",
+    "pubchem_cid": 2132,
+    "inchikey": "JBDGDEWWOUBZPM-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "氨苄西林",
+    "en": "ampicillin",
+    "aliases": [
+      "氨苄青霉素"
+    ],
+    "drug_class": "β-内酰胺类抗生素（青霉素）",
+    "note": "广谱青霉素",
+    "pubchem_cid": 6249,
+    "inchikey": "AVKUERGKIZMTKX-NJBDSQKTSA-N"
+  },
+  {
+    "zh": "氯吡格雷",
+    "en": "clopidogrel",
+    "aliases": [
+      "波立维",
+      "硫酸氢氯吡格雷"
+    ],
+    "drug_class": "P2Y12 受体拮抗剂（抗血小板）",
+    "note": "前药，CYP2C19 活化",
+    "pubchem_cid": 60606,
+    "inchikey": "GKTWGGQPFAXNFI-HNNXBMFYSA-N"
+  },
+  {
+    "zh": "氯喹",
+    "en": "chloroquine",
+    "aliases": [
+      "磷酸氯喹"
+    ],
+    "drug_class": "抗疟/免疫调节药",
+    "note": "抗疟",
+    "pubchem_cid": 2719,
+    "inchikey": "WHTVZRBIWZFKQO-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "氯氮平",
+    "en": "clozapine",
+    "aliases": [
+      "氯扎平"
+    ],
+    "drug_class": "非典型抗精神病药",
+    "note": "难治性精神分裂症",
+    "pubchem_cid": 135398737,
+    "inchikey": "QZUDBNBUXVUHMW-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "氯沙坦",
+    "en": "losartan",
+    "aliases": [
+      "科素亚"
+    ],
+    "drug_class": "血管紧张素 II 受体拮抗剂（ARB）",
+    "note": "ARB，促尿酸排泄",
+    "pubchem_cid": 3961,
+    "inchikey": "PSIFNNKUMBGKDQ-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "氯苯那敏",
+    "en": "chlorpheniramine",
+    "aliases": [
+      "扑尔敏",
+      "马来酸氯苯那敏"
+    ],
+    "drug_class": "第一代 H1 抗组胺药",
+    "note": "镇静明显",
+    "pubchem_cid": 2725,
+    "inchikey": "SOYKEARSMXGVTM-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "氯雷他定",
+    "en": "loratadine",
+    "aliases": [
+      "开瑞坦"
+    ],
+    "drug_class": "第二代 H1 抗组胺药",
+    "note": "非镇静 H1",
+    "pubchem_cid": 3957,
+    "inchikey": "JCCNYMKQOSZNPW-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "沙丁胺醇",
+    "en": "salbutamol",
+    "aliases": [
+      "舒喘灵",
+      "硫酸沙丁胺醇",
+      "albuterol"
+    ],
+    "drug_class": "β2 受体激动剂",
+    "note": "短效支气管扩张",
+    "pubchem_cid": 2083,
+    "inchikey": "NDAUXUAQIAJITI-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "沙利度胺",
+    "en": "thalidomide",
+    "aliases": [
+      "反应停"
+    ],
+    "drug_class": "免疫调节剂（IMiD）",
+    "note": "致畸，多发性骨髓瘤",
+    "pubchem_cid": 5426,
+    "inchikey": "UEJJHQNACJXSKW-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "沙格列汀",
+    "en": "saxagliptin",
+    "aliases": [
+      "安立泽"
+    ],
+    "drug_class": "DPP-4 抑制剂",
+    "note": "DPP-4 抑制",
+    "pubchem_cid": 11243969,
+    "inchikey": "QGJUIPDUBHWZPV-SGTAVMJGSA-N"
+  },
+  {
+    "zh": "沙美特罗",
+    "en": "salmeterol",
+    "aliases": [
+      "昔萘酸沙美特罗"
+    ],
+    "drug_class": "β2 受体激动剂",
+    "note": "长效 β2",
+    "pubchem_cid": 5152,
+    "inchikey": "GIIZNNXWQWCKIB-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "泊沙康唑",
+    "en": "posaconazole",
+    "aliases": [
+      "诺科飞"
+    ],
+    "drug_class": "三唑类抗真菌药",
+    "note": "广谱三唑",
+    "pubchem_cid": 468595,
+    "inchikey": "RAGOYPUPXAKGKH-XAKZXMRKSA-N"
+  },
+  {
+    "zh": "法匹拉韦",
+    "en": "favipiravir",
+    "aliases": [
+      "法维拉韦"
+    ],
+    "drug_class": "广谱抗病毒药",
+    "note": "RNA 聚合酶抑制",
+    "pubchem_cid": 492405,
+    "inchikey": "ZCGNOVWYSGBHAU-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "法莫替丁",
+    "en": "famotidine",
+    "aliases": [
+      "高舒达"
+    ],
+    "drug_class": "H2 受体拮抗剂",
+    "note": "H2 拮抗",
+    "pubchem_cid": 5702160,
+    "inchikey": "XUFQPHANEAPEMJ-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "泮托拉唑",
+    "en": "pantoprazole",
+    "aliases": [
+      "潘妥洛克"
+    ],
+    "drug_class": "质子泵抑制剂（PPI）",
+    "note": "PPI",
+    "pubchem_cid": 4679,
+    "inchikey": "IQPSEEYGBUAQFF-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "泼尼松",
+    "en": "prednisone",
+    "aliases": [
+      "强的松",
+      "醋酸泼尼松"
+    ],
+    "drug_class": "糖皮质激素",
+    "note": "前药，经肝活化",
+    "pubchem_cid": 5865,
+    "inchikey": "XOFYZVNMUHMLCC-ZPOLXVRWSA-N"
+  },
+  {
+    "zh": "泼尼松龙",
+    "en": "prednisolone",
+    "aliases": [
+      "强的松龙"
+    ],
+    "drug_class": "糖皮质激素",
+    "note": "活性形式",
+    "pubchem_cid": 5755,
+    "inchikey": "OIGNJSKKLXVSLS-VWUMJDOOSA-N"
+  },
+  {
+    "zh": "洛伐他汀",
+    "en": "lovastatin",
+    "aliases": [
+      "美降之"
+    ],
+    "drug_class": "他汀类降脂药",
+    "note": "天然他汀",
+    "pubchem_cid": 53232,
+    "inchikey": "PCZOHLXUXFIOCF-BXMDZJJMSA-N"
+  },
+  {
+    "zh": "烟酸",
+    "en": "niacin",
+    "aliases": [
+      "尼克酸",
+      "维生素B3"
+    ],
+    "drug_class": "烟酸类调脂药",
+    "note": "降 TG/LDL，潮红明显",
+    "pubchem_cid": 938,
+    "inchikey": "PVNIIMVLHYAWGP-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "熊去氧胆酸",
+    "en": "ursodiol",
+    "aliases": [
+      "ursodeoxycholic acid"
+    ],
+    "drug_class": "胆汁酸类",
+    "note": "胆汁淤积性肝病",
+    "pubchem_cid": 31401,
+    "inchikey": "RUDATBOHQWOJDD-UZVSRGJWSA-N"
+  },
+  {
+    "zh": "特拉唑嗪",
+    "en": "terazosin",
+    "aliases": [
+      "高特灵"
+    ],
+    "drug_class": "α1 受体阻滞剂",
+    "note": "降压 + 前列腺增生",
+    "pubchem_cid": 5401,
+    "inchikey": "VCKUSRYTPJJLNI-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "特比萘芬",
+    "en": "terbinafine",
+    "aliases": [
+      "兰美抒",
+      "盐酸特比萘芬"
+    ],
+    "drug_class": "丙烯胺类抗真菌药",
+    "note": "角鲨烯环氧化酶抑制",
+    "pubchem_cid": 1549008,
+    "inchikey": "DOMXUEMWDBAQBQ-WEVVVXLNSA-N"
+  },
+  {
+    "zh": "环丙沙星",
+    "en": "ciprofloxacin",
+    "aliases": [
+      "悉复欢"
+    ],
+    "drug_class": "氟喹诺酮类抗菌药",
+    "note": "抗铜绿假单胞菌",
+    "pubchem_cid": 2764,
+    "inchikey": "MYSWGUAQZAJSOK-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "环孢素",
+    "en": "cyclosporine",
+    "aliases": [
+      "环孢菌素A"
+    ],
+    "drug_class": "钙调神经磷酸酶抑制剂（免疫抑制）",
+    "note": "器官移植",
+    "pubchem_cid": 5284373,
+    "inchikey": "PMATZTZNYRCHOR-CGLBZJNRSA-N"
+  },
+  {
+    "zh": "环磷酰胺",
+    "en": "cyclophosphamide",
+    "aliases": [
+      "环磷氮芥"
+    ],
+    "drug_class": "烷化剂",
+    "note": "前药，经 CYP 活化",
+    "pubchem_cid": 2907,
+    "inchikey": "CMSMOCZEIVJLDB-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "瑞格列奈",
+    "en": "repaglinide",
+    "aliases": [
+      "诺和龙"
+    ],
+    "drug_class": "格列奈类降糖药",
+    "note": "非磺脲促泌剂",
+    "pubchem_cid": 65981,
+    "inchikey": "FAEKWTJYAYMJKF-QHCPKHFHSA-N"
+  },
+  {
+    "zh": "瑞舒伐他汀",
+    "en": "rosuvastatin",
+    "aliases": [
+      "可定",
+      "瑞舒伐他汀钙"
+    ],
+    "drug_class": "他汀类降脂药",
+    "note": "强效他汀",
+    "pubchem_cid": 446157,
+    "inchikey": "BPRHUIZQVSMCRT-VEUZHWNKSA-N"
+  },
+  {
+    "zh": "甲巯咪唑",
+    "en": "methimazole",
+    "aliases": [
+      "他巴唑"
+    ],
+    "drug_class": "抗甲状腺药",
+    "note": "甲状腺过氧化物酶抑制",
+    "pubchem_cid": 1349907,
+    "inchikey": "PMRYVIKBURPHAH-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "甲氧氯普胺",
+    "en": "metoclopramide",
+    "aliases": [
+      "胃复安"
+    ],
+    "drug_class": "多巴胺 D2 拮抗剂",
+    "note": "止吐促动力",
+    "pubchem_cid": 4168,
+    "inchikey": "TTWJBBZEZQICBI-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "甲氧苄啶",
+    "en": "trimethoprim",
+    "aliases": [],
+    "drug_class": "二氢叶酸还原酶抑制剂",
+    "note": "常与磺胺联用",
+    "pubchem_cid": 5578,
+    "inchikey": "IEDVJHCEMCRBQM-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "甲氨蝶呤",
+    "en": "methotrexate",
+    "aliases": [
+      "氨甲蝶呤",
+      "MTX"
+    ],
+    "drug_class": "抗叶酸代谢药",
+    "note": "DHFR 抑制",
+    "pubchem_cid": 126941,
+    "inchikey": "FBOZXECLQNJBKD-ZDUSSCGKSA-N"
+  },
+  {
+    "zh": "甲泼尼龙",
+    "en": "methylprednisolone",
+    "aliases": [
+      "甲强龙"
+    ],
+    "drug_class": "糖皮质激素",
+    "note": "中效",
+    "pubchem_cid": 6741,
+    "inchikey": "VHRSUDSXCMQTMA-PJHHCJLFSA-N"
+  },
+  {
+    "zh": "甲硝唑",
+    "en": "metronidazole",
+    "aliases": [
+      "灭滴灵",
+      "甲硝哒唑"
+    ],
+    "drug_class": "硝基咪唑类抗厌氧菌/抗原虫药",
+    "note": "厌氧菌与滴虫",
+    "pubchem_cid": 4173,
+    "inchikey": "VAOCPAMSLUNLGC-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "甲苯咪唑",
+    "en": "mebendazole",
+    "aliases": [],
+    "drug_class": "苯并咪唑类抗蠕虫药",
+    "note": "微管蛋白抑制",
+    "pubchem_cid": 4030,
+    "inchikey": "OPXLLQIJSORQAM-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "睾酮",
+    "en": "testosterone",
+    "aliases": [
+      "睾甾酮"
+    ],
+    "drug_class": "雄激素",
+    "note": "雄激素替代",
+    "pubchem_cid": 6013,
+    "inchikey": "MUMGGOZAMZWBJJ-DYKIIFRCSA-N"
+  },
+  {
+    "zh": "硝苯地平",
+    "en": "nifedipine",
+    "aliases": [
+      "心痛定",
+      "拜新同"
+    ],
+    "drug_class": "钙通道阻滞剂（二氢吡啶）",
+    "note": "降压与心绞痛",
+    "pubchem_cid": 4485,
+    "inchikey": "HYIMSNHJOBLJNT-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "硝酸甘油",
+    "en": "nitroglycerin",
+    "aliases": [
+      "硝化甘油",
+      "三硝酸甘油酯"
+    ],
+    "drug_class": "硝酸酯类",
+    "note": "NO 供体，抗心绞痛",
+    "pubchem_cid": 4510,
+    "inchikey": "SNIOPGDIGTZGOP-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "硫唑嘌呤",
+    "en": "azathioprine",
+    "aliases": [
+      "依木兰"
+    ],
+    "drug_class": "嘌呤合成抑制剂（免疫抑制）",
+    "note": "免疫抑制",
+    "pubchem_cid": 2265,
+    "inchikey": "LMEKQMALGUDUQG-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "硼替佐米",
+    "en": "bortezomib",
+    "aliases": [
+      "万珂"
+    ],
+    "drug_class": "蛋白酶体抑制剂",
+    "note": "多发性骨髓瘤",
+    "pubchem_cid": 387447,
+    "inchikey": "GXJABQQUPOEUTA-RDJZCZTQSA-N"
+  },
+  {
+    "zh": "磷霉素",
+    "en": "fosfomycin",
+    "aliases": [
+      "磷霉素氨丁三醇"
+    ],
+    "drug_class": "磷酸类抗菌药",
+    "note": "单剂尿路感染",
+    "pubchem_cid": 446987,
+    "inchikey": "YMDXZJFXQJVXBF-STHAYSLISA-N"
+  },
+  {
+    "zh": "福莫特罗",
+    "en": "formoterol",
+    "aliases": [
+      "富马酸福莫特罗"
+    ],
+    "drug_class": "β2 受体激动剂",
+    "note": "长效支气管扩张",
+    "pubchem_cid": 3410,
+    "inchikey": "BPZSYCZIITTYBL-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "秋水仙碱",
+    "en": "colchicine",
+    "aliases": [],
+    "drug_class": "抗痛风药",
+    "note": "微管抑制，抗炎",
+    "pubchem_cid": 6167,
+    "inchikey": "IAKHMKGGTNLKSZ-INIZCTEOSA-N"
+  },
+  {
+    "zh": "米力农",
+    "en": "milrinone",
+    "aliases": [
+      "米力农注射液"
+    ],
+    "drug_class": "磷酸二酯酶 III 抑制剂",
+    "note": "正性肌力",
+    "pubchem_cid": 4197,
+    "inchikey": "PZRHRDRVRGEVNW-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "米氮平",
+    "en": "mirtazapine",
+    "aliases": [
+      "瑞美隆"
+    ],
+    "drug_class": "NaSSA 抗抑郁药",
+    "note": "α2 拮抗促 NE/5-HT",
+    "pubchem_cid": 4205,
+    "inchikey": "RONZAEMNMFQXRA-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "米诺环素",
+    "en": "minocycline",
+    "aliases": [
+      "美满霉素"
+    ],
+    "drug_class": "四环素类抗生素",
+    "note": "脂溶性高",
+    "pubchem_cid": 54675783,
+    "inchikey": "FFTVPQUHLQBXQZ-KVUCHLLUSA-N"
+  },
+  {
+    "zh": "米非司酮",
+    "en": "mifepristone",
+    "aliases": [
+      "息隐"
+    ],
+    "drug_class": "孕激素受体拮抗剂",
+    "note": "药物流产",
+    "pubchem_cid": 55245,
+    "inchikey": "VKHAHZOOUSRJNA-GCNJZUOMSA-N"
+  },
+  {
+    "zh": "索拉非尼",
+    "en": "sorafenib",
+    "aliases": [
+      "多吉美",
+      "甲苯磺酸索拉非尼"
+    ],
+    "drug_class": "多靶点酪氨酸激酶抑制剂",
+    "note": "肝癌/肾癌",
+    "pubchem_cid": 216239,
+    "inchikey": "MLDQJTXFUGDVEO-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "索磷布韦",
+    "en": "sofosbuvir",
+    "aliases": [
+      "索非布韦"
+    ],
+    "drug_class": "抗丙肝病毒药（NS5B 抑制）",
+    "note": "HCV 直接抗病毒",
+    "pubchem_cid": 45375808,
+    "inchikey": "TTZHDVOVKQGIBA-IQWMDFIBSA-N"
+  },
+  {
+    "zh": "紫杉醇",
+    "en": "paclitaxel",
+    "aliases": [
+      "泰素"
+    ],
+    "drug_class": "微管稳定剂（紫杉烷）",
+    "note": "抑制微管解聚",
+    "pubchem_cid": 36314,
+    "inchikey": "RCINICONZNJXQF-MZXODVADSA-N"
+  },
+  {
+    "zh": "红霉素",
+    "en": "erythromycin",
+    "aliases": [
+      "红霉素碱"
+    ],
+    "drug_class": "大环内酯类抗生素",
+    "note": "经典大环内酯",
+    "pubchem_cid": 12560,
+    "inchikey": "ULGZDMOVFRHVEP-RWJQBGPGSA-N"
+  },
+  {
+    "zh": "纳洛酮",
+    "en": "naloxone",
+    "aliases": [
+      "烯丙羟吗啡酮"
+    ],
+    "drug_class": "阿片受体拮抗剂",
+    "note": "阿片过量解毒",
+    "pubchem_cid": 5284596,
+    "inchikey": "UZHSEJADLWPNLE-GRGSLBFTSA-N"
+  },
+  {
+    "zh": "维A酸",
+    "en": "tretinoin",
+    "aliases": [
+      "全反式维A酸",
+      "维甲酸"
+    ],
+    "drug_class": "维 A 酸类",
+    "note": "痤疮/APL",
+    "pubchem_cid": 444795,
+    "inchikey": "SHGAZHPCJJPHSC-YCNIQYBTSA-N"
+  },
+  {
+    "zh": "维格列汀",
+    "en": "vildagliptin",
+    "aliases": [
+      "佳维乐"
+    ],
+    "drug_class": "DPP-4 抑制剂",
+    "note": "DPP-4 抑制",
+    "pubchem_cid": 6918537,
+    "inchikey": "SYOKIDBDQMKNDQ-XWTIBIIYSA-N"
+  },
+  {
+    "zh": "缬沙坦",
+    "en": "valsartan",
+    "aliases": [
+      "代文"
+    ],
+    "drug_class": "血管紧张素 II 受体拮抗剂（ARB）",
+    "note": "ARB",
+    "pubchem_cid": 60846,
+    "inchikey": "ACWBQPMHZXGDFX-QFIPXVFZSA-N"
+  },
+  {
+    "zh": "罗匹尼罗",
+    "en": "ropinirole",
+    "aliases": [
+      "力奥来素"
+    ],
+    "drug_class": "多巴胺受体激动剂",
+    "note": "D2/D3 激动",
+    "pubchem_cid": 5095,
+    "inchikey": "UHSKFQJFRQCDBE-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "罗格列酮",
+    "en": "rosiglitazone",
+    "aliases": [
+      "文迪雅"
+    ],
+    "drug_class": "噻唑烷二酮类（TZD）",
+    "note": "PPARγ 激动",
+    "pubchem_cid": 77999,
+    "inchikey": "YASAKCUCGLMORW-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "美托洛尔",
+    "en": "metoprolol",
+    "aliases": [
+      "倍他乐克",
+      "酒石酸美托洛尔"
+    ],
+    "drug_class": "β 受体阻滞剂",
+    "note": "选择性 β1",
+    "pubchem_cid": 4171,
+    "inchikey": "IUBSYMUCCVWXPE-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "美沙拉嗪",
+    "en": "mesalazine",
+    "aliases": [
+      "5-氨基水杨酸",
+      "mesalamine"
+    ],
+    "drug_class": "氨基水杨酸类",
+    "note": "溃疡性结肠炎",
+    "pubchem_cid": 4075,
+    "inchikey": "KBOPZPXVLCULAV-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "美沙酮",
+    "en": "methadone",
+    "aliases": [
+      "盐酸美沙酮"
+    ],
+    "drug_class": "阿片类镇痛/替代治疗",
+    "note": "μ 激动 + NMDA 拮抗",
+    "pubchem_cid": 4095,
+    "inchikey": "USSIQXCVUWKGNF-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "美洛昔康",
+    "en": "meloxicam",
+    "aliases": [
+      "莫比可"
+    ],
+    "drug_class": "解热镇痛抗炎药（NSAID）",
+    "note": "偏 COX-2 选择性",
+    "pubchem_cid": 54677470,
+    "inchikey": "ZRVUJXDFFKFLMG-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "美西律",
+    "en": "mexiletine",
+    "aliases": [
+      "慢心律"
+    ],
+    "drug_class": "Ib 类抗心律失常药",
+    "note": "钠通道阻滞",
+    "pubchem_cid": 4178,
+    "inchikey": "VLPIATFUUWWMKC-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "美金刚",
+    "en": "memantine",
+    "aliases": [
+      "盐酸美金刚"
+    ],
+    "drug_class": "NMDA 受体拮抗剂",
+    "note": "中重度阿尔茨海默病",
+    "pubchem_cid": 4054,
+    "inchikey": "BUGYDGFZZOZRHP-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "羟基脲",
+    "en": "hydroxyurea",
+    "aliases": [
+      "羟基尿"
+    ],
+    "drug_class": "抗代谢药（核糖核苷酸还原酶抑制）",
+    "note": "核苷酸还原酶抑制",
+    "pubchem_cid": 3657,
+    "inchikey": "VSNHCAURESNICA-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "羟氯喹",
+    "en": "hydroxychloroquine",
+    "aliases": [
+      "硫酸羟氯喹",
+      "纷乐"
+    ],
+    "drug_class": "抗疟/免疫调节药",
+    "note": "SLE/类风湿",
+    "pubchem_cid": 3652,
+    "inchikey": "XXSMGPRMXLTPCZ-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "肾上腺素",
+    "en": "epinephrine",
+    "aliases": [
+      "adrenaline"
+    ],
+    "drug_class": "肾上腺素受体激动剂",
+    "note": "急救",
+    "pubchem_cid": 5816,
+    "inchikey": "UCTWMZQNUQWSLP-VIFPVBQESA-N"
+  },
+  {
+    "zh": "胺碘酮",
+    "en": "amiodarone",
+    "aliases": [
+      "胺碘达隆",
+      "可达龙"
+    ],
+    "drug_class": "III 类抗心律失常药",
+    "note": "多通道阻滞",
+    "pubchem_cid": 2157,
+    "inchikey": "IYIKLHRQXLHMJQ-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "舍曲林",
+    "en": "sertraline",
+    "aliases": [
+      "左洛复",
+      "盐酸舍曲林"
+    ],
+    "drug_class": "SSRI 抗抑郁药",
+    "note": "5-HT 再摄取抑制",
+    "pubchem_cid": 68617,
+    "inchikey": "VGKDLMBJGBXTGI-SJCJKPOMSA-N"
+  },
+  {
+    "zh": "舒尼替尼",
+    "en": "sunitinib",
+    "aliases": [
+      "索坦",
+      "苹果酸舒尼替尼"
+    ],
+    "drug_class": "多靶点酪氨酸激酶抑制剂",
+    "note": "肾癌/GIST",
+    "pubchem_cid": 5329102,
+    "inchikey": "WINHZLLDWRZWRT-ATVHPVEESA-N"
+  },
+  {
+    "zh": "舒必利",
+    "en": "sulpiride",
+    "aliases": [],
+    "drug_class": "典型抗精神病药",
+    "note": "D2 拮抗",
+    "pubchem_cid": 5355,
+    "inchikey": "BGRJTUBHPOOWDU-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "艾司西酞普兰",
+    "en": "escitalopram",
+    "aliases": [
+      "来士普",
+      "草酸艾司西酞普兰"
+    ],
+    "drug_class": "SSRI 抗抑郁药",
+    "note": "S-西酞普兰",
+    "pubchem_cid": 146570,
+    "inchikey": "WSEQXVZVJXJVFP-FQEVSTJZSA-N"
+  },
+  {
+    "zh": "芬太尼",
+    "en": "fentanyl",
+    "aliases": [
+      "枸橼酸芬太尼"
+    ],
+    "drug_class": "阿片类镇痛药",
+    "note": "强效 μ 受体激动剂",
+    "pubchem_cid": 3345,
+    "inchikey": "PJMPHNIQZUBGLI-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "苯妥英",
+    "en": "phenytoin",
+    "aliases": [
+      "苯妥英钠",
+      "大仑丁"
+    ],
+    "drug_class": "抗癫痫药",
+    "note": "钠通道阻滞",
+    "pubchem_cid": 1775,
+    "inchikey": "CXOFVDLJLONNDW-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "苯海拉明",
+    "en": "diphenhydramine",
+    "aliases": [
+      "盐酸苯海拉明"
+    ],
+    "drug_class": "第一代 H1 抗组胺药",
+    "note": "兼抗胆碱能",
+    "pubchem_cid": 3100,
+    "inchikey": "ZZVUWRFHKOJYTH-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "苯溴马隆",
+    "en": "benzbromarone",
+    "aliases": [],
+    "drug_class": "促尿酸排泄药",
+    "note": "URAT1 抑制",
+    "pubchem_cid": 2333,
+    "inchikey": "WHQCHUCQKNIQEC-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "茶碱",
+    "en": "theophylline",
+    "aliases": [
+      "氨茶碱"
+    ],
+    "drug_class": "甲基黄嘌呤类",
+    "note": "PDE 抑制/腺苷拮抗",
+    "pubchem_cid": 2153,
+    "inchikey": "ZFXYFBGIUFBOJW-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "莫西沙星",
+    "en": "moxifloxacin",
+    "aliases": [
+      "拜复乐"
+    ],
+    "drug_class": "氟喹诺酮类抗菌药",
+    "note": "呼吸系统喹诺酮",
+    "pubchem_cid": 152946,
+    "inchikey": "FABPRXSRWADJSP-MEDUHNTESA-N"
+  },
+  {
+    "zh": "萘普生",
+    "en": "naproxen",
+    "aliases": [
+      "甲氧萘丙酸",
+      "萘普生钠"
+    ],
+    "drug_class": "解热镇痛抗炎药（NSAID）",
+    "note": "半衰期较长",
+    "pubchem_cid": 156391,
+    "inchikey": "CMWTZPSULFXXJA-VIFPVBQESA-N"
+  },
+  {
+    "zh": "蒿甲醚",
+    "en": "artemether",
+    "aliases": [],
+    "drug_class": "抗疟药（青蒿素类）",
+    "note": "青蒿素衍生物",
+    "pubchem_cid": 68911,
+    "inchikey": "SXYIRMFQILZOAM-HVNFFKDJSA-N"
+  },
+  {
+    "zh": "螺内酯",
+    "en": "spironolactone",
+    "aliases": [
+      "安体舒通"
+    ],
+    "drug_class": "保钾利尿剂",
+    "note": "醛固酮受体拮抗",
+    "pubchem_cid": 5833,
+    "inchikey": "LXMSZDCAJNLERA-ZHYRCANASA-N"
+  },
+  {
+    "zh": "表柔比星",
+    "en": "epirubicin",
+    "aliases": [
+      "表阿霉素"
+    ],
+    "drug_class": "蒽环类抗肿瘤抗生素",
+    "note": "蒽环类",
+    "pubchem_cid": 41867,
+    "inchikey": "AOJJSUZBOXZQNB-VTZDEGQISA-N"
+  },
+  {
+    "zh": "西地那非",
+    "en": "sildenafil",
+    "aliases": [
+      "万艾可",
+      "枸橼酸西地那非"
+    ],
+    "drug_class": "PDE5 抑制剂",
+    "note": "勃起功能障碍/肺动脉高压",
+    "pubchem_cid": 135398744,
+    "inchikey": "BNRNXUUZRGQAQC-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "西替利嗪",
+    "en": "cetirizine",
+    "aliases": [
+      "仙特明",
+      "盐酸西替利嗪"
+    ],
+    "drug_class": "第二代 H1 抗组胺药",
+    "note": "外周选择性 H1",
+    "pubchem_cid": 2678,
+    "inchikey": "ZKLPARSLTMPFCP-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "西格列汀",
+    "en": "sitagliptin",
+    "aliases": [
+      "捷诺维",
+      "磷酸西格列汀"
+    ],
+    "drug_class": "DPP-4 抑制剂",
+    "note": "肠促胰素降解抑制",
+    "pubchem_cid": 4369359,
+    "inchikey": "MFFMDFFZMYYVKS-SECBINFHSA-N"
+  },
+  {
+    "zh": "西洛他唑",
+    "en": "cilostazol",
+    "aliases": [
+      "培达"
+    ],
+    "drug_class": "PDE III 抑制剂（抗血小板）",
+    "note": "间歇性跛行",
+    "pubchem_cid": 2754,
+    "inchikey": "RRGUKTPIGVIEKM-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "西罗莫司",
+    "en": "sirolimus",
+    "aliases": [
+      "雷帕霉素"
+    ],
+    "drug_class": "mTOR 抑制剂（免疫抑制）",
+    "note": "mTOR 抑制",
+    "pubchem_cid": 5284616,
+    "inchikey": "QFJCIRLUMZQUOT-HPLJOQBZSA-N"
+  },
+  {
+    "zh": "西酞普兰",
+    "en": "citalopram",
+    "aliases": [
+      "喜普妙"
+    ],
+    "drug_class": "SSRI 抗抑郁药",
+    "note": "SSRI",
+    "pubchem_cid": 2771,
+    "inchikey": "WSEQXVZVJXJVFP-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "赖诺普利",
+    "en": "lisinopril",
+    "aliases": [
+      "捷赐瑞"
+    ],
+    "drug_class": "ACE 抑制剂",
+    "note": "不经肝代谢",
+    "pubchem_cid": 5362119,
+    "inchikey": "RLAWWYSOJDYHDC-BZSNNMDCSA-N"
+  },
+  {
+    "zh": "辛伐他汀",
+    "en": "simvastatin",
+    "aliases": [
+      "舒降之"
+    ],
+    "drug_class": "他汀类降脂药",
+    "note": "HMG-CoA 还原酶抑制",
+    "pubchem_cid": 54454,
+    "inchikey": "RYMZZMVNJRMUDD-HGQWONQESA-N"
+  },
+  {
+    "zh": "达格列净",
+    "en": "dapagliflozin",
+    "aliases": [
+      "安达唐"
+    ],
+    "drug_class": "SGLT2 抑制剂",
+    "note": "肾性排糖",
+    "pubchem_cid": 9887712,
+    "inchikey": "JVHXJTBJCFBINQ-ADAARDCZSA-N"
+  },
+  {
+    "zh": "达比加群酯",
+    "en": "dabigatran etexilate",
+    "aliases": [
+      "泰毕全"
+    ],
+    "drug_class": "凝血酶抑制剂（抗凝）",
+    "note": "前药，口服抗凝",
+    "pubchem_cid": 135565674,
+    "inchikey": "KSGXQBZTULBEEQ-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "那格列奈",
+    "en": "nateglinide",
+    "aliases": [
+      "唐力"
+    ],
+    "drug_class": "格列奈类降糖药",
+    "note": "餐时促泌",
+    "pubchem_cid": 5311309,
+    "inchikey": "OELFLUMRDSZNSF-OFLPRAFFSA-N"
+  },
+  {
+    "zh": "酮咯酸",
+    "en": "ketorolac",
+    "aliases": [
+      "酮咯酸氨丁三醇"
+    ],
+    "drug_class": "解热镇痛抗炎药（NSAID）",
+    "note": "强效镇痛，限短期使用",
+    "pubchem_cid": 3826,
+    "inchikey": "OZWKMVRBQXNZKK-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "金刚烷胺",
+    "en": "amantadine",
+    "aliases": [
+      "盐酸金刚烷胺"
+    ],
+    "drug_class": "抗病毒/抗帕金森药",
+    "note": "M2 与多巴胺能",
+    "pubchem_cid": 2130,
+    "inchikey": "DKNWSYNQZKUICI-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "长春新碱",
+    "en": "vincristine",
+    "aliases": [
+      "硫酸长春新碱"
+    ],
+    "drug_class": "微管抑制剂（长春碱类）",
+    "note": "抑制微管聚合",
+    "pubchem_cid": 5978,
+    "inchikey": "OGWKCGZFUXNPDA-XQKSVPLYSA-N"
+  },
+  {
+    "zh": "阿仑膦酸",
+    "en": "alendronate",
+    "aliases": [
+      "阿仑膦酸钠",
+      "福善美"
+    ],
+    "drug_class": "双膦酸盐",
+    "note": "抑制破骨细胞",
+    "pubchem_cid": 2088,
+    "inchikey": "OGSPWJRAVKPPFI-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "阿卡波糖",
+    "en": "acarbose",
+    "aliases": [
+      "拜唐苹"
+    ],
+    "drug_class": "α-糖苷酶抑制剂",
+    "note": "延缓碳水吸收",
+    "pubchem_cid": 9811704,
+    "inchikey": "CEMXHAPUFJOOSV-XGWNLRGSSA-N"
+  },
+  {
+    "zh": "阿司匹林",
+    "en": "aspirin",
+    "aliases": [
+      "乙酰水杨酸",
+      "拜阿司匹灵",
+      "巴米尔"
+    ],
+    "drug_class": "解热镇痛抗炎药（NSAID）",
+    "note": "不可逆抑制 COX-1/2，抗血小板",
+    "pubchem_cid": 2244,
+    "inchikey": "BSYNRYMUTXBXSQ-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "阿哌沙班",
+    "en": "apixaban",
+    "aliases": [
+      "艾乐妥"
+    ],
+    "drug_class": "Xa 因子抑制剂（抗凝）",
+    "note": "直接口服抗凝",
+    "pubchem_cid": 10182969,
+    "inchikey": "QNZCBYKSOIHPEH-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "阿奇霉素",
+    "en": "azithromycin",
+    "aliases": [
+      "希舒美"
+    ],
+    "drug_class": "大环内酯类抗生素",
+    "note": "15 元环，组织浓度高",
+    "pubchem_cid": 447043,
+    "inchikey": "MQTOSJVFKKJCRP-BICOPXKESA-N"
+  },
+  {
+    "zh": "阿托伐他汀",
+    "en": "atorvastatin",
+    "aliases": [
+      "立普妥",
+      "阿伐他汀"
+    ],
+    "drug_class": "他汀类降脂药",
+    "note": "HMG-CoA 还原酶抑制",
+    "pubchem_cid": 60823,
+    "inchikey": "XUKUURHRXDUEBC-KAYWLYCHSA-N"
+  },
+  {
+    "zh": "阿托品",
+    "en": "atropine",
+    "aliases": [
+      "硫酸阿托品"
+    ],
+    "drug_class": "M 胆碱受体拮抗剂",
+    "note": "抗胆碱能",
+    "pubchem_cid": 174174,
+    "inchikey": "RKUNBYITZUJHSG-PJPHBNEVSA-N"
+  },
+  {
+    "zh": "阿昔洛韦",
+    "en": "acyclovir",
+    "aliases": [
+      "无环鸟苷",
+      "阿昔洛韦片"
+    ],
+    "drug_class": "抗疱疹病毒药",
+    "note": "核苷类似物，HSV/VZV",
+    "pubchem_cid": 135398513,
+    "inchikey": "MKUXAQIIEYXACX-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "阿替洛尔",
+    "en": "atenolol",
+    "aliases": [
+      "氨酰心安"
+    ],
+    "drug_class": "β 受体阻滞剂",
+    "note": "水溶性 β1",
+    "pubchem_cid": 2249,
+    "inchikey": "METKIMKYRPQLGS-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "阿立哌唑",
+    "en": "aripiprazole",
+    "aliases": [
+      "安律凡"
+    ],
+    "drug_class": "非典型抗精神病药",
+    "note": "D2 部分激动",
+    "pubchem_cid": 60795,
+    "inchikey": "CEUORZQYGODEFX-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "阿米替林",
+    "en": "amitriptyline",
+    "aliases": [
+      "盐酸阿米替林"
+    ],
+    "drug_class": "三环类抗抑郁药",
+    "note": "TCA",
+    "pubchem_cid": 2160,
+    "inchikey": "KRMDCWKBEZIMAB-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "阿苯达唑",
+    "en": "albendazole",
+    "aliases": [
+      "肠虫清"
+    ],
+    "drug_class": "苯并咪唑类抗蠕虫药",
+    "note": "微管蛋白抑制",
+    "pubchem_cid": 2082,
+    "inchikey": "HXHWSAZORRCQMX-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "阿莫西林",
+    "en": "amoxicillin",
+    "aliases": [
+      "羟氨苄青霉素",
+      "阿莫仙"
+    ],
+    "drug_class": "β-内酰胺类抗生素（青霉素）",
+    "note": "广谱青霉素",
+    "pubchem_cid": 33613,
+    "inchikey": "LSQZJLSUYDQPKJ-NJBDSQKTSA-N"
+  },
+  {
+    "zh": "阿达帕林",
+    "en": "adapalene",
+    "aliases": [
+      "达芙文"
+    ],
+    "drug_class": "维 A 酸类（三代）",
+    "note": "痤疮",
+    "pubchem_cid": 60164,
+    "inchikey": "LZCDAPDGXCYOEH-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "阿那曲唑",
+    "en": "anastrozole",
+    "aliases": [
+      "瑞宁得"
+    ],
+    "drug_class": "芳香化酶抑制剂",
+    "note": "乳腺癌内分泌治疗",
+    "pubchem_cid": 2187,
+    "inchikey": "YBBLVLTVTVSKRW-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "雌二醇",
+    "en": "estradiol",
+    "aliases": [
+      "求偶二醇"
+    ],
+    "drug_class": "雌激素",
+    "note": "雌激素替代",
+    "pubchem_cid": 5757,
+    "inchikey": "VOXZDWNPVJITMN-ZBRFXRBCSA-N"
+  },
+  {
+    "zh": "雷尼替丁",
+    "en": "ranitidine",
+    "aliases": [
+      "盐酸雷尼替丁",
+      "善胃得"
+    ],
+    "drug_class": "H2 受体拮抗剂",
+    "note": "抑制胃酸分泌",
+    "pubchem_cid": 3001055,
+    "inchikey": "VMXUWOKSQNHOCA-UKTHLTGXSA-N"
+  },
+  {
+    "zh": "雷洛昔芬",
+    "en": "raloxifene",
+    "aliases": [
+      "易维特",
+      "盐酸雷洛昔芬"
+    ],
+    "drug_class": "选择性雌激素受体调节剂（SERM）",
+    "note": "骨质疏松",
+    "pubchem_cid": 5035,
+    "inchikey": "GZUITABIAKMVPG-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "雷贝拉唑",
+    "en": "rabeprazole",
+    "aliases": [
+      "波利特",
+      "雷贝拉唑钠"
+    ],
+    "drug_class": "质子泵抑制剂（PPI）",
+    "note": "PPI",
+    "pubchem_cid": 5029,
+    "inchikey": "YREYEVIYCVEVJK-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "霉酚酸酯",
+    "en": "mycophenolate mofetil",
+    "aliases": [
+      "骁悉"
+    ],
+    "drug_class": "次黄嘌呤单核苷酸脱氢酶抑制剂",
+    "note": "免疫抑制",
+    "pubchem_cid": 5281078,
+    "inchikey": "RTGDFNSFWBGLEC-SYZQJQIISA-N"
+  },
+  {
+    "zh": "青蒿琥酯",
+    "en": "artesunate",
+    "aliases": [],
+    "drug_class": "抗疟药（青蒿素类）",
+    "note": "青蒿素衍生物",
+    "pubchem_cid": 6917864,
+    "inchikey": "FIHJKUPKCHIPAT-AHIGJZGOSA-N"
+  },
+  {
+    "zh": "青蒿素",
+    "en": "artemisinin",
+    "aliases": [
+      "黄花蒿素"
+    ],
+    "drug_class": "抗疟药（青蒿素类）",
+    "note": "含过氧桥，抗恶性疟",
+    "pubchem_cid": 68827,
+    "inchikey": "BLUAFEHZUWYNDE-NNWCWBAJSA-N"
+  },
+  {
+    "zh": "青霉素G",
+    "en": "benzylpenicillin",
+    "aliases": [
+      "青霉素",
+      "苄青霉素",
+      "penicillin g"
+    ],
+    "drug_class": "β-内酰胺类抗生素（青霉素）",
+    "note": "天然青霉素",
+    "pubchem_cid": 5904,
+    "inchikey": "JGSARLDLIJGVTE-MBNYWOFBSA-N"
+  },
+  {
+    "zh": "非布司他",
+    "en": "febuxostat",
+    "aliases": [],
+    "drug_class": "黄嘌呤氧化酶抑制剂",
+    "note": "非嘌呤类 XOI",
+    "pubchem_cid": 134018,
+    "inchikey": "BQSJTQLCZDPROO-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "非索非那定",
+    "en": "fexofenadine",
+    "aliases": [
+      "盐酸非索非那定",
+      "莱多菲"
+    ],
+    "drug_class": "第二代 H1 抗组胺药",
+    "note": "无镇静",
+    "pubchem_cid": 3348,
+    "inchikey": "RWTNPBWLLIMQHL-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "非诺贝特",
+    "en": "fenofibrate",
+    "aliases": [
+      "力平之"
+    ],
+    "drug_class": "贝特类降脂药",
+    "note": "PPARα 激动，降 TG",
+    "pubchem_cid": 3339,
+    "inchikey": "YMTINGFKWWXKFG-UHFFFAOYSA-N"
+  },
+  {
+    "zh": "非那雄胺",
+    "en": "finasteride",
+    "aliases": [
+      "保列治"
+    ],
+    "drug_class": "5α-还原酶抑制剂",
+    "note": "前列腺增生/脱发",
+    "pubchem_cid": 57363,
+    "inchikey": "DBEPLOCGEIEOCV-WSBQPABSSA-N"
+  },
+  {
+    "zh": "顺铂",
+    "en": "cisplatin",
+    "aliases": [
+      "顺式铂"
+    ],
+    "drug_class": "铂类抗肿瘤药",
+    "note": "DNA 交联",
+    "pubchem_cid": 5702198,
+    "inchikey": "LXZZYRPGZAFOLE-UHFFFAOYSA-L"
+  },
+  {
+    "zh": "黄体酮",
+    "en": "progesterone",
+    "aliases": [
+      "孕酮"
+    ],
+    "drug_class": "孕激素",
+    "note": "孕激素",
+    "pubchem_cid": 5994,
+    "inchikey": "RJKFOVLPORLFTN-LEKSSAKUSA-N"
+  },
+  {
+    "zh": "齐多夫定",
+    "en": "zidovudine",
+    "aliases": [
+      "叠氮胸苷",
+      "AZT"
+    ],
+    "drug_class": "抗 HIV 药（NRTI）",
+    "note": "核苷类逆转录酶抑制",
+    "pubchem_cid": 35370,
+    "inchikey": "HBOMLICNUCNMMY-XLPZGREQSA-N"
+  },
+  {
+    "zh": "齐拉西酮",
+    "en": "ziprasidone",
+    "aliases": [
+      "盐酸齐拉西酮"
+    ],
+    "drug_class": "非典型抗精神病药",
+    "note": "D2/5-HT2A 拮抗",
+    "pubchem_cid": 60854,
+    "inchikey": "MVWVFYHBGMAFLY-UHFFFAOYSA-N"
+  }
+]
