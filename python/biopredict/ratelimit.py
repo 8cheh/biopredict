@@ -6,6 +6,7 @@ patterns to protect against API throttling and cascading failures.
 
 from __future__ import annotations
 
+import functools
 import threading
 import time
 from dataclasses import dataclass, field
@@ -51,25 +52,30 @@ class TokenBucket:
 
     def take(self, tokens: int = 1, block: bool = True, timeout: Optional[float] = None) -> bool:
         """Take tokens from the bucket. Returns True if successful."""
-        deadline = time.monotonic() + timeout if timeout else None
+        deadline = time.monotonic() + timeout if timeout is not None else None
         while True:
             with self._lock:
                 self._refill()
                 if self.tokens >= tokens:
                     self.tokens -= tokens
                     return True
+                available_now = self.tokens
             if not block:
                 return False
-            if deadline and time.monotonic() >= deadline:
+            # A bucket can never produce more than ``burst`` tokens, and a
+            # non-positive rate never refills: blocking would spin forever.
+            if self.rate <= 0 or tokens > self.burst:
+                return False
+            if deadline is not None and time.monotonic() >= deadline:
                 return False
             # Wait for next token
-            wait_time = (tokens - self.tokens) / self.rate
+            wait_time = (tokens - available_now) / self.rate
             time.sleep(min(wait_time, 0.1))
 
     def _refill(self) -> None:
         now = time.monotonic()
         elapsed = now - self.last_refill
-        self.tokens = min(self.burst, self.tokens + elapsed * self.rate)
+        self.tokens = max(0.0, min(self.burst, self.tokens + elapsed * self.rate))
         self.last_refill = now
 
     def available(self) -> int:
@@ -278,9 +284,9 @@ def get_api_key(url: str) -> str:
         return "rxnav"
     elif "dailymed.nlm.nih.gov" in url:
         return "dailymed"
-    elif "arax.ncats.io" in url:
+    elif "arax.transltr.io" in url or "arax.ncats.io" in url:
         return "arax"
-    elif "ebi.ac.uk/ols" in url:
+    elif "ebi.ac.uk/chebi" in url or "ebi.ac.uk/ols" in url:
         return "ebi_ols"
     elif "uniprot.org" in url or "rest.uniprot.org" in url:
         return "uniprot"
@@ -296,6 +302,7 @@ def get_api_key(url: str) -> str:
 def rate_limited(api_key: Optional[str] = None, tokens: int = 1):
     """Decorator to rate limit a function."""
     def decorator(func: Callable) -> Callable:
+        @functools.wraps(func)
         def wrapper(*args, **kwargs):
             limiter = get_rate_limiter()
             key = api_key or func.__module__
@@ -308,6 +315,7 @@ def rate_limited(api_key: Optional[str] = None, tokens: int = 1):
 def circuit_protected(api_key: Optional[str] = None, fallback: Optional[Callable] = None):
     """Decorator to protect a function with circuit breaker."""
     def decorator(func: Callable) -> Callable:
+        @functools.wraps(func)
         def wrapper(*args, **kwargs):
             registry = get_circuit_registry()
             key = api_key or func.__module__
@@ -340,7 +348,7 @@ def protected_request(
     
     if registry:
         circuit_config = API_CIRCUIT_CONFIGS.get(api_key)
-        return registry.execute(api_key, fetcher, circuit_config=circuit_config, fallback=fallback)
+        return registry.execute(api_key, fetcher, config=circuit_config, fallback=fallback)
     
     return fetcher()
 
@@ -373,7 +381,7 @@ if __name__ == "__main__":
     for i in range(4):
         try:
             registry.execute("test_service", fail)
-        except:
+        except RuntimeError:
             pass
     
     print(f"State after failures: {registry.get_breaker('test_service').state}")
@@ -386,7 +394,7 @@ if __name__ == "__main__":
     for i in range(2):
         try:
             registry.execute("test_service", succeed)
-        except:
+        except RuntimeError:
             pass
     
     print(f"State after recovery: {registry.get_breaker('test_service').state}")

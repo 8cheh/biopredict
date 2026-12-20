@@ -25,6 +25,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from . import __version__
+
 
 # --------------------------------------------------------------------------
 # evidence
@@ -161,7 +163,7 @@ class Run:
             "query": self.query,
             "domain": self.domain,
             "created_at": self.created_at,
-            "version": __import__("biopredict").__version__,
+            "version": __version__,
             "steps": [s.to_dict() for s in self.steps],
         }
         path = self.out_dir / "run.json"

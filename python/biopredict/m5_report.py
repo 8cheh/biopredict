@@ -5,7 +5,8 @@ Two deliverables from one data source:
 * ``report.html`` — the thing the user actually looks at. Six-step console with
   a 3D viewer, three separated side-effect columns, and every fact clickable
   back to its source. Fully self-contained: CSS and JS are inlined, the 2D
-  structure is an embedded SVG, only the 3D viewer needs the network.
+  structure is an embedded SVG, and the 3D viewer loads only the pinned 3Dmol
+  bundle (inlined instead when offline mode finds a local copy).
 * ``report.pdf`` — the printable version, built with reportlab.
 
 Both read only ``Run``: nothing here knows how a stage computed anything.
@@ -26,13 +27,14 @@ HERE = Path(__file__).resolve().parent
 WEB_DIR = HERE.parent.parent / "web"
 
 # 3Dmol is the only network dependency. Pinned so a CDN change cannot silently
-# alter rendering, and paired with a local copy check for offline use.
-THREEDMOL_CDN = "https://3dmol.csb.pitt.edu/build/3Dmol-min.js"
+# alter rendering, and paired with a local copy check for offline use. The
+# version below is the one the local bundle in .tmp/ reports in its header.
+THREEDMOL_VERSION = "3.0.0"
+THREEDMOL_CDN = (
+    f"https://cdn.jsdelivr.net/npm/3dmol@{THREEDMOL_VERSION}/build/3Dmol-min.js"
+)
 THREEDMOL_LOCAL = HERE.parent.parent / ".tmp" / "3Dmol-min.js"
-THREEDMOL_VERSION = "2.0.1"  # pinned version for reproducibility
-
-# Offline mode: when True, embed a minimal 3Dmol stub instead of CDN
-OFFLINE_MODE = False
+THREEDMOL_MIN_BYTES = 100_000
 
 
 # --------------------------------------------------------------------------
@@ -95,8 +97,39 @@ def _safe_json(payload: Any) -> str:
     return text.replace("</", "<\\/")
 
 
+# Presentation-only fields injected by _docs_payload in older versions. They
+# belong in report.html, never in the persisted run.json.
+_PRESENTATION_ONLY = {"svg", "sdf_text", "sdf_name", "identifiers"}
+
+
+def _strip_presentation_fields(run: Run) -> int:
+    """Remove presentation-only keys from the live steps before persisting.
+
+    Older runs were written with inline SVG/SDF inside step.data, inflating
+    run.json by hundreds of KB. Keep the aggregate a clean data record: the
+    HTML is generated from a detached payload and keeps everything it needs.
+    """
+    removed = 0
+    for step in run.steps:
+        data = step.data if isinstance(step.data, dict) else None
+        if not data:
+            continue
+        for key in _PRESENTATION_ONLY:
+            if key in data:
+                del data[key]
+                removed += 1
+    return removed
+
+
 def _docs_payload(run: Run) -> Dict[str, Any]:
-    """What the console's JS reads: the steps plus the run-level facts."""
+    """What the console's JS reads: the steps plus the run-level facts.
+
+    This MUST NOT mutate ``run.steps``. The report stage calls this before
+    ``write_run()``; if presentation-only fields (inline SVG, SDF molblock)
+    were injected into the live steps they would be persisted into run.json,
+    bloating it with megabytes of duplicated payload. Everything here works
+    on copies of each step's data.
+    """
     steps: List[Dict[str, Any]] = []
     for step in run.steps:
         raw = step.to_dict()
@@ -107,24 +140,27 @@ def _docs_payload(run: Run) -> Dict[str, Any]:
             raw["data"] = data
         steps.append(raw)
 
-    # Decorate the input step with things only the report layer can compute.
-    input_step = run.get("input")
-    if input_step and input_step.ok:
-        data = input_step.data if input_step.data is not None else {}
+    # Decorate the input step's COPY with things only the report layer can
+    # compute. ``steps[0]`` is already a detached dict from step.to_dict().
+    for raw in steps:
+        if raw.get("id") != "input" or not raw.get("ok"):
+            continue
+        data = raw.get("data") or {}
         molecule = data.get("molecule") or {}
         if molecule:
             data.setdefault("identifiers", identifiers(molecule))
             svg = structure_svg(molecule)
             if svg:
                 data["svg"] = svg
-            input_step.data = data
+        break
 
     # The 3D viewer wants a molblock, not a coordinate list: SDF carries the
-    # bond orders (4 = aromatic) that 3Dmol parses natively. Embedding it also
-    # means the viewer works offline, since only the library comes from a CDN.
-    structure_step = run.get("structure3d")
-    if structure_step and structure_step.ok:
-        data = structure_step.data if structure_step.data is not None else {}
+    # bond orders (4 = aromatic) that 3Dmol parses natively. Embedding it means
+    # the data is in the page; only the 3Dmol library comes from elsewhere.
+    for raw in steps:
+        if raw.get("id") != "structure3d" or not raw.get("ok"):
+            continue
+        data = raw.get("data") or {}
         sdf_path = (data.get("conformer") or {}).get("sdf_path")
         if not sdf_path:
             for candidate in ("structure.sdf", "structure.pdb"):
@@ -141,7 +177,7 @@ def _docs_payload(run: Run) -> Dict[str, Any]:
                 if text.strip():
                     data["sdf_text"] = text
                     data["sdf_name"] = path.name
-        structure_step.data = data
+        break
 
     return {
         "slug": run.slug,
@@ -168,21 +204,55 @@ def _evidence_by_step(run: Run) -> List[Dict[str, str]]:
     return rows
 
 
-def _threedmol_tag() -> str:
-    """CDN script with an offline fallback note.
+def _local_threedmol() -> Optional[str]:
+    """The local 3Dmol bundle, when it is a real one (not a failed download)."""
+    try:
+        if not THREEDMOL_LOCAL.exists():
+            return None
+        if THREEDMOL_LOCAL.stat().st_size < THREEDMOL_MIN_BYTES:
+            return None
+        text = THREEDMOL_LOCAL.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return None
+    # A bundle containing '</script' or '<!--' cannot sit inline in HTML: the
+    # browser would close the tag (or start a comment) in the middle of it.
+    lowered = text.lower()
+    if "</script" in lowered or "<!--" in lowered:
+        return None
+    return text
 
-    The viewer shows its own fallback panel when $3Dmol is undefined, so no
-    inline copy is required; a local copy is used when one was downloaded.
+
+def _threedmol_mode(offline: bool = False) -> str:
+    """How the 3Dmol library will be delivered: inline, stub or cdn.
+
+    Offline mode is the only place a local bundle is inlined: a normal report
+    keeps the pinned CDN tag, so the checked-in example artifact does not
+    redistribute a third-party bundle.
     """
-    if OFFLINE_MODE:
-        # Embed minimal 3Dmol stub for offline use
-        return '''
+    if offline:
+        return "inline" if _local_threedmol() is not None else "stub"
+    return "cdn"
+
+
+def _threedmol_tag(offline: bool = False) -> str:
+    """The 3Dmol script tag: pinned CDN, inline bundle or offline stub.
+
+    The viewer shows its own fallback panel when ``$3Dmol`` is undefined, so
+    the CDN tag is safe even when it cannot load.
+    """
+    mode = _threedmol_mode(offline)
+    if mode == "inline":
+        return f"<script>\n{_local_threedmol()}\n</script>"
+    if mode == "stub":
+        # Minimal stub: enough of the API for console.js not to throw.
+        return """
 <script>
 window.$3Dmol = {
   createViewer: function() {
     return {
       addModel: function() { return this; },
       setStyle: function() { return this; },
+      addStyle: function() { return this; },
       zoomTo: function() { return this; },
       render: function() { return this; },
       spin: function() { return this; },
@@ -190,17 +260,7 @@ window.$3Dmol = {
   }
 };
 console.log("3Dmol: offline mode - using stub");
-</script>'''
-    
-    local_exists = THREEDMOL_LOCAL.exists()
-    if local_exists:
-        try:
-            size = THREEDMOL_LOCAL.stat().st_size
-        except OSError:
-            size = 0
-        # A suspiciously small file is a failed download, not a bundle.
-        if size > 100_000:
-            return f'<script src="{THREEDMOL_CDN}" onerror="window.__3dmolFailed=1"></script>'
+</script>"""
     return f'<script src="{THREEDMOL_CDN}" onerror="window.__3dmolFailed=1"></script>'
 
 
@@ -210,11 +270,9 @@ def build_html(run: Run, *, inline_assets: bool = True, offline: bool = False) -
     Args:
         run: The Run object to render
         inline_assets: Whether to inline CSS/JS or reference external files
-        offline: Whether to generate offline-capable HTML (no external deps)
+        offline: Whether to generate offline-capable HTML (local 3Dmol
+            bundle or stub, no external deps)
     """
-    global OFFLINE_MODE
-    OFFLINE_MODE = offline
-    
     css = _read_web("console.css") if inline_assets else ""
     js = _read_web("console.js") if inline_assets else ""
     payload = _docs_payload(run)
@@ -301,7 +359,7 @@ def build_html(run: Run, *, inline_assets: bool = True, offline: bool = False) -
         '仅供研究与学习，不构成医疗建议。',
         '</footer>',
         f'<script id="run-data" type="application/json">{_safe_json(payload)}</script>',
-        _threedmol_tag(),
+        _threedmol_tag(offline),
         js_tag,
         '</body></html>',
     ]
@@ -555,8 +613,6 @@ def build_pdf(run: Run, out_path: Path) -> bool:
         cover_rows.append(["InChIKey", molecule["inchikey"]])
     story.append(table(cover_rows, widths=[32 * mm, 130 * mm]))
 
-    svg = structure_svg(molecule, 420, 300)  # kept for the HTML path
-    _ = svg  # the HTML uses it; the PDF draws a PNG instead
     png_bytes = structure_png(molecule, 520, 360)
     if png_bytes:
         try:
@@ -581,8 +637,9 @@ def build_pdf(run: Run, out_path: Path) -> bool:
     for line in [
         "预测值都标注了产生它的算法（RDKit Crippen logP、Ertl TPSA、ETKDG 构象、MMFF94s 优化），"
         "不要当成实验实测值。",
-        "副作用分三类，互不合并：说明书列明（监管文本）、FAERS 报告计数（自发性上报条数，不是发生率，"
-        "不可用于比较药物风险）、图推理候选（知识图谱推断，未经临床验证）。",
+        "副作用分三类，互不合并：说明书列明（监管文本）、不良事件计数（OpenTargets 显著性筛选"
+        "结果与 openFDA 原始报告分别标注；都是报告计数，不是发生率，不可用于比较药物风险）、"
+        "机制延伸候选（由已记录的药理机制外推，未经临床验证，不是独立图推理）。",
         "空白表示该数据源没有提供，不代表「没有这种性质」。本工具不用记忆填补缺失值。",
         "每条外部事实在附录里都有来源链接，那是本次真的请求成功的地址。",
     ]:
@@ -1035,6 +1092,31 @@ def _pdf_body(
                                  [[str(x.get("term") or ""), str(x.get("count") or "")]
                                   for x in items[:15]],
                                  widths=[110 * mm, 30 * mm], header=True))
+            elif key == "from_kg":
+                # The kg bucket mixes two kinds of claim: mechanism extensions
+                # and literature co-occurrence. A co-occurrence edge is not a
+                # causal claim, and the PDF must not present it as one.
+                cooccur = [x for x in items if isinstance(x, dict)
+                           and x.get("kind") == "graph_cooccurrence"]
+                other = [x for x in items if not (isinstance(x, dict)
+                                                 and x.get("kind") == "graph_cooccurrence")]
+                for group, note in (
+                    (other, "机制延伸：药理作用的延伸，未经临床验证"),
+                    (cooccur, "文献共现：只说明两者在同一文献中出现，"
+                              "不说明因果，也不说明药物导致该疾病"),
+                ):
+                    if not group:
+                        continue
+                    if note:
+                        out.append(para(note, small))
+                        add_spacer(1)
+                    out.append(table(
+                        [["反应/候选", "说明"]] +
+                        [[str(x.get("term") or "")[:60],
+                          str(x.get("relation") or x.get("note") or "")[:60]]
+                         for x in group[:10] if isinstance(x, dict)],
+                        widths=[70 * mm, 90 * mm], header=True))
+                    add_spacer(1)
             else:
                 rows = []
                 for x in items[:15]:
@@ -1085,16 +1167,14 @@ def run(record: Dict[str, Any], ctx: Dict[str, Any]) -> StepResult:
             step.warn("没有可渲染的 Run；本步需要 ctx['run']，由编排器提供")
             return step
 
-        # The report is the one stage that reads the whole run, not just `record`.
-        payload = _docs_payload(parent_run)
-        (run_dir / "run.json").write_text(
-            json.dumps({
-                "slug": parent_run.slug, "query": parent_run.query,
-                "domain": parent_run.domain, "created_at": parent_run.created_at,
-                "steps": [s.to_dict() for s in parent_run.steps],
-            }, ensure_ascii=False, indent=2),
-            encoding="utf-8",
-        )
+        # Older runs persisted presentation-only fields; strip them from the
+        # live steps so the aggregate stays a clean, compact data record.
+        # build_html() below recomputes SVG/SDF from the molecule and the SDF
+        # file, so stripping here does not affect the HTML report.
+        _strip_presentation_fields(parent_run)
+        # Keep the run aggregate in the same shape as Run.write_run(): the
+        # previous hand-written dict dropped `version` and `html_path`/`sizes`.
+        parent_run.write_run()
         step.add_evidence("local:biopredict", "", "本步在本地汇总已有步骤，未请求外部数据")
 
         # ---- HTML
@@ -1124,6 +1204,13 @@ def run(record: Dict[str, Any], ctx: Dict[str, Any]) -> StepResult:
             {"title": s.title, "anchor": s.id, "ok": s.ok, "skipped": s.skipped}
             for s in parent_run.steps
         ]
+        # One decision shared with _threedmol_tag, so the note cannot
+        # disagree with what is actually in the page.
+        threedmol_note = {
+            "inline": "3D 视图所需的 3Dmol 库已内嵌",
+            "stub": "3D 视图使用离线存根（无交互）",
+            "cdn": "3D 视图需联网加载 3Dmol.js（CDN）",
+        }[_threedmol_mode(offline_mode)]
         step.data = {
             "html_path": html_path.name if html_path.exists() else "",
             "pdf_path": pdf_path.name if pdf_ok else "",
@@ -1135,8 +1222,7 @@ def run(record: Dict[str, Any], ctx: Dict[str, Any]) -> StepResult:
                 if (run_dir / "run.json").exists() else 0,
             },
             "pdf_fallback": "browser-print" if not pdf_ok else "",
-            "note": "HTML 自包含；3D 视图需联网加载 3Dmol.js，其余全部内嵌"
-                   + ("（离线模式：3D 视图使用存根）" if offline_mode else ""),
+            "note": f"HTML 自包含；{threedmol_note}，其余全部内嵌",
         }
         step.add_evidence("local:biopredict.report", "", f"生成 {html_path.name}"
                           + (f" 与 {pdf_path.name}" if pdf_ok else "（PDF 降级为浏览器打印）"))

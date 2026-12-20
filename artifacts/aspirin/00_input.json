@@ -104,44 +104,44 @@
       "source": "PubChem",
       "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/2244/property/JSON",
       "note": "CID 2244 基础属性",
-      "retrieved": "2026-12-18T07:11:24+00:00"
+      "retrieved": "2026-12-19T16:34:13+00:00"
     },
     {
       "source": "PubChem",
       "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/2244/synonyms/JSON",
       "note": "CID 2244 同义词 737 条",
-      "retrieved": "2026-12-18T07:11:24+00:00"
+      "retrieved": "2026-12-19T16:34:13+00:00"
     },
     {
       "source": "local:rdkit",
       "url": "",
       "note": "canonical/isomeric SMILES、InChI、分子式由 RDKit 计算",
-      "retrieved": "2026-12-18T07:11:24+00:00"
+      "retrieved": "2026-12-19T16:34:13+00:00"
     },
     {
       "source": "PubChem 同义词前缀",
       "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/2244/synonyms/JSON",
       "note": "CHEBI:15365",
-      "retrieved": "2026-12-18T07:11:24+00:00"
+      "retrieved": "2026-12-19T16:34:13+00:00"
     },
     {
       "source": "ChEMBL",
       "url": "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__standard_inchi_key__in=BSYNRYMUTXBXSQ-UHFFFAOYSA-N&only=molecule_chembl_id,pref_name,max_phase",
       "note": "ChEMBL CHEMBL25",
-      "retrieved": "2026-12-18T07:11:24+00:00"
+      "retrieved": "2026-12-19T16:34:13+00:00"
     },
     {
       "source": "RxNorm",
       "url": "https://rxnav.nlm.nih.gov/REST/rxcui.json?name=Aspirin",
       "note": "RxCUI 1191",
-      "retrieved": "2026-12-18T07:11:24+00:00"
+      "retrieved": "2026-12-19T16:34:13+00:00"
     }
   ],
   "warnings": [
     "drugbank_id 无法获取：go.drugbank.com 返回 403，开放数据不能直连（按反幻觉规则留空）"
   ],
   "errors": [],
-  "started_at": "2026-12-18T07:11:14+00:00",
-  "duration_ms": 9574,
+  "started_at": "2026-12-19T16:34:12+00:00",
+  "duration_ms": 295,
   "skipped": false
 }

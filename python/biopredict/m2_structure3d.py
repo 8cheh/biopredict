@@ -14,13 +14,13 @@
 
 共享层说明
 ----------
-``descriptors.py`` 是 lead 维护的共享层，本模块**不修改**它。但实测发现其中
-``descriptors._eigenvalues_sym`` 的闭式解系数错位，会把回转张量的特征值算错
-（苯的 asphericity 算成 -0.987，而 asphericity 恒 ≥ 0）。因此本模块：
-* 仍然调用 ``descriptors.geometry()`` 并把它的原始结果记进 ``geometry._shared_helper``
-  供 lead 复核；
-* 但对外发布的值用本模块内独立实现、已对 numpy 校验到 1e-15 的同名算法重算，
-  并把差异写进 ``warnings``。宁可自己算对，也不发布一个负的非球形度。
+``descriptors.py`` 是 lead 维护的共享层，本模块**不修改**它。历史上共享层的
+``_eigenvalues_sym`` 闭式解系数错位，把回转张量特征值算错（苯的 asphericity
+曾算成 -0.987，而 asphericity 恒 ≥ 0）。共享层现已修正，本模块仍保留一份
+已对 ``numpy.linalg.eigvalsh`` 校验到 1e-15 的独立实现，并通过
+``_shared_geometry_crosscheck`` 把 ``descriptors.geometry()`` 当**回归哨兵**：
+两侧一旦不一致就把差异写进 ``geometry._shared_mismatch`` 与 warnings。
+正常情况下应为 ``geometry._shared_agrees == true``。
 
 单位：长度 Å，能量 kcal/mol，质量 g/mol。
 """
@@ -373,17 +373,12 @@ def _relaxed_energy(mol: Any) -> Tuple[Optional[float], str]:
 def _eigenvalues_sym(m: List[List[float]]) -> List[float]:
     """实对称 3x3 矩阵的特征值，降序。
 
-    用经典闭式解（Smith 1961），对 3000+ 个随机对称矩阵与 ``numpy.linalg.eigvalsh``
-    校验最大误差 1e-14。
+    用经典闭式解（Smith 1961），已对 3000+ 随机对称矩阵与
+    ``numpy.linalg.eigvalsh`` 校验，最大误差约 1e-14。
 
-    **这是本模块内的实现，与共享层同名函数并存**：共享层 ``_eigenvalues_sym`` 用反了
-    三个变量（``p1`` 该用 a23² 却用了 a33²、``trace`` 漏了 a33、``p2`` 同错），导致
-    3x3 对称矩阵的**特征值之和 ≠ 迹**——而这是一条恒等式，违反它即证明特征值算错。
-    对 ``diag(3,2,1)`` 共享层给 ``[3.45, 1.76, -0.20]``（trace=5，应为 6）。
-
-    M2 发布的是几何量，负的 asphericity 在物理上不成立，所以在共享层修好之前，
-    这些数由本实现给出（结果会让 ``descriptors.geometry()`` 的断言在 data 里暴露）。
-    共享层修好后 ``geometry._shared_agrees`` 会自动变 True，届时本实现即可退场。
+    本实现是 M2 的独立几何基准；共享层 ``descriptors._eigenvalues_sym`` 曾因
+    变量混用违反"特征值之和 = 迹"恒等式，现已修正。两侧通过
+    ``_shared_geometry_crosscheck`` 频繁比对，一旦漂移就发 warning。
     """
     a11, a12, a13 = m[0]
     a22, a23 = m[1][1], m[1][2]
@@ -956,7 +951,6 @@ def _shape_interpretation(geometry: Dict[str, Any], conformer: Dict[str, Any],
     """
     rg = geometry.get("radius_of_gyration")
     asphericity = geometry.get("asphericity")
-    acylindricity = geometry.get("acylindricity")
     heavy = geometry.get("heavy_atom_count") or 0
     shape = geometry.get("shape")
     mw = _first_number(record, "mw") or 0.0
@@ -1320,17 +1314,18 @@ def run(record: dict, ctx: dict) -> StepResult:
         if energy_gap is not None:
             if abs(energy_gap) < 0.01:
                 cross_validation["energy_verdict"] = (
-                    f"同力场（{pubchem_ff}）下两条路线的构象极小化能量一致"
-                    f"（差 {abs(energy_gap):.2f} kcal/mol），说明二者落到同一能量极小点"
+                    f"同力场（{pubchem_ff}）下两条路线的交付构象各自极小化后能量一致"
+                    f"（差 {abs(energy_gap):.2f} kcal/mol）；这只说明两者落入同一能量井，"
+                    "不代表交付坐标相同（见 RMSD）"
                 )
             elif energy_gap > 0:
                 cross_validation["energy_verdict"] = (
-                    f"同力场（{pubchem_ff}）下 RDKit 构象比 PubChem 构象高 "
+                    f"同力场（{pubchem_ff}）下 RDKit 交付构象极小化后比 PubChem 构象高 "
                     f"{abs(energy_gap):.2f} kcal/mol"
                 )
             else:
                 cross_validation["energy_verdict"] = (
-                    f"同力场（{pubchem_ff}）下 RDKit 构象比 PubChem 构象低 "
+                    f"同力场（{pubchem_ff}）下 RDKit 交付构象极小化后比 PubChem 构象低 "
                     f"{abs(energy_gap):.2f} kcal/mol"
                 )
 

@@ -317,46 +317,458 @@
     },
     "mechanism_chain": [
       {
-        "from": "Aspirin",
-        "relation": "inhibitor",
-        "to": "Cyclooxygenase（PTGS2 / PTGS1）",
-        "source": "ChEMBL mechanism（对蛋白家族的单一断言）",
-        "url": "https://www.ebi.ac.uk/chembl/target_report_card/CHEMBL2094253/",
-        "confidence": "curated",
-        "is_family_edge": true,
-        "derived_from_model": false
+        "from": "ASPIRIN",
+        "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+        "relation": "treats",
+        "to": "toothache",
+        "to_id": "EFO:0010072",
+        "drug_role": "subject",
+        "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:drug-repurposing-hub)",
+        "url": "https://arax.transltr.io/",
+        "provenance_detail": "4 条边属性"
       },
       {
-        "from": "Aspirin",
-        "relation": "inhibitor",
-        "to": "Cyclooxygenase inhibitor（PTGS2 / PTGS1）",
-        "targets": [
-          "PTGS2",
-          "PTGS1"
-        ],
-        "source": "OpenTargets mechanismsOfAction（一行声明 2 个靶点）",
-        "url": "https://platform.opentargets.org/",
-        "confidence": "integrated",
-        "derived_from_model": true,
-        "is_family_edge": true
+        "from": "ASPIRIN",
+        "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+        "relation": "treats",
+        "to": "toothache",
+        "to_id": "EFO:0010072",
+        "drug_role": "subject",
+        "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:drugcentral)",
+        "url": "https://arax.transltr.io/",
+        "provenance_detail": "5 条边属性"
+      },
+      {
+        "from": "ASPIRIN",
+        "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+        "relation": "treats",
+        "to": "Hematuria",
+        "to_id": "HP:0000790",
+        "drug_role": "subject",
+        "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+        "url": "https://arax.transltr.io/",
+        "provenance_detail": "6 条边属性"
+      },
+      {
+        "from": "ASPIRIN",
+        "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+        "relation": "treats",
+        "to": "Premature birth",
+        "to_id": "HP:0001622",
+        "drug_role": "subject",
+        "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+        "url": "https://arax.transltr.io/",
+        "provenance_detail": "6 条边属性"
+      },
+      {
+        "from": "ASPIRIN",
+        "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+        "relation": "treats",
+        "to": "Angina pectoris",
+        "to_id": "HP:0001681",
+        "drug_role": "subject",
+        "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+        "url": "https://arax.transltr.io/",
+        "provenance_detail": "6 条边属性"
+      },
+      {
+        "from": "ASPIRIN",
+        "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+        "relation": "treats",
+        "to": "Angina pectoris",
+        "to_id": "HP:0001681",
+        "drug_role": "subject",
+        "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-drugapprovals)",
+        "url": "https://arax.transltr.io/",
+        "provenance_detail": "7 条边属性"
+      },
+      {
+        "from": "ASPIRIN",
+        "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+        "relation": "treats",
+        "to": "Thromboembolism",
+        "to_id": "HP:0001907",
+        "drug_role": "subject",
+        "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+        "url": "https://arax.transltr.io/",
+        "provenance_detail": "6 条边属性"
+      },
+      {
+        "from": "ASPIRIN",
+        "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+        "relation": "treats",
+        "to": "Fever",
+        "to_id": "HP:0001945",
+        "drug_role": "subject",
+        "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:drug-repurposing-hub)",
+        "url": "https://arax.transltr.io/",
+        "provenance_detail": "4 条边属性"
+      },
+      {
+        "from": "ASPIRIN",
+        "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+        "relation": "treats",
+        "to": "Fever",
+        "to_id": "HP:0001945",
+        "drug_role": "subject",
+        "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+        "url": "https://arax.transltr.io/",
+        "provenance_detail": "6 条边属性"
+      },
+      {
+        "from": "ASPIRIN",
+        "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+        "relation": "treats",
+        "to": "Fever",
+        "to_id": "HP:0001945",
+        "drug_role": "subject",
+        "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-drugapprovals)",
+        "url": "https://arax.transltr.io/",
+        "provenance_detail": "7 条边属性"
+      },
+      {
+        "from": "ASPIRIN",
+        "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+        "relation": "treats",
+        "to": "Gastrointestinal hemorrhage",
+        "to_id": "HP:0002239",
+        "drug_role": "subject",
+        "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+        "url": "https://arax.transltr.io/",
+        "provenance_detail": "6 条边属性"
+      },
+      {
+        "from": "ASPIRIN",
+        "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+        "relation": "treats",
+        "to": "Headache",
+        "to_id": "HP:0002315",
+        "drug_role": "subject",
+        "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:drug-repurposing-hub)",
+        "url": "https://arax.transltr.io/",
+        "provenance_detail": "4 条边属性"
+      },
+      {
+        "from": "ASPIRIN",
+        "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+        "relation": "treats",
+        "to": "Headache",
+        "to_id": "HP:0002315",
+        "drug_role": "subject",
+        "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-drugapprovals)",
+        "url": "https://arax.transltr.io/",
+        "provenance_detail": "7 条边属性"
+      },
+      {
+        "from": "ASPIRIN",
+        "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+        "relation": "treats",
+        "to": "Arthralgia",
+        "to_id": "HP:0002829",
+        "drug_role": "subject",
+        "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:drugcentral)",
+        "url": "https://arax.transltr.io/",
+        "provenance_detail": "5 条边属性"
+      },
+      {
+        "from": "ASPIRIN",
+        "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+        "relation": "treats",
+        "to": "Arthralgia",
+        "to_id": "HP:0002829",
+        "drug_role": "subject",
+        "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-drugapprovals)",
+        "url": "https://arax.transltr.io/",
+        "provenance_detail": "7 条边属性"
+      },
+      {
+        "from": "ASPIRIN",
+        "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+        "relation": "treats",
+        "to": "Myalgia",
+        "to_id": "HP:0003326",
+        "drug_role": "subject",
+        "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:drug-repurposing-hub)",
+        "url": "https://arax.transltr.io/",
+        "provenance_detail": "4 条边属性"
+      },
+      {
+        "from": "ASPIRIN",
+        "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+        "relation": "treats",
+        "to": "Back pain",
+        "to_id": "HP:0003418",
+        "drug_role": "subject",
+        "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:drugcentral)",
+        "url": "https://arax.transltr.io/",
+        "provenance_detail": "5 条边属性"
+      },
+      {
+        "from": "ASPIRIN",
+        "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+        "relation": "treats",
+        "to": "Vascular calcification",
+        "to_id": "HP:0004934",
+        "drug_role": "subject",
+        "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+        "url": "https://arax.transltr.io/",
+        "provenance_detail": "6 条边属性"
+      },
+      {
+        "from": "ASPIRIN",
+        "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+        "relation": "treats",
+        "to": "Neoplasm of the gastrointestinal tract",
+        "to_id": "HP:0007378",
+        "drug_role": "subject",
+        "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+        "url": "https://arax.transltr.io/",
+        "provenance_detail": "6 条边属性"
+      },
+      {
+        "from": "ASPIRIN",
+        "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+        "relation": "treats",
+        "to": "Aspirin-induced asthma",
+        "to_id": "HP:0012042",
+        "drug_role": "subject",
+        "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+        "url": "https://arax.transltr.io/",
+        "provenance_detail": "6 条边属性"
+      },
+      {
+        "from": "ASPIRIN",
+        "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+        "relation": "treats",
+        "to": "Pain",
+        "to_id": "HP:0012531",
+        "drug_role": "subject",
+        "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:drugcentral)",
+        "url": "https://arax.transltr.io/",
+        "provenance_detail": "5 条边属性"
+      },
+      {
+        "from": "ASPIRIN",
+        "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+        "relation": "treats",
+        "to": "Pain",
+        "to_id": "HP:0012531",
+        "drug_role": "subject",
+        "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:ttd)",
+        "url": "https://arax.transltr.io/",
+        "provenance_detail": "5 条边属性"
+      },
+      {
+        "from": "ASPIRIN",
+        "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+        "relation": "treats",
+        "to": "Moderate albuminuria",
+        "to_id": "HP:0012594",
+        "drug_role": "subject",
+        "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+        "url": "https://arax.transltr.io/",
+        "provenance_detail": "6 条边属性"
+      },
+      {
+        "from": "ASPIRIN",
+        "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+        "relation": "treats",
+        "to": "Chills",
+        "to_id": "HP:0025143",
+        "drug_role": "subject",
+        "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-drugapprovals)",
+        "url": "https://arax.transltr.io/",
+        "provenance_detail": "7 条边属性"
+      },
+      {
+        "from": "ASPIRIN",
+        "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+        "relation": "treats",
+        "to": "Airway hyperresponsiveness",
+        "to_id": "HP:0032933",
+        "drug_role": "subject",
+        "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+        "url": "https://arax.transltr.io/",
+        "provenance_detail": "6 条边属性"
+      },
+      {
+        "from": "ASPIRIN",
+        "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+        "relation": "treats",
+        "to": "Pelvic pain",
+        "to_id": "HP:0034267",
+        "drug_role": "subject",
+        "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+        "url": "https://arax.transltr.io/",
+        "provenance_detail": "6 条边属性"
+      },
+      {
+        "from": "ASPIRIN",
+        "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+        "relation": "treats",
+        "to": "Rest limb pain",
+        "to_id": "HP:6000627",
+        "drug_role": "subject",
+        "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+        "url": "https://arax.transltr.io/",
+        "provenance_detail": "6 条边属性"
+      },
+      {
+        "from": "ASPIRIN",
+        "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+        "relation": "treats",
+        "to": "arterial disorder",
+        "to_id": "MONDO:0000473",
+        "drug_role": "subject",
+        "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-drugapprovals)",
+        "url": "https://arax.transltr.io/",
+        "provenance_detail": "7 条边属性"
+      },
+      {
+        "from": "ASPIRIN",
+        "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+        "relation": "treats",
+        "to": "pain agnosia",
+        "to_id": "MONDO:0000675",
+        "drug_role": "subject",
+        "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-drugapprovals)",
+        "url": "https://arax.transltr.io/",
+        "provenance_detail": "7 条边属性"
+      },
+      {
+        "from": "ASPIRIN",
+        "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+        "relation": "treats",
+        "to": "abdominal obesity-metabolic syndrome",
+        "to_id": "MONDO:0000816",
+        "drug_role": "subject",
+        "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+        "url": "https://arax.transltr.io/",
+        "provenance_detail": "6 条边属性"
+      },
+      {
+        "from": "ASPIRIN",
+        "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+        "relation": "treats",
+        "to": "thrombotic disease",
+        "to_id": "MONDO:0000831",
+        "drug_role": "subject",
+        "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+        "url": "https://arax.transltr.io/",
+        "provenance_detail": "6 条边属性"
+      },
+      {
+        "from": "ASPIRIN",
+        "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+        "relation": "treats",
+        "to": "tonsillitis",
+        "to_id": "MONDO:0001039",
+        "drug_role": "subject",
+        "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+        "url": "https://arax.transltr.io/",
+        "provenance_detail": "6 条边属性"
+      },
+      {
+        "from": "ASPIRIN",
+        "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+        "relation": "treats",
+        "to": "Chagas disease",
+        "to_id": "MONDO:0001444",
+        "drug_role": "subject",
+        "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+        "url": "https://arax.transltr.io/",
+        "provenance_detail": "6 条边属性"
+      },
+      {
+        "from": "ASPIRIN",
+        "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+        "relation": "treats",
+        "to": "rectal disorder",
+        "to_id": "MONDO:0001593",
+        "drug_role": "subject",
+        "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+        "url": "https://arax.transltr.io/",
+        "provenance_detail": "6 条边属性"
+      },
+      {
+        "from": "ASPIRIN",
+        "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+        "relation": "treats",
+        "to": "carotid stenosis",
+        "to_id": "MONDO:0001612",
+        "drug_role": "subject",
+        "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+        "url": "https://arax.transltr.io/",
+        "provenance_detail": "6 条边属性"
+      },
+      {
+        "from": "ASPIRIN",
+        "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+        "relation": "treats",
+        "to": "dementia",
+        "to_id": "MONDO:0001627",
+        "drug_role": "subject",
+        "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+        "url": "https://arax.transltr.io/",
+        "provenance_detail": "6 条边属性"
+      },
+      {
+        "from": "ASPIRIN",
+        "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+        "relation": "treats",
+        "to": "pharyngitis",
+        "to_id": "MONDO:0002258",
+        "drug_role": "subject",
+        "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+        "url": "https://arax.transltr.io/",
+        "provenance_detail": "6 条边属性"
+      },
+      {
+        "from": "ASPIRIN",
+        "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+        "relation": "treats",
+        "to": "pharyngitis",
+        "to_id": "MONDO:0002258",
+        "drug_role": "subject",
+        "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-drugapprovals)",
+        "url": "https://arax.transltr.io/",
+        "provenance_detail": "7 条边属性"
+      },
+      {
+        "from": "ASPIRIN",
+        "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+        "relation": "treats",
+        "to": "arteriosclerosis disorder",
+        "to_id": "MONDO:0002277",
+        "drug_role": "subject",
+        "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+        "url": "https://arax.transltr.io/",
+        "provenance_detail": "6 条边属性"
+      },
+      {
+        "from": "ASPIRIN",
+        "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+        "relation": "treats",
+        "to": "cerebral infarction",
+        "to_id": "MONDO:0002679",
+        "drug_role": "subject",
+        "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+        "url": "https://arax.transltr.io/",
+        "provenance_detail": "6 条边属性"
       }
     ],
-    "kg_source": "OpenTargets + ChEMBL（降级，RTX-KG2/ARAX 服务端报错）",
+    "kg_source": "RTX-KG2 via ARAX（CHEMBL.COMPOUND:CHEMBL25）",
     "curies_tried": [
       "CHEMBL.COMPOUND:CHEMBL25",
       "PUBCHEM.COMPOUND:2244",
       "RXCUI:1191"
     ],
     "arax_diagnosis": {
-      "reachable": false,
-      "attempts": [
-        "CHEMBL.COMPOUND:CHEMBL25: HTTP 404：<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\"> <html><head> <title>404 Not Found</title> </head><body> <h1>Not Found</h1> <p>The requested URL was not found on this server.</p> <hr> <address>Apach",
-        "PUBCHEM.COMPOUND:2244: HTTP 404：<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\"> <html><head> <title>404 Not Found</title> </head><body> <h1>Not Found</h1> <p>The requested URL was not found on this server.</p> <hr> <address>Apach",
-        "RXCUI:1191: HTTP 404：<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\"> <html><head> <title>404 Not Found</title> </head><body> <h1>Not Found</h1> <p>The requested URL was not found on this server.</p> <hr> <address>Apach"
-      ],
+      "reachable": true,
+      "attempts": [],
       "status": null
     },
-    "working_curie": "",
+    "working_curie": "CHEMBL.COMPOUND:CHEMBL25",
     "side_effects": {
       "from_labels": [
         {
@@ -420,6 +832,9 @@
           "source": "DailyMed SPL"
         }
       ],
+      "from_kg_edges": {
+        "treats": 40
+      },
       "from_faers": [
         {
           "term": "gastrointestinal haemorrhage",
@@ -926,7 +1341,7 @@
       "targets_conf": "med",
       "targets_conf_basis": "ChEMBL 仅 1 条机制记录",
       "mechanism_conf": "med",
-      "mechanism_conf_basis": "机制来自 ChEMBL/OpenTargets 的直接记录（非图推理）；其中 1 条由一次多靶点声明派生",
+      "mechanism_conf_basis": "40 条边来自知识图谱查询（图谱本身含噪声）",
       "side_effect_conf": "med",
       "side_effect_conf_basis": "说明书列明 + OpenTargets 统计学显著的不良事件",
       "basis": "置信度按证据类型粗分（curated > integrated > 图谱推断），不给百分比：本工具没有做校准，百分数会是假精确"
@@ -934,10 +1349,10 @@
     "mechanism_note": "",
     "notes": [
       "副作用分三类互不合并：说明书列明 / 不良事件计数 / 机制延伸候选",
-      "本报告的不良事件来自 OpenTargets 对 FAERS 的统计学显著性筛选，既不是原始全量计数，也不是发生率",
+      "不良事件同时保留两个来源：OpenTargets 基于 FAERS 的统计学显著筛选结果，以及 openFDA FAERS 的原始上报计数；两者口径不同，不可互相比较",
       "机理链每条边都来自某次真实响应的节点与断言；一次声明多个靶点时标注 derived_from_model 并以家族/多靶点形式呈现",
       "靶点区分单一蛋白与蛋白家族：家族靶点（如 COX = PTGS1+PTGS2）并列展示全部成员，不取单一基因代表",
-      "亲和力按靶点分组统计，只汇总本靶点、同标准类型与同单位的记录，不跨靶点求中位数"
+      "亲和力按靶点、类型、单位和物种分组统计；仅精确关系值纳入点估计，家族靶点额外给出同一 component 映射的成员靶点活性"
     ]
   },
   "evidence": [
@@ -945,61 +1360,51 @@
       "source": "ChEMBL",
       "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL25/",
       "note": "1 条机制记录，PTGS2 + PTGS1",
-      "retrieved": "2026-12-19T15:17:06+00:00"
+      "retrieved": "2026-12-20T05:07:32+00:00"
     },
     {
       "source": "ChEMBL",
       "url": "https://www.ebi.ac.uk/chembl/api/data/activity.json",
       "note": "精确靶点活性汇总：1/1 个机制靶点有对应记录；另映射到 2 个家族成员靶点（共 620 条原始记录）",
-      "retrieved": "2026-12-19T15:17:06+00:00"
+      "retrieved": "2026-12-20T05:07:32+00:00"
     },
     {
       "source": "UniProt",
       "url": "https://www.uniprot.org/uniprotkb/A8K802/entry",
       "note": "Lipid metabolism; prostaglandin biosynthesis",
-      "retrieved": "2026-12-19T15:17:06+00:00"
+      "retrieved": "2026-12-20T05:07:32+00:00"
     },
     {
       "source": "OpenTargets",
       "url": "https://platform.opentargets.org/drug/CHEMBL25",
       "note": "ASPIRIN",
-      "retrieved": "2026-12-19T15:17:06+00:00"
+      "retrieved": "2026-12-20T05:07:32+00:00"
     },
     {
       "source": "RTX-KG2 / ARAX",
-      "url": "https://arax.ncats.io/",
-      "note": "探针失败：CHEMBL.COMPOUND:CHEMBL25: HTTP 404：<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\"> <html><head> <title>404 Not Found</title> </head><body> <h1>Not Found</h1> <p>The requested URL was not found on this server.</p> <hr> <address>Apach",
-      "retrieved": "2026-12-19T15:17:09+00:00"
-    },
-    {
-      "source": "RTX-KG2 / ARAX",
-      "url": "https://arax.ncats.io/",
-      "note": "探针失败：PUBCHEM.COMPOUND:2244: HTTP 404：<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\"> <html><head> <title>404 Not Found</title> </head><body> <h1>Not Found</h1> <p>The requested URL was not found on this server.</p> <hr> <address>Apach",
-      "retrieved": "2026-12-19T15:17:09+00:00"
+      "url": "https://arax.transltr.io/",
+      "note": "40 条图谱边",
+      "retrieved": "2026-12-20T05:08:10+00:00"
     },
     {
       "source": "OpenTargets",
       "url": "https://platform.opentargets.org/",
       "note": "20 条统计学显著的不良事件",
-      "retrieved": "2026-12-19T15:17:09+00:00"
+      "retrieved": "2026-12-20T05:08:10+00:00"
     },
     {
       "source": "OpenTargets",
       "url": "https://platform.opentargets.org/drug/CHEMBL25",
       "note": "184 条适应症证据",
-      "retrieved": "2026-12-19T15:17:09+00:00"
+      "retrieved": "2026-12-20T05:08:10+00:00"
     }
   ],
   "warnings": [
     "部分靶点是蛋白家族/复合体而非单一基因（Cyclooxygenase(PTGS2/PTGS1)），已按成员并列展示，不取单一基因代表",
-    "592 条 ChEMBL 活性记录未纳入机制靶点汇总：包括其他靶点、非蛋白目标、跨物种未映射记录或非精确关系值；已排除，避免误标为精确靶点亲和力",
-    "ARAX 探针失败：CHEMBL.COMPOUND:CHEMBL25: HTTP 404：<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\"> <html><head> <title>404 Not Found</title> </head><body> <h1>Not Found</h1> <p>The requested URL was not found on this server.</p> <hr> <address>Apach",
-    "ARAX 探针失败：PUBCHEM.COMPOUND:2244: HTTP 404：<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\"> <html><head> <title>404 Not Found</title> </head><body> <h1>Not Found</h1> <p>The requested URL was not found on this server.</p> <hr> <address>Apach",
-    "ARAX 探针失败：RXCUI:1191: HTTP 404：<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\"> <html><head> <title>404 Not Found</title> </head><body> <h1>Not Found</h1> <p>The requested URL was not found on this server.</p> <hr> <address>Apach",
-    "RTX-KG2/ARAX 不可用，机理链降级：改用 OpenTargets + ChEMBL 证据，不构造未经证实的通路"
+    "592 条 ChEMBL 活性记录未纳入机制靶点汇总：包括其他靶点、非蛋白目标、跨物种未映射记录或非精确关系值；已排除，避免误标为精确靶点亲和力"
   ],
   "errors": [],
-  "started_at": "2026-12-19T15:17:06+00:00",
-  "duration_ms": 3127,
+  "started_at": "2026-12-20T05:07:32+00:00",
+  "duration_ms": 38359,
   "skipped": false
 }

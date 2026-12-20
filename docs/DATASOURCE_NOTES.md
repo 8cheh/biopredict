@@ -113,7 +113,7 @@ EBI OLS4 的 `hierarchy/ancestors` 路由实测全部 404（`hierarchy/ancestors
 
 ### 11. 3Dmol.js v3 的 API
 - **`viewer.addBond` 不存在** —— 想画键必须给 SDF molblock（自带连接表），XYZ 只有坐标没有键。
-- `$3Dmol` 从 CDN 加载：Python `requests` 可取（200），但 **PowerShell / urllib SSL 失败**，浏览器正常。所以 CDN 兜底不可省。
+- `$3Dmol` 从 CDN 加载：Python `requests` 可取（200），但 **PowerShell / urllib SSL 失败**，浏览器正常。所以 CDN 兜底不可省。实测：`https://3dmol.csb.pitt.edu/build/3Dmol-min.js` 在 urllib 下 SSL 握手失败（`SSLV3_ALERT_HANDSHAKE_FAILURE`），而 `https://cdn.jsdelivr.net/npm/3dmol@3.0.0/build/3Dmol-min.js` 返回 200（`application/javascript`）——所以 CDN 地址用 jsdelivr 并锁版本 3.0.0。本地 `.tmp/3Dmol-min.js`（580,288 B，头部即 `3dmol v3.0.0`）是同一版本的副本，离线模式会内嵌它。
 
 ### 12. 沙箱与临时目录
 Python 的 `ensurepip` / venv 在默认 `%TEMP%` 下可能 `PermissionError`。**把 `TEMP`/`TMP` 指到工作区内**（如 `$PWD/.tmp`）。本机 `uv` 比 pip 快一个数量级，用：

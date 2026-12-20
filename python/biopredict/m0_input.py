@@ -302,7 +302,10 @@ def cactus_name_to_smiles(name: str, timeout: int = 20) -> str:
     text = net.get_text(url, timeout=timeout, retries=1)
     if not text:
         return ""
-    text = text.strip().splitlines()[0].strip()
+    lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+    if not lines:
+        return ""
+    text = lines[0]
     # Cactus 出错时返回 HTML
     if "<" in text or len(text) > 400:
         return ""
@@ -730,8 +733,47 @@ def resolve_formula(formula: str, step, zh_index: Dict[str, Dict[str, Any]],
             "why": "；".join(why) or "无药物性证据，仅作为 PubChem 同分异构体候选",
         })
 
-    # 同分时取 CID 较小者（历史越久、被引用越多）
-    candidates.sort(key=lambda c: (-float(c.get("score") or 0), int(c["cid"])))
+    # PubChem fastformula 没命中但 ChEMBL 按分子式查到了药：上面 L664-676 明确
+    # 给了"一次机会"，若这里仍只从空的 cids 建候选，candidates 为空、下面
+    # candidates[0] 会抛 IndexError。把纯 ChEMBL 命中补成无 CID 候选，
+    # build_record 已支持无 CID（会 warn 并用 ChEMBL 结构兜底）。
+    if not candidates and chembl_hits:
+        for key, chembl in chembl_hits.items():
+            if not isinstance(chembl, dict):
+                continue
+            phase = chembl.get("max_phase")
+            score = SCORE_CHEMBL_DRUG
+            why = [f"ChEMBL 药物记录 {chembl.get('molecule_chembl_id', '')}"]
+            try:
+                if phase is not None and float(phase) >= 4:
+                    score += SCORE_CHEMBL_APPROVED
+                    why.append("已上市（max_phase≥4）")
+            except (TypeError, ValueError):
+                pass
+            candidates.append({
+                "cid": None,
+                "name": str(chembl.get("pref_name") or ""),
+                "formula": formula,
+                "inchikey": key,
+                "chembl_id": str(chembl.get("molecule_chembl_id") or ""),
+                # ChEMBL 分子式查询带了 molecule_structures，用它的结构兜底，
+                # 让无 PubChem CID 的分子仍能走完 M1/M2 的本地分析
+                "smiles": str((chembl.get("molecule_structures") or {}).get("canonical_smiles") or ""),
+                "_chembl_hit": chembl,
+                "source": "chembl:formula",
+                "score": round(score, 1),
+                "why": "；".join(why),
+            })
+
+    if not candidates:
+        tried.append({"layer": "formula_arbitration", "input": formula,
+                      "result": "miss", "detail": "PubChem 与 ChEMBL 均无可用候选"})
+        return None
+
+    # 同分时取 CID 较小者（历史越久、被引用越多）；无 CID（纯 ChEMBL）者排后
+    candidates.sort(key=lambda c: (-float(c.get("score") or 0),
+                                   c.get("cid") is None,
+                                   int(c["cid"]) if c.get("cid") else 0))
     best = candidates[0]
     best["tie_rule"] = ("存在同分候选，按 PubChem 惯例取 CID 较小者"
                         if len([c for c in candidates if c["score"] == best["score"]]) > 1 else "")

@@ -201,6 +201,10 @@ docs/              架构、数据源实测、复查记录、安装
 # 连同示例产物一起查（离线检查产物字段）
 .venv\Scripts\python.exe -m biopredict.selfcheck --run-dir artifacts/aspirin --quick
 
+# 回归测试（纯标准库 unittest，不联网）
+$env:PYTHONPATH="$PWD\python"
+.venv\Scripts\python.exe -m unittest discover -s tests -v
+
 # 完整自检（联网实跑各阶段）
 .venv\Scripts\python.exe -m biopredict.selfcheck --run-dir artifacts/aspirin
 ```

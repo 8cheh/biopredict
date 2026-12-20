@@ -9,6 +9,7 @@ from __future__ import annotations
 import abc
 import importlib
 import inspect
+import threading
 import time
 import traceback
 from dataclasses import dataclass, field
@@ -161,32 +162,39 @@ class StageRegistry:
     
     def _recompute_order(self) -> None:
         """Compute topological order based on dependencies."""
-        # Kahn's algorithm
-        in_degree = {sid: 0 for sid in self._stages}
-        for reg in self._stages.values():
-            for dep in reg.dependencies:
+        # Kahn's algorithm. Disabled stages are removed before computing the
+        # order; their dependants are still scheduled (the executor marks
+        # missing upstream as warnings) but keep index-based ordering.
+        active = {sid: reg for sid, reg in self._stages.items() if reg.enabled}
+        in_degree = {sid: 0 for sid in active}
+        # in_degree[X] counts X's prerequisites (edges dep -> reg.id). The old
+        # code incremented in_degree[dep] instead, so every graph with a real
+        # dependency chain fell into the "cycle" fallback and ordering was
+        # silently index-based; a dependency that contradicts the index was
+        # ignored.
+        for reg in active.values():
+            for dep in dict.fromkeys(reg.dependencies):
                 if dep in in_degree:
-                    in_degree[dep] += 1
-        
+                    in_degree[reg.id] += 1
+
         queue = [sid for sid, deg in in_degree.items() if deg == 0]
+        queue.sort(key=lambda sid: active[sid].index)
         order = []
-        
+
         while queue:
             sid = queue.pop(0)
-            if not self._stages[sid].enabled:
-                continue
             order.append(sid)
-            for reg in self._stages.values():
-                if sid in reg.dependencies:
+            for reg in active.values():
+                if sid in dict.fromkeys(reg.dependencies):
                     in_degree[reg.id] -= 1
                     if in_degree[reg.id] == 0:
                         queue.append(reg.id)
-        
-        if len(order) != sum(1 for r in self._stages.values() if r.enabled):
+            queue.sort(key=lambda sid: active[sid].index)
+
+        if len(order) != len(active):
             # Cycle detected - fall back to index-based order
-            enabled = [r for r in self._stages.values() if r.enabled]
-            order = [r.id for r in sorted(enabled, key=lambda x: x.index)]
-        
+            order = [r.id for r in sorted(active.values(), key=lambda x: x.index)]
+
         self._execution_order = order
     
     def unregister(self, stage_id: str) -> bool:
@@ -245,7 +253,7 @@ class StageRegistry:
 
 # Global registry
 _global_registry: Optional[StageRegistry] = None
-_registry_lock = __import__("threading").Lock()
+_registry_lock = threading.Lock()
 
 
 def get_registry() -> StageRegistry:
@@ -260,12 +268,12 @@ def get_registry() -> StageRegistry:
 
 def _register_builtin_stages(registry: StageRegistry) -> None:
     """Register built-in stages using lazy imports."""
-    
+
     def make_factory(module_name: str, func_name: str = "run"):
         def factory():
             module = importlib.import_module(module_name)
             runner = getattr(module, func_name)
-            # Wrap function as a stage
+
             class FunctionStage(BaseStage):
                 def run(self, record: Dict[str, Any], ctx: StageContext) -> StepResult:
                     return runner(record, {
@@ -347,12 +355,18 @@ class PipelineExecutor:
     ) -> Run:
         """Execute the full pipeline."""
         from .pipeline import default_out_root
-        
+
         out_root = Path(out_root) if out_root else default_out_root()
         options = dict(options or {})
         skip_set = set(skip or [])
         only_set = set(only) if only else None
-        
+
+        # Apply the process-local cache switch once, so CLI/config options are
+        # honoured by every stage and by background threads.
+        from .cache import set_cache_enabled
+        if "use_cache" in options:
+            set_cache_enabled(bool(options["use_cache"]))
+
         # Create run
         slug = slugify(query)
         out_dir = out_root / slug
@@ -517,11 +531,12 @@ def rerun_stage(
     
     stage._services = services or {}
     ctx = StageContext(run.out_dir, run, {}, record, services or {})
-    
+
     produced = stage.run(dict(record), ctx)
     produced.id = stage_id
     produced.index = registry.get(stage_id).index if registry.get(stage_id) else 0
     produced.title = produced.title or stage.title
+    produced.data = produced.data or {}
     
     # Replace in run
     for i, existing in enumerate(run.steps):

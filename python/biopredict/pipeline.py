@@ -6,13 +6,12 @@ while delegating to the new stages-based architecture.
 
 from __future__ import annotations
 
-import traceback
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional
 
-from .contract import Run, StepResult, STEPS, blank_step
-from .molecule import display_name, is_resolved, slugify, key_salt
-from .stages import PipelineExecutor, get_registry, rerun_stage as _rerun_stage
+from .contract import Run, StepResult, blank_step
+from .molecule import slugify, key_salt
+from .stages import PipelineExecutor, rerun_stage as _rerun_stage
 
 
 def default_out_root() -> Path:

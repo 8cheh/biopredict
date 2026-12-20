@@ -27,6 +27,10 @@ from typing import Any, Dict, Optional, Tuple
 USER_AGENT = "BioPredict/0.1 (drug-analysis pipeline; contact: local user)"
 DEFAULT_TIMEOUT = 25
 RETRIES = 2
+# Responses from these public APIs are a few MB at most; a runaway body must
+# not be able to exhaust memory. Anything over this cap is treated as a failed
+# request (never truncated — a cut JSON body is worse than no answer).
+MAX_RESPONSE_BYTES = 64 * 1024 * 1024
 
 
 def _open(
@@ -41,7 +45,10 @@ def _open(
         hdrs.update(headers)
     req = urllib.request.Request(url, data=data, headers=hdrs)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read()
+        body = resp.read(MAX_RESPONSE_BYTES + 1)
+    if len(body) > MAX_RESPONSE_BYTES:
+        raise OSError(f"响应超过上限 {MAX_RESPONSE_BYTES} 字节")
+    return body
 
 
 class HttpErrorInfo:
@@ -92,7 +99,9 @@ def _attempt(
             # the response body is where a 4xx explains itself
             body = ""
             try:
-                body = exc.read().decode("utf-8", "replace")
+                # Only a slice of the error body is ever shown (240 chars);
+                # cap the read so a huge 4xx page cannot exhaust memory.
+                body = exc.read(MAX_RESPONSE_BYTES).decode("utf-8", "replace")
             except Exception:
                 body = ""
             last_error = HttpErrorInfo(exc.code, url, body, str(exc.reason or ""))
@@ -165,7 +174,10 @@ def get_json(
     """
     if use_cache:
         from .cache import cached_get_json
-        return cached_get_json(url, timeout=timeout, retries=retries, ttl=ttl, use_cache=True)
+        result = cached_get_json(url, timeout=timeout, retries=retries, ttl=ttl, use_cache=True)
+        if result is None and strict:
+            raise RuntimeError(f"GET {url} failed (cached path)")
+        return result
 
     last: Optional[Exception] = None
     for attempt in range(retries + 1):
@@ -201,7 +213,10 @@ def post_json(
     """
     if use_cache:
         from .cache import cached_post_json
-        return cached_post_json(url, payload, timeout=timeout, retries=retries, ttl=ttl, use_cache=True)
+        result = cached_post_json(url, payload, timeout=timeout, retries=retries, ttl=ttl, use_cache=True)
+        if result is None and strict:
+            raise RuntimeError(f"POST {url} failed (cached path)")
+        return result
 
     body = json.dumps(payload).encode("utf-8")
     hdrs = {"Content-Type": "application/json"}
@@ -239,7 +254,10 @@ def get_text(
     """
     if use_cache:
         from .cache import cached_get_text
-        return cached_get_text(url, timeout=timeout, retries=retries, ttl=ttl, use_cache=True)
+        result = cached_get_text(url, timeout=timeout, retries=retries, ttl=ttl, use_cache=True)
+        if result is None and strict:
+            raise RuntimeError(f"GET {url} failed (cached path)")
+        return result
 
     last: Optional[Exception] = None
     for attempt in range(retries + 1):

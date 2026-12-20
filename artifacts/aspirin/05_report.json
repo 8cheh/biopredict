@@ -45,30 +45,30 @@
       }
     ],
     "sizes": {
-      "html": 240158,
-      "pdf": 302849,
-      "run_json": 194282
+      "html": 251128,
+      "pdf": 301594,
+      "run_json": 198642
     },
     "pdf_fallback": "",
-    "note": "HTML 自包含；3D 视图需联网加载 3Dmol.js，其余全部内嵌"
+    "note": "HTML 自包含；3D 视图需联网加载 3Dmol.js（CDN），其余全部内嵌"
   },
   "evidence": [
     {
       "source": "local:biopredict",
       "url": "",
       "note": "本步在本地汇总已有步骤，未请求外部数据",
-      "retrieved": "2026-12-19T15:23:56+00:00"
+      "retrieved": "2026-12-20T05:08:40+00:00"
     },
     {
       "source": "local:biopredict.report",
       "url": "",
       "note": "生成 report.html 与 report.pdf",
-      "retrieved": "2026-12-19T15:23:57+00:00"
+      "retrieved": "2026-12-20T05:08:41+00:00"
     }
   ],
   "warnings": [],
   "errors": [],
-  "started_at": "2026-12-19T15:23:56+00:00",
-  "duration_ms": 759,
+  "started_at": "2026-12-20T05:08:40+00:00",
+  "duration_ms": 826,
   "skipped": false
 }

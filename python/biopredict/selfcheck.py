@@ -125,13 +125,35 @@ def check_run_artifact(report: Report, run_dir: Path) -> None:
                 bad_urls.append(f"{step.id}: {ev.url} (placeholder)")
     report.check("产物", "证据链接都是真实 http(s)", not bad_urls, "; ".join(bad_urls[:4]))
 
+    # -- aggregate stays a clean data record: presentation-only payloads such
+    # as inline SVG/SDF belong in report.html, never in run.json.
+    leaked = []
+    for step in run.steps:
+        data = step.data if isinstance(step.data, dict) else {}
+        for key in ("svg", "sdf_text", "sdf_name", "identifiers"):
+            if key in data:
+                leaked.append(f"{step.id}:{key}")
+    report.check("产物", "run.json 不含展示专用大字段", not leaked,
+                 ", ".join(leaked[:6]))
+
     # -- side effects must be three separate buckets, never merged
     kg = run.get("kg")
     if kg and kg.ok:
         se = (kg.data or {}).get("side_effects") or {}
-        report.check("M4", "副作用有 from_labels 桶", "from_labels" in se or "from_labels" in (kg.data or {}))
+        report.check("M4", "副作用有 from_labels 桶", "from_labels" in se)
         report.check("M4", "副作用有 from_faers 桶", "from_faers" in se)
         report.check("M4", "副作用有 from_kg 桶", "from_kg" in se)
+        # The three buckets answer different questions; if a term shows up in
+        # more than one, a reader will double-count it.
+        label_terms = {str(x.get("term") or "").strip().casefold()
+                       for x in se.get("from_labels") or [] if isinstance(x, dict)}
+        numeric_terms = {str(x.get("term") or "").strip().casefold()
+                         for x in (se.get("from_faers") or []) if isinstance(x, dict)}
+        kg_terms = {str(x.get("term") or "").strip().casefold()
+                    for x in se.get("from_kg") or [] if isinstance(x, dict)}
+        overlaps = (label_terms & numeric_terms) | (label_terms & kg_terms) | (numeric_terms & kg_terms)
+        report.check("M4", "三个副作用桶互不重复", not overlaps,
+                     f"{len(overlaps)} 个术语重复：{', '.join(sorted(overlaps)[:4])}")
         if se.get("from_faers"):
             merged = se.get("merged") or se.get("all")
             report.check("M4", "不良事件未与其他来源合并", not merged,
@@ -223,9 +245,47 @@ def check_run_artifact(report: Report, run_dir: Path) -> None:
         ]
         report.check("M1", "物化值都带 basis 结构（无裸数字）", not bare,
                      f"裸数字字段：{bare[:6]}")
+        incomplete = [
+            k for k, v in phys.items()
+            if isinstance(v, dict)
+            and not all(f in v for f in ("value", "unit", "basis", "method", "source_url"))
+        ]
+        report.check("M1", "物化值都带五元组字段", not incomplete,
+                     f"缺字段：{incomplete[:6]}")
+        # A temperature mentioned as a measurement condition ("at 73 °F")
+        # must never become the unit of a solubility/density value.
+        bad_units = [
+            k for k in ("solubility", "density", "vapor_pressure")
+            if isinstance(phys.get(k), dict) and phys[k].get("unit") in ("°F", "°C")
+        ]
+        report.check("M1", "溶解度/密度/蒸汽压单位不是温度", not bad_units,
+                     f"错标为温度单位：{bad_units}")
         groups = (functional.data or {}).get("functional_groups") or []
         report.check("M1", "官能团库 ≥45 种命中能力", len(groups) > 0,
                      "本分子零命中（可能 SMARTS 全写错）")
+        ghose = ((functional.data or {}).get("druglikeness") or {}).get("ghose")
+        if ghose:
+            report.check("M1", "Ghose 规则含四条标准判据",
+                         ghose.get("total") == 4
+                         and any("折射率" in c for c in ghose.get("criteria") or [])
+                         and any("原子数" in c for c in ghose.get("criteria") or []),
+                         f"实际判据：{ghose.get('criteria')}")
+        muegge = ((functional.data or {}).get("druglikeness") or {}).get("muegge")
+        if muegge:
+            report.check("M1", "Muegge 规则含九条标准判据",
+                         muegge.get("total") == 9,
+                         f"实际判据数：{muegge.get('total')}")
+        veber = ((functional.data or {}).get("druglikeness") or {}).get("veber")
+        if veber:
+            criteria = " ".join(veber.get("criteria") or [])
+            report.check("M1", "Veber 极性条件含 HBD+HBA 备选",
+                         "HBD+HBA" in criteria or "或" in criteria,
+                         f"实际判据：{criteria}")
+        lipinski = ((functional.data or {}).get("druglikeness") or {}).get("lipinski")
+        if lipinski and phys.get("hba_lipinski") is not None:
+            report.check("M1", "Lipinski 用原始 N+O 口径",
+                         "Lipinski 口径" in " ".join(lipinski.get("criteria") or []),
+                         f"实际判据：{lipinski.get('criteria')}")
 
         ontology = (functional.data or {}).get("ontology") or {}
         if ontology:
@@ -282,6 +342,35 @@ def check_run_artifact(report: Report, run_dir: Path) -> None:
         if pdb:
             report.check("M2", "PDB 落盘", (run_dir / pdb).exists(), str(run_dir / pdb))
 
+    # -- Chinese summaries must be auditable sentence by sentence
+    labels = run.get("labels")
+    if labels and labels.ok:
+        for key in ("function_summary_zh", "mechanism_summary_zh"):
+            summary = (labels.data or {}).get(key) or {}
+            sentences = summary.get("sentences") or []
+            coverage = summary.get("coverage") or {}
+            rewritten = coverage.get("sentences_rewritten") or 0
+            if not sentences:
+                # Empty sentences is a LEGITIMATE degradation: no source
+                # sentence matched a translation template (total>0,
+                # rewritten=0), or the label had no such section at all
+                # (total=0). Only "claiming rewrites but shipping none" is a
+                # real inconsistency worth failing on.
+                report.check(
+                    "M3", f"{key} 空句子与覆盖率一致", rewritten == 0,
+                    f"coverage 声称改写 {rewritten} 句但 sentences 为空")
+                continue
+            report.check("M3", f"{key} 有可溯源的句子", True)
+            for item in sentences:
+                has_index = (isinstance(item.get("source_index"), int)
+                             or bool(item.get("source_indices")))
+                if not has_index or not item.get("source_en") or not item.get("template"):
+                    report.check("M3", f"{key} 每句可溯源", False,
+                                 str(item)[:120])
+                    break
+            else:
+                report.check("M3", f"{key} 每句可溯源", True)
+
     # -- report artifacts
     report_step = run.get("report")
     if report_step and report_step.ok:
@@ -291,7 +380,18 @@ def check_run_artifact(report: Report, run_dir: Path) -> None:
         if html.exists():
             text = html.read_text(encoding="utf-8", errors="replace")
             report.check("M5", "HTML 内嵌 run-data", 'id="run-data"' in text)
-            report.check("M5", "HTML 含 3Dmol 引用或兜底", "3Dmol" in text or "3dmol" in text)
+            # A bare "3Dmol" substring always appears (console.js mentions it),
+            # so the old check could never fail. Demand an actual inline library
+            # (the bundle's UMD export), a CDN reference, or the explicit stub.
+            has_cdn = ("3dmol.csb.pitt.edu" in text
+                       or "cdn.jsdelivr.net/npm/3dmol" in text)
+            is_stub = "3Dmol: offline mode - using stub" in text
+            has_inline_lib = 'exports["3Dmol"]' in text and not is_stub
+            report.check("M5", "HTML 的 3Dmol 是真库、CDN 引用或标注的离线存根",
+                         has_inline_lib or has_cdn or is_stub,
+                         f"inline={has_inline_lib} cdn={has_cdn} stub={is_stub}")
+            report.check("M5", "3D 不可用时有无网兜底面板",
+                         'id="viewer-fallback"' in text)
             report.check("M5", "HTML 六个步骤都有锚点",
                          all(s["id"] in text for s in STEPS))
             # 打印必须是真展开，不是只留一句承诺
@@ -466,6 +566,9 @@ def main(argv: List[str] | None = None) -> int:
     parser.add_argument("--quick", action="store_true", help="只查契约，不联网跑模块")
     parser.add_argument("--stage", default="", help="只实跑这个阶段")
     args = parser.parse_args(argv)
+
+    if args.stage and args.stage not in {s["id"] for s in STEPS}:
+        parser.error(f"--stage 未知：{args.stage}；可选 {', '.join(s['id'] for s in STEPS)}")
 
     report = Report()
     check_reports(report)

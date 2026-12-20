@@ -24,11 +24,15 @@ import time
 from pathlib import Path
 from typing import List, Optional
 
+from biopredict import __version__ as PKG_VERSION
+
 from .contract import STEPS, StepResult
-from .pipeline import default_out_root, rerun_step, run_query
-from .molecule import display_name, identifiers, is_resolved
-from .cache import get_cache
+from .pipeline import rerun_step, run_query
+from .molecule import display_name, identifiers
+from .cache import get_cache, set_cache_enabled
 from .stages import get_registry
+
+STEPS_IDS = [s["id"] for s in STEPS]
 
 
 # --------------------------------------------------------------------------
@@ -178,11 +182,23 @@ def cmd_run(args: argparse.Namespace) -> int:
             input("按回车开始分析…")
         except EOFError:
             pass
-    
+
     config = load_config()
-    if config.getboolean("general", "enable_cache", fallback=True):
-        options["use_cache"] = True
-    
+    enable_cache = config.getboolean("general", "enable_cache", fallback=True)
+    if getattr(args, "no_cache", False):
+        enable_cache = False
+    set_cache_enabled(enable_cache)
+    options["use_cache"] = enable_cache
+
+    only = None
+    if args.only:
+        only = [s.strip() for s in args.only.split(",") if s.strip()]
+        unknown = [s for s in only if s not in STEPS_IDS]
+        if unknown:
+            print(f"--only 含未知步骤：{', '.join(unknown)}；可选：{', '.join(STEPS_IDS)}",
+                  file=sys.stderr)
+            return 2
+
     progress = ProgressDisplay()
     print(f"BioPredict：正在分析 {args.query!r} …", file=sys.stderr, flush=True)
     run = run_query(
@@ -191,7 +207,7 @@ def cmd_run(args: argparse.Namespace) -> int:
         out_root=Path(args.out) if args.out else None,
         options=options,
         on_step=progress.on_step,
-        only=args.only.split(",") if args.only else None,
+        only=only,
     )
     print(_summary(run))
     failed = [s for s in run.steps if not s.ok and not s.skipped]
@@ -203,7 +219,11 @@ def cmd_step(args: argparse.Namespace) -> int:
     if not (run_dir / "run.json").exists():
         print(f"找不到 {run_dir / 'run.json'}", file=sys.stderr)
         return 2
-    step = rerun_step(run_dir, args.step)
+    try:
+        step = rerun_step(run_dir, args.step)
+    except Exception as exc:
+        print(f"重跑 {args.step} 失败：{type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
     print(f"{step.index+1}. {step.title} → {_status(step)}  ({step.duration_ms} ms)")
     for warning in step.warnings:
         print(f"  ! {warning}")
@@ -318,7 +338,7 @@ def build_parser() -> argparse.ArgumentParser:
         prog="biopredict",
         description="BioPredict —— 药物分子六段分析流水线（官能团 / 三维 / 说明书 / 知识图谱 / 报告）",
     )
-    parser.add_argument("--version", action="version", version="BioPredict 0.2.0")
+    parser.add_argument("--version", action="version", version=f"BioPredict {PKG_VERSION}")
     sub = parser.add_subparsers(dest="command", required=True)
 
     # run command
@@ -334,7 +354,8 @@ def build_parser() -> argparse.ArgumentParser:
     # step command
     step_p = sub.add_parser("step", help="只重跑一个步骤")
     step_p.add_argument("--run-dir", required=True, help="已有运行目录")
-    step_p.add_argument("--step", required=True, help="步骤 id：input/functional/structure3d/labels/kg/report")
+    step_p.add_argument("--step", required=True, choices=STEPS_IDS,
+                        help="步骤 id：" + "/".join(STEPS_IDS))
     step_p.set_defaults(func=cmd_step)
 
     # show command
@@ -377,13 +398,6 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: Optional[List[str]] = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
-    
-    # Apply no-cache flag if set
-    if hasattr(args, 'no_cache') and args.no_cache:
-        config = load_config()
-        config.set("general", "enable_cache", "false")
-        # Don't save, just use for this run
-    
     return args.func(args)
 
 

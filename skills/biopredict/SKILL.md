@@ -21,11 +21,12 @@
 5. biopredict action="stages"                                  # 列出六步 id
 ```
 
-**验收纪律**：任何模块或渲染改动后，先 `doctor` 确认环境，再跑 selfcheck 做契约与反幻觉验收。`--quick` 不联网（12 项契约检查）；带 `--run-dir` 的完整模式会实跑各阶段（联网）：
+**验收纪律**：任何模块或渲染改动后，先 `doctor` 确认环境，再跑回归测试 + selfcheck 做契约与反幻觉验收。`--quick` 不联网（12 项契约检查）；带 `--run-dir` 的完整模式会实跑各阶段（联网）：
 
 ```powershell
 $env:PYTHONPATH="$PWD\python"
 $env:TEMP="$PWD\.tmp"; $env:TMP="$PWD\.tmp"
+.venv\Scripts\python.exe -m unittest discover -s tests -v   # 回归测试，纯标准库，不联网
 .venv\Scripts\python.exe -m biopredict.selfcheck --quick
 # 连同产物一起查（推荐每次改渲染层后）：
 .venv\Scripts\python.exe -m biopredict.selfcheck --run-dir artifacts\aspirin
@@ -45,7 +46,7 @@ $env:TEMP="$PWD\.tmp"; $env:TMP="$PWD\.tmp"
 | 1 | `functional` | 官能团识别（SMARTS 库）、环系统、物化性质（实测 vs 预测分标）、类药性五规则、化学本体（ChEBI/ClassyFire/MeSH/ATC）、结构警报（PAINS/Brenk/NIH） |
 | 2 | `structure3d` | 三维构象（PubChem 3D 优先，RDKit ETKDG + MMFF 兜底，两者 RMSD 交叉验证）、几何分析（Rg、asphericity、惯性分类）、3Dmol.js 可视化载荷、PDB 落盘 |
 | 3 | `labels` | DailyMed 说明书结构化抽取（适应症/机制/警告/禁忌/不良反应/相互作用）、PubChem+ChEMBL 类似药物检索、ATC 分类、两段可追溯的中文摘要 |
-| 4 | `kg` | 靶点（ChEMBL mechanism + OpenTargets）、机理链（ARAX/RTX-KG2，不可达则降级为 OpenTargets 证据）、**三类分开**的副作用（说明书 / FAERS / 图推理） |
+| 4 | `kg` | 靶点（ChEMBL mechanism + OpenTargets）、机理链（ARAX/RTX-KG2，不可达则降级为 OpenTargets 证据）、**三类分开**的副作用（说明书 / 不良事件计数 / 机制延伸候选） |
 | 5 | `report` | 自包含 HTML 控制台（六步 stepper、3Dmol 交互、副作用三分栏）+ PDF 报告 |
 
 ## 汇报规矩（不可违反）

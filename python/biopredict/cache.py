@@ -66,11 +66,36 @@ def lock_backend() -> str:
 # Configuration
 # --------------------------------------------------------------------------
 
-CACHE_DIR = Path(os.environ.get("BIOPREDICT_CACHE_DIR", "D:/github/Biopredict/.cache/http"))
-CACHE_DIR.mkdir(parents=True, exist_ok=True)
+def _default_cache_dir() -> Path:
+    """Portable cache location: env override, then repo-local, then user cache."""
+    env = os.environ.get("BIOPREDICT_CACHE_DIR")
+    if env:
+        return Path(env).expanduser()
+    root = Path(__file__).resolve().parents[2]
+    if (root / "python" / "biopredict").is_dir():
+        return root / ".cache" / "http"
+    return Path.home() / ".cache" / "biopredict" / "http"
+
+
+CACHE_DIR = _default_cache_dir()
 
 DEFAULT_TTL_SECONDS = 24 * 3600  # 24 hours
 MAX_CACHE_SIZE_MB = 500  # prune when exceeded
+
+# Runtime switch used by the CLI (--no-cache / config enable_cache). Kept
+# process-local: the cache is a performance layer, never a correctness layer.
+_cache_enabled = True
+
+
+def set_cache_enabled(enabled: bool) -> None:
+    """Enable or disable cache reads/writes for this process."""
+    global _cache_enabled
+    _cache_enabled = bool(enabled)
+
+
+def cache_enabled() -> bool:
+    """Whether cache lookups are currently enabled."""
+    return _cache_enabled
 
 
 # --------------------------------------------------------------------------
@@ -78,6 +103,9 @@ MAX_CACHE_SIZE_MB = 500  # prune when exceeded
 # --------------------------------------------------------------------------
 
 USER_AGENT = "BioPredict/0.1 (drug-analysis pipeline; contact: local user)"
+# Same cap as net.py: public API answers are a few MB; a runaway body must not
+# exhaust memory, and a truncated body is worse than a failed request.
+MAX_RESPONSE_BYTES = 64 * 1024 * 1024
 
 
 def _raw_open(
@@ -92,7 +120,10 @@ def _raw_open(
         hdrs.update(headers)
     req = urllib.request.Request(url, data=data, headers=hdrs)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read()
+        body = resp.read(MAX_RESPONSE_BYTES + 1)
+    if len(body) > MAX_RESPONSE_BYTES:
+        raise OSError(f"响应超过上限 {MAX_RESPONSE_BYTES} 字节")
+    return body
 
 
 def _raw_get_json(
@@ -149,19 +180,11 @@ def _raw_post_json(
     """Raw HTTP POST without cache."""
     body = json.dumps(payload).encode("utf-8")
     hdrs = {"Content-Type": "application/json"}
-    
-    def _open_post(url: str, *, data: Optional[bytes] = None, headers: Optional[Dict[str, str]] = None, timeout: int = 60) -> bytes:
-        hdrs_local = {"User-Agent": USER_AGENT, "Accept": "*/*"}
-        if headers:
-            hdrs_local.update(headers)
-        req = urllib.request.Request(url, data=data, headers=hdrs_local)
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return resp.read()
-    
     last: Optional[Exception] = None
     for attempt in range(retries + 1):
         try:
-            return json.loads(_open_post(url, data=body, headers=hdrs, timeout=timeout).decode("utf-8", "replace"))
+            raw = _raw_open(url, data=body, headers=hdrs, timeout=timeout)
+            return json.loads(raw.decode("utf-8", "replace"))
         except urllib.error.HTTPError as exc:
             last = exc
             if exc.code in (400, 401, 403, 404, 422):
@@ -258,7 +281,10 @@ class HTTPCache:
         self.max_size_bytes = max_size_mb * 1024 * 1024
         self._lock = threading.RLock()
         self._stats = CacheStats()
-        self._in_flight: Dict[str, threading.Event] = {}
+        # key -> (event, holder); holder is a one-element list written by the
+        # leader before setting the event, so followers can read the result
+        # reliably even when it is None (an uncached failure).
+        self._in_flight: Dict[str, Tuple[threading.Event, List[Any]]] = {}
         self._in_flight_lock = threading.Lock()
 
     def _cache_key(self, method: str, url: str, payload: Optional[Dict] = None) -> str:
@@ -392,23 +418,30 @@ class HTTPCache:
             return cached
 
         key = self._cache_key(method, url, payload)
-
-        # Deduplication: wait for in-flight request
-        event: Optional[threading.Event] = None
+        leader = False
         with self._in_flight_lock:
-            event = self._in_flight.get(key)
-            if event is None:
-                event = threading.Event()
-                self._in_flight[key] = event
+            pending = self._in_flight.get(key)
+            if pending is None:
+                pending = (threading.Event(), [])
+                self._in_flight[key] = pending
+                leader = True
+        event, holder = pending
 
-        if event.is_set():
-            # Another request completed while we waited
+        if not leader:
+            # Wait for the in-flight request. No timeout: the fetcher already
+            # has its own per-request timeout, and a premature fallback would
+            # defeat deduplication by issuing a second request.
+            event.wait()
+            result = holder[0] if holder else None
+            if result is not None:
+                return result
+            # The leader failed. A cached hit is possible if another caller
+            # populated the cache in the meantime; otherwise report the miss.
             cached, hit = self.get(url, method, payload, ttl)
-            if hit:
-                return cached
+            return cached if hit else None
 
         try:
-            # We are the first - do the fetch
+            # We are the leader - do the fetch once for everyone.
             response = fetcher()
             # Never cache a failure. ``None`` here means "the source did not
             # answer", and storing it with the normal 24 h TTL would freeze one
@@ -421,9 +454,14 @@ class HTTPCache:
                     self._stats.failures += 1
             return response
         finally:
+            # Publish the result to followers BEFORE removing the entry, so a
+            # follower that wakes up still sees the holder through its local
+            # reference regardless of when it reads.
+            holder.append(response if 'response' in locals() else None)
             event.set()
             with self._in_flight_lock:
-                self._in_flight.pop(key, None)
+                if self._in_flight.get(key) is pending:
+                    self._in_flight.pop(key, None)
 
     def stats(self) -> CacheStats:
         return self._stats
@@ -469,7 +507,7 @@ def cached_get_json(
 ) -> Optional[Any]:
     """Drop-in replacement for net.get_json with caching."""
     cache = get_cache()
-    if not use_cache:
+    if not use_cache or not cache_enabled():
         return _raw_get_json(url, timeout=timeout, retries=retries)
 
     def fetcher():
@@ -485,11 +523,13 @@ def cached_get_text(
     retries: int = 1,
     ttl: Optional[int] = None,
     use_cache: bool = True,
-) -> str:
+) -> Optional[str]:
     """Drop-in replacement for net.get_text with caching."""
     cache = get_cache()
-    if not use_cache:
-        return _raw_get_text(url, timeout=timeout, retries=retries) or ""
+    if not use_cache or not cache_enabled():
+        # Return None on failure like the cached path and net.get_text; an
+        # empty string would make strict=True look like a successful fetch.
+        return _raw_get_text(url, timeout=timeout, retries=retries)
 
     def fetcher():
         return _raw_get_text(url, timeout=timeout, retries=retries)
@@ -508,110 +548,13 @@ def cached_post_json(
 ) -> Optional[Any]:
     """Drop-in replacement for net.post_json with caching."""
     cache = get_cache()
-    if not use_cache:
+    if not use_cache or not cache_enabled():
         return _raw_post_json(url, payload, timeout=timeout, retries=retries)
 
     def fetcher():
         return _raw_post_json(url, payload, timeout=timeout, retries=retries)
 
     return cache.get_or_fetch(url, fetcher, "POST", payload, ttl=ttl)
-
-
-# --------------------------------------------------------------------------
-# Raw HTTP functions (no cache) - used by cache layer to avoid circular imports
-# --------------------------------------------------------------------------
-
-def _raw_open(
-    url: str,
-    *,
-    data: Optional[bytes] = None,
-    headers: Optional[Dict[str, str]] = None,
-    timeout: int = 30,
-) -> bytes:
-    hdrs = {"User-Agent": USER_AGENT, "Accept": "*/*"}
-    if headers:
-        hdrs.update(headers)
-    req = urllib.request.Request(url, data=data, headers=hdrs)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read()
-
-
-def _raw_get_json(
-    url: str,
-    *,
-    timeout: int = 30,
-    retries: int = 1,
-) -> Optional[Any]:
-    """Raw HTTP GET without cache - used by cache layer to avoid circular imports."""
-    last: Optional[Exception] = None
-    for attempt in range(retries + 1):
-        try:
-            return json.loads(_raw_open(url, timeout=timeout).decode("utf-8", "replace"))
-        except urllib.error.HTTPError as exc:
-            last = exc
-            if exc.code in (400, 401, 403, 404, 422):
-                break
-        except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
-            last = exc
-        if attempt < retries:
-            time.sleep(0.8 * (attempt + 1))
-    return None
-
-
-def _raw_get_text(
-    url: str,
-    *,
-    timeout: int = 30,
-    retries: int = 1,
-) -> Optional[str]:
-    """Raw HTTP GET text without cache."""
-    last: Optional[Exception] = None
-    for attempt in range(retries + 1):
-        try:
-            return _raw_open(url, timeout=timeout).decode("utf-8", "replace")
-        except urllib.error.HTTPError as exc:
-            last = exc
-            if exc.code in (400, 401, 403, 404, 422):
-                break
-        except (urllib.error.URLError, TimeoutError, OSError) as exc:
-            last = exc
-        if attempt < retries:
-            time.sleep(0.8 * (attempt + 1))
-    return None
-
-
-def _raw_post_json(
-    url: str,
-    payload: Any,
-    *,
-    timeout: int = 60,
-    retries: int = 0,
-) -> Optional[Any]:
-    """Raw HTTP POST without cache."""
-    body = json.dumps(payload).encode("utf-8")
-    hdrs = {"Content-Type": "application/json"}
-    
-    def _open_post(url: str, *, data: Optional[bytes] = None, headers: Optional[Dict[str, str]] = None, timeout: int = 60) -> bytes:
-        hdrs_local = {"User-Agent": USER_AGENT, "Accept": "*/*"}
-        if headers:
-            hdrs_local.update(headers)
-        req = urllib.request.Request(url, data=data, headers=hdrs_local)
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return resp.read()
-    
-    last: Optional[Exception] = None
-    for attempt in range(retries + 1):
-        try:
-            return json.loads(_open_post(url, data=body, headers=hdrs, timeout=timeout).decode("utf-8", "replace"))
-        except urllib.error.HTTPError as exc:
-            last = exc
-            if exc.code in (400, 401, 403, 404, 422):
-                break
-        except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
-            last = exc
-        if attempt < retries:
-            time.sleep(0.8 * (attempt + 1))
-    return None
 
 
 # --------------------------------------------------------------------------

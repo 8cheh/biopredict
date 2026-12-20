@@ -12,7 +12,6 @@ missing descriptor must not take the pipeline down.
 from __future__ import annotations
 
 import math
-from functools import lru_cache
 from typing import Any, Dict, List, Optional, Tuple
 
 try:
@@ -140,7 +139,7 @@ def physchem(mol: "Chem.Mol") -> Dict[str, Optional[float]]:
         "tpsa": None, "tpsa_method": None, "hbd": None, "hba": None,
         "rotatable_bonds": None, "rings": None, "aromatic_rings": None,
         "heavy_atoms": None, "fraction_csp3": None, "molar_refractivity": None,
-        "charge": None, "hba_lipinski": None,
+        "charge": None, "hba_lipinski": None, "hbd_lipinski": None,
     }
     if mol is None or not RDKIT_AVAILABLE:
         return out
@@ -162,6 +161,11 @@ def physchem(mol: "Chem.Mol") -> Dict[str, Optional[float]]:
     for key, getter in (
         ("hbd", Lipinski.NumHDonors),
         ("hba", Lipinski.NumHAcceptors),
+        # Lipinski's original counting: N-H/O-H bonds and N+O atoms. The
+        # SMARTS-based NumHDonors/NumHAcceptors above use a different
+        # pharmacophore definition (RDKit's own comment recommends NOCount
+        # for traditional Rule-of-Five numbers).
+        ("hbd_lipinski", Lipinski.NHOHCount),
         ("hba_lipinski", Lipinski.NOCount),
         ("rotatable_bonds", Lipinski.NumRotatableBonds),
         ("rings", rdMolDescriptors.CalcNumRings),
@@ -204,37 +208,73 @@ def druglikeness(mol: "Chem.Mol", phys: Optional[Dict[str, Any]] = None) -> Dict
         return None if raw is None else float(raw)
 
     mw, logp, hbd, hba, tpsa = v("mw"), v("logp"), v("hbd"), v("hba"), v("tpsa")
-    rot, heavy, mr = v("rotatable_bonds"), v("heavy_atoms"), v("molar_refractivity")
-    ar = v("aromatic_rings")
+    # Lipinski original convention: N-H/O-H bonds and N+O atoms.
+    hbd_lip, hba_lip = v("hbd_lipinski"), v("hba_lipinski")
+    rot, heavy, mr, rings = (v("rotatable_bonds"), v("heavy_atoms"),
+                             v("molar_refractivity"), v("rings"))
 
-    if None not in (mw, logp, hbd, hba):
-        out["lipinski"] = rule("Lipinski 五规则", [
+    if None not in (mw, logp, hbd_lip, hba_lip):
+        # `pass` here means ZERO violations. Lipinski's own convention allows
+        # one violation (poor absorption is flagged at >=2), which is why the
+        # report shows `violations/N` and the conclusion spells out failures.
+        out["lipinski"] = rule("Lipinski 五规则（pass=零违反；≤1 条违反仍属规则内）", [
             (f"MW {mw:.1f} ≤ 500", mw <= 500),
             (f"logP {logp:.2f} ≤ 5", logp <= 5),
-            (f"HBD {hbd:.0f} ≤ 5", hbd <= 5),
-            (f"HBA {hba:.0f} ≤ 10", hba <= 10),
+            (f"HBD {hbd_lip:.0f} ≤ 5（N-H/O-H，Lipinski 口径）", hbd_lip <= 5),
+            (f"HBA {hba_lip:.0f} ≤ 10（N+O，Lipinski 口径）", hba_lip <= 10),
         ])
-    if None not in (rot, tpsa):
-        out["veber"] = rule("Veber 规则", [
+    if None not in (rot, tpsa, hbd, hba):
+        # Veber 2002: rotatable bonds ≤10 AND (TPSA ≤140 OR total H-bond
+        # count ≤12). The old implementation required TPSA ≤140 alone.
+        out["veber"] = rule("Veber 规则（TPSA≤140 或 HBD+HBA≤12）", [
             (f"可旋转键 {rot:.0f} ≤ 10", rot <= 10),
-            (f"TPSA {tpsa:.1f} ≤ 140 Å²", tpsa <= 140),
+            (f"TPSA {tpsa:.1f} ≤ 140 Å² 或 HBD+HBA {hbd + hba:.0f} ≤ 12",
+             tpsa <= 140 or (hbd + hba) <= 12),
         ])
     if None not in (tpsa, logp):
         out["egan"] = rule("Egan 口服吸收", [
             (f"TPSA {tpsa:.1f} ≤ 131.6 Å²", tpsa <= 131.6),
             (f"logP {logp:.2f} ≤ 5.88", logp <= 5.88),
         ])
-    if None not in (mw, logp, rot):
+    if None not in (mw, logp, mr, heavy):
+        # Ghose 1999 standard filter (Ghose, Viswanadhan & Wendoloski, 1999):
+        # MW 160–480, logP −0.4–5.6, molar refractivity 40–130, atoms 20–70.
+        # `mr` was computed by physchem but previously unused, and the old
+        # implementation wrongly borrowed Veber's rotatable-bond criterion.
+        # The original count is TOTAL atoms (heavy + hydrogens); add explicit
+        # hydrogens on a copy to count them (GetTotalNumHs() is 0 on a
+        # hydrogen-suppressed mol, which would undercount aspirin as 13).
+        try:
+            total_atoms = float(Chem.AddHs(mol).GetNumAtoms())
+        except Exception:
+            total_atoms = heavy  # documented fallback
         out["ghose"] = rule("Ghose 类药性", [
             (f"MW {mw:.1f} 在 160–480", 160 <= mw <= 480),
             (f"logP {logp:.2f} 在 -0.4–5.6", -0.4 <= logp <= 5.6),
-            (f"可旋转键 {rot:.0f} ≤ 10", rot <= 10),
+            (f"摩尔折射率 {mr:.1f} 在 40–130", 40 <= mr <= 130),
+            (f"总原子数 {total_atoms:.0f} 在 20–70", 20 <= total_atoms <= 70),
         ])
-    if None not in (mw, rot):
-        out["muegge"] = rule("Muegge 类药性", [
-            (f"MW {mw:.1f} 在 200–600", 200 <= mw <= 600),
-            (f"可旋转键 {rot:.0f} ≤ 15", rot <= 15),
-        ])
+    if None not in (mw, logp, tpsa, rot, rings, hbd, hba):
+        # Muegge (Bayer) pharmacophore-point filter, 9 criteria (Muegge et al.
+        # 2001). The old implementation only checked MW and rotatable bonds.
+        # Carbon/heteroatom counts come from the molecule (heavy atoms only).
+        try:
+            carbon_count = sum(1 for a in mol.GetAtoms() if a.GetAtomicNum() == 6)
+            hetero_count = sum(1 for a in mol.GetAtoms() if a.GetAtomicNum() != 6)
+        except Exception:
+            carbon_count = hetero_count = None
+        if carbon_count is not None:
+            out["muegge"] = rule("Muegge 类药性", [
+                (f"MW {mw:.1f} 在 200–600", 200 <= mw <= 600),
+                (f"logP {logp:.2f} 在 -2–5", -2 <= logp <= 5),
+                (f"TPSA {tpsa:.1f} ≤ 150", tpsa <= 150),
+                (f"环数 {rings:.0f} ≤ 7", rings <= 7),
+                (f"碳原子数 {carbon_count:.0f} > 4", carbon_count > 4),
+                (f"杂原子数 {hetero_count:.0f} > 1", hetero_count > 1),
+                (f"可旋转键 {rot:.0f} ≤ 15", rot <= 15),
+                (f"HBA {hba:.0f} ≤ 10", hba <= 10),
+                (f"HBD {hbd:.0f} ≤ 5", hbd <= 5),
+            ])
     try:
         from rdkit.Chem.QED import qed
         out["qed"] = round(float(qed(mol)), 4)

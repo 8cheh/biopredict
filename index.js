@@ -208,8 +208,8 @@ function summarise(run, outDir) {
   const sideEffects = kg?.data?.side_effects ?? {}
   const counts = [
     ['说明书列明', sideEffects.from_labels?.length],
-    ['FAERS 报告', sideEffects.from_faers?.length],
-    ['图推理候选', sideEffects.from_kg?.length],
+    ['不良事件计数', sideEffects.from_faers?.length],
+    ['机制延伸候选', sideEffects.from_kg?.length],
   ].filter(([, n]) => typeof n === 'number' && n > 0)
   if (counts.length) {
     lines.push('副作用三类：' + counts.map(([k, n]) => `${k} ${n} 条`).join('，'))
@@ -389,7 +389,7 @@ export async function apply(ctx) {
       '用户要分析某个药物的性质/机理/副作用，或要一份药物可视化报告时，用 biopredict 工具（先 action=doctor 自检，再 action=run）。',
       '流水线六步：' + STAGES.map(s => `${s.index}.${s.id}`).join(' → ') + '。',
       '汇报规矩：只引用工具输出里出现过的数字；预测值必须说明算法（Crippen/TPSA/ETKDG）；',
-      '副作用必须区分说明书列明、FAERS 报告计数、图推理候选三类；数据源没给的一律说「未获取」，不要用记忆补。',
+      '副作用必须区分说明书列明、不良事件计数（OpenTargets 显著性筛选 / openFDA 原始报告，均非发生率）、机制延伸候选三类；数据源没给的一律说「未获取」，不要用记忆补。',
     ].join('\n'),
   })
 

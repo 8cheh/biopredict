@@ -31,7 +31,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from biopredict import descriptors as D
 from biopredict import net
-from biopredict.contract import StepClock, blank_step
+from biopredict.contract import StepClock, StepResult, blank_step
 from biopredict.molecule import display_name
 
 # --------------------------------------------------------------------------
@@ -663,9 +663,18 @@ def _traceable_zh(sentences: List[str], section_title: str) -> Dict[str, Any]:
     merged: List[Dict[str, Any]] = []
     for item in items:
         if merged and merged[-1]["zh"].endswith(("为", "如下")) and item["template"].startswith("I"):
-            merged[-1]["zh"] = merged[-1]["zh"] + "：" + item["zh"]
-            merged[-1]["source_en"] = merged[-1]["source_en"] + " " + item["source_en"]
-            merged[-1]["template"] = merged[-1]["template"] + "+" + item["template"]
+            # Merge the lead-in with the following indication sentence. Keep
+            # BOTH source indices so the console can truthfully say the text
+            # came from original sentences #1 and #2, not just #1.
+            prev = merged[-1]
+            prev["zh"] = prev["zh"] + "：" + item["zh"]
+            prev["source_en"] = prev["source_en"] + " " + item["source_en"]
+            prev["template"] = prev["template"] + "+" + item["template"]
+            prev["source_indices"] = sorted(set(
+                list(prev.get("source_indices") or [prev["source_index"]])
+                + [item["source_index"]]
+            ))
+            prev["source_index"] = prev["source_indices"][0]
             continue
         merged.append(item)
     text = "".join(item["zh"] + "。" for item in merged)

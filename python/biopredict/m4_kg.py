@@ -26,18 +26,18 @@ OpenTargets (integrates genetics/expression/literature), ARAX over RTX-KG2
 from __future__ import annotations
 
 import json
-import statistics
-
 import re
+import statistics
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import Any, Dict, List, Optional, Tuple
 
 from .contract import blank_step, StepClock
-from .net import get_json, get_text, post_json, post_json_ex, q
+from .net import get_json, post_json, post_json_ex, q
 
 CHEMBL = "https://www.ebi.ac.uk/chembl/api/data"
 OPENTARGETS = "https://api.platform.opentargets.org/api/v4/graphql"
-ARAX = "https://arax.ncats.io/api/arax/v1.4/query"
+ARAX_HOST = "https://arax.transltr.io"
+ARAX = f"{ARAX_HOST}/api/arax/v1.4/query"
 OPENFDA_EVENT = "https://api.fda.gov/drug/event.json"
 
 # Two different things wear the same "FAERS" name, and confusing them would be
@@ -439,30 +439,55 @@ def side_effects_from_opentargets(ot_drug: Dict[str, Any]) -> List[Dict[str, Any
     return out
 
 
-def arax_probe_detail(curie: str) -> Tuple[bool, str]:
-    """Probe ARAX and report *why* it failed, including the server's own words.
-
-    ARAX answers 400 with a JSON body whose ``description`` holds a server-side
-    traceback. Reading only the status would reduce a real outage to "no data",
-    so the error body is parsed and its traceback tail is surfaced.
-    """
-    payload = {
-        "message": {"query_graph": {"nodes": {"n0": {"ids": [curie]}}, "edges": {}}},
+def _arax_payload(curie: str, target_category: str, predicate: str) -> Dict[str, Any]:
+    return {
+        "message": {
+            "query_graph": {
+                "nodes": {
+                    "n0": {"ids": [curie]},
+                    "n1": {"categories": [target_category]},
+                },
+                "edges": {
+                    "e0": {"subject": "n0", "object": "n1", "predicates": [predicate]},
+                },
+            }
+        },
         "submitter": "biopredict",
         "stream_progress": False,
     }
-    result, error = post_json_ex(ARAX, payload, timeout=60, retries=0)
+
+
+def arax_fetch(curie: str, target_category: str = "biolink:Disease",
+               predicate: str = "biolink:treats",
+               timeout: int = 150) -> Tuple[Dict[str, Any], bool, str]:
+    """Run one TRAPI query; return (knowledge graph, ok, failure detail).
+
+    The same query is used for the probe and the real fetch: ARAX rejects
+    malformed query graphs with HTTP 400 even when it is otherwise up, so a
+    probe must be something the service can actually answer.
+    """
+    payload = _arax_payload(curie, target_category, predicate)
+    # The ARAX call is the slowest in the pipeline and its queries are unique
+    # per request, so the cache adds nothing; it also must not memoize a
+    # transient server failure as the answer for this CURIE.
+    result, error = post_json_ex(ARAX, payload, timeout=timeout, retries=0)
     if isinstance(result, dict):
-        graph = ((result.get("message") or {}).get("knowledge_graph") or {})
-        if graph.get("nodes"):
-            return True, f"{len(graph['nodes'])} 个节点"
+        message = result.get("message") or {}
+        graph = message.get("knowledge_graph") or {}
+        kg = {
+            "nodes": graph.get("nodes") or {},
+            "edges": graph.get("edges") or {},
+            "auxiliary_graphs": message.get("auxiliary_graphs") or {},
+        }
         description = str(result.get("description") or "")
+        if kg["nodes"] or kg["edges"]:
+            return kg, True, ""
         if description:
-            return False, "服务端返回错误：" + _traceback_tail(description)
-        return False, "响应中没有知识图谱节点"
+            return kg, False, "服务端返回错误：" + _traceback_tail(description)
+        return kg, False, "响应中没有知识图谱节点"
 
     if error is None:
-        return False, "请求失败：无响应"
+        return {}, False, "请求失败：无响应"
 
     # HTTP 400 with a JSON body is the shape ARAX actually returns when a KP is
     # misconfigured; pull the useful fragment out of its description field.
@@ -483,15 +508,15 @@ def arax_probe_detail(curie: str) -> Tuple[bool, str]:
         detail = error.summary(200)
 
     if detail:
-        return False, f"HTTP {error.status or '—'}：" + _traceback_tail(detail)
-    return False, f"HTTP {error.status or '—'} 无错误体"
+        return {}, False, f"HTTP {error.status or '—'}：" + _traceback_tail(detail)
+    return {}, False, f"HTTP {error.status or '—'} 无错误体"
 
 
 def _traceback_tail(text: str, limit: int = 200) -> str:
     """The informative end of a server traceback.
 
-    The last frames name the actual failure (``KeyError: 'infores:rtx-kg2'``);
-    the first frames are just dispatcher scaffolding.
+    The last frames name the actual failure; the first frames are just
+    dispatcher scaffolding.
     """
     cleaned = " ".join(str(text).split())
     marker = "KeyError"
@@ -501,37 +526,10 @@ def _traceback_tail(text: str, limit: int = 200) -> str:
     return cleaned[-limit:]
 
 
-def arax_query(curie: str, target_category: str, predicate: str = "biolink:treats",
-               timeout: int = 75) -> Dict[str, Any]:
-    """Ask RTX-KG2 what this drug connects to.
-
-    TRAPI 1.6 shape. Returns the knowledge graph plus the original query graph,
-    so callers can attribute each edge back to a query their response satisfied.
-    """
-    payload = {
-        "message": {
-            "query_graph": {
-                "nodes": {
-                    "n0": {"ids": [curie]},
-                    "n1": {"categories": [target_category]},
-                },
-                "edges": {
-                    "e0": {"subject": "n0", "object": "n1", "predicates": [predicate]},
-                },
-            }
-        },
-        "submitter": "biopredict",
-        "stream_progress": False,
-    }
-    data = post_json(ARAX, payload, timeout=timeout, retries=0)
-    if not isinstance(data, dict):
-        return {}
-    message = data.get("message") or {}
-    return {
-        "nodes": (message.get("knowledge_graph") or {}).get("nodes") or {},
-        "edges": (message.get("knowledge_graph") or {}).get("edges") or {},
-        "auxiliary_graphs": message.get("auxiliary_graphs") or {},
-    }
+def _http_status_of(attempt: str) -> Optional[int]:
+    """The HTTP code quoted in one ARAX attempt message, if any."""
+    match = re.search(r"HTTP (\d{3})", attempt)
+    return int(match.group(1)) if match else None
 
 
 def curie_for(record: Dict[str, Any]) -> List[str]:
@@ -553,7 +551,9 @@ def build_mechanism_chain(kg: Dict[str, Any], drug_label: str) -> List[Dict[str,
     """Flatten RTX-KG2's graph into directed, attributed edges.
 
     Only edges present in the response become rows. Node identifiers are kept as
-    returned, so a reader can look each one up.
+    returned, so a reader can look each one up. The one-hop query can also
+    return edges that do not touch the drug (neighbour-to-neighbour edges from
+    the returned subgraph); those say nothing about this drug and are dropped.
     """
     nodes = kg.get("nodes") or {}
     edges = kg.get("edges") or {}
@@ -571,11 +571,31 @@ def build_mechanism_chain(kg: Dict[str, Any], drug_label: str) -> List[Dict[str,
                 return category.split(":", 1)[1]
         return str(node_id)
 
+    # The drug node is the one whose name matches the label we were given, or
+    # (when no name matches) the most frequently occurring endpoint.
+    endpoint_counts: Dict[str, int] = {}
+    for edge in edges.values():
+        for key in ("subject", "object"):
+            node_id = str(edge.get(key) or "")
+            if node_id:
+                endpoint_counts[node_id] = endpoint_counts.get(node_id, 0) + 1
+    drug_node = ""
+    wanted = str(drug_label or "").strip().casefold()
+    if wanted:
+        for node_id in endpoint_counts:
+            if str((nodes.get(node_id) or {}).get("name") or "").strip().casefold() == wanted:
+                drug_node = node_id
+                break
+    if not drug_node and endpoint_counts:
+        drug_node = max(endpoint_counts, key=endpoint_counts.get)
+
     out: List[Dict[str, Any]] = []
-    for edge_id, edge in edges.items():
+    for edge in edges.values():
         subject = str(edge.get("subject") or "")
         obj = str(edge.get("object") or "")
         if not subject or not obj:
+            continue
+        if drug_node and drug_node not in (subject, obj):
             continue
         predicate = str(edge.get("predicate") or "")
         sources = edge.get("sources") or []
@@ -585,15 +605,36 @@ def build_mechanism_chain(kg: Dict[str, Any], drug_label: str) -> List[Dict[str,
                 resource = source.get("resource_roled_id") or source.get("resource_id")
                 if resource:
                     source_names.append(str(resource))
+        attributes = edge.get("attributes")
+        # Keep the direction the graph states (subject --predicate--> object):
+        # swapping an edge because the drug is the object would silently invert
+        # the assertion, so which end is the drug is recorded instead.
+        #
+        # ARAX answers a treats query with treats edges *plus* literature
+        # co-occurrence edges, which are symmetric and say nothing about
+        # treatment. They are not kept in the mechanism chain at all: mixing
+        # them in would make "aspirin ↔ asthma" read as a mechanism.
+        predicate_name = predicate.replace("biolink:", "") if predicate else "related_to"
+        is_symmetric = predicate_name in ("occurs_together_in_literature_with",
+                                          "coexists_with", "correlated_with",
+                                          "associated_with")
+        if is_symmetric:
+            continue
         out.append({
             "from": node_label(subject),
             "from_id": subject,
-            "relation": predicate.replace("biolink:", "") if predicate else "related_to",
+            "relation": predicate_name,
             "to": node_label(obj),
             "to_id": obj,
+            "drug_role": ("subject" if subject == drug_node
+                          else ("object" if obj == drug_node else "")),
             "source": "RTX-KG2 via ARAX" + (f" ({', '.join(source_names[:2])})" if source_names else ""),
-            "url": "https://arax.ncats.io/",
-            "confidence": str(edge.get("attributes") and "attributes" or "graph"),
+            "url": f"{ARAX_HOST}/",
+            # "attributes" only says the edge carries extra attributes, not
+            # that anyone scored it; the word confidence invites the second read.
+            "provenance_detail": (
+                f"{len(attributes)} 条边属性" if isinstance(attributes, list) and attributes
+                else "仅图谱结构"),
         })
     return out[:40]
 
@@ -943,25 +984,21 @@ def run(record: Dict[str, Any], ctx: Dict[str, Any]) -> Any:
         curies = curie_for(record)
         working_curie = ""
         arax_errors: List[str] = []
+        kg: Dict[str, Any] = {}
         for curie in curies:
             try:
-                ok, detail = arax_probe_detail(curie)
+                kg, ok, detail = arax_fetch(curie)
             except Exception as exc:
-                ok, detail = False, f"{type(exc).__name__}: {exc}"
+                kg, ok, detail = {}, False, f"{type(exc).__name__}: {exc}"
             if ok:
                 working_curie = curie
                 break
             arax_errors.append(f"{curie}: {detail}")
         if working_curie:
-            kg = {}
-            try:
-                kg = arax_query(working_curie, "biolink:Disease", "biolink:treats")
-            except Exception as exc:
-                step.warn(f"ARAX 查询 {working_curie} 失败：{exc}")
             chain = build_mechanism_chain(kg, name)
             if chain:
                 kg_source = f"RTX-KG2 via ARAX（{working_curie}）"
-                step.add_evidence("RTX-KG2 / ARAX", "https://arax.ncats.io/",
+                step.add_evidence("RTX-KG2 / ARAX", f"{ARAX_HOST}/",
                                   f"{len(chain)} 条图谱边")
             else:
                 step.warn("ARAX 返回了节点但无 treats 边，机理链为空")
@@ -972,7 +1009,7 @@ def run(record: Dict[str, Any], ctx: Dict[str, Any]) -> Any:
             for message in arax_errors[:3]:
                 step.warn(f"ARAX 探针失败：{message}")
             for message in arax_errors[:2]:
-                step.add_evidence('RTX-KG2 / ARAX', 'https://arax.ncats.io/', '探针失败：' + message)
+                step.add_evidence('RTX-KG2 / ARAX', f'{ARAX_HOST}/', '探针失败：' + message)
             step.warn(
                 "RTX-KG2/ARAX 不可用，机理链降级：改用 OpenTargets + ChEMBL 证据，"
                 "不构造未经证实的通路")
@@ -1101,6 +1138,8 @@ def run(record: Dict[str, Any], ctx: Dict[str, Any]) -> Any:
             "pathways": pathways[:10],
             "opentargets": {
                 "name": ot_drug.get("name"),
+                # `isApproved` is not in the live OpenTargets drug schema;
+                # expose null rather than inventing a value.
                 "is_approved": ot_drug.get("isApproved"),
                 "max_phase": ot_drug.get("maximumClinicalStage"),
                 "drug_type": ot_drug.get("drugType"),
@@ -1112,11 +1151,17 @@ def run(record: Dict[str, Any], ctx: Dict[str, Any]) -> Any:
             "arax_diagnosis": {
                 "reachable": bool(working_curie),
                 "attempts": arax_errors[:4] if not working_curie else [],
-                "status": 400 if (arax_errors and "HTTP 400" in arax_errors[0]) else None,
+                "status": (_http_status_of(arax_errors[0])
+                           if arax_errors and not working_curie else None),
             },
             "working_curie": working_curie,
             "side_effects": {
                 "from_labels": from_labels,
+            # ARAX returns both treats edges and literature co-occurrence
+            # edges; only the first kind reaches the chain.
+            "from_kg_edges": {
+                "treats": sum(1 for c in chain if c.get("relation") == "treats"),
+            },
                 # Keep both independent representations. The legacy from_faers
                 # remains the preferred set for old report consumers.
                 "from_faers": (ot_adverse or faers)[:20],
@@ -1219,9 +1264,13 @@ def _confidence(
         mech_basis = "机制来自 ChEMBL/OpenTargets 的直接记录（非图推理）"
         if derived:
             mech_basis += f"；其中 {len(derived)} 条由一次多靶点声明派生"
+        if not working_curie:
+            mech_basis += "；ARAX/RTX-KG2 无可用查询入口，未做图谱推理"
     else:
         mech_conf = "low"
         mech_basis = "无可用机制证据"
+        if not working_curie:
+            mech_basis += "（ARAX/RTX-KG2 无可用查询入口）"
 
     buckets = sum(1 for b in (from_labels, faers) if b)
     if faers_kind == "opentargets_filtered":

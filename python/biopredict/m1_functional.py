@@ -30,7 +30,7 @@ from .descriptors import (
     physchem,
     scaffold,
 )
-from .net import get_json, pug, q, round_sig
+from .net import get_json, q, round_sig
 
 # --------------------------------------------------------------------------
 # functional-group library
@@ -332,6 +332,9 @@ PUGVIEW_HEADINGS = [
     ("Refractive Index", "refractive_index", ""),
     ("Flash Point", "flash_point", "°C"),
 ]
+# Headings whose measured quantity IS a temperature. For every other heading a
+# temperature in the text is a measurement condition, not the reported unit.
+TEMPERATURE_HEADINGS = {"Melting Point", "Boiling Point", "Flash Point"}
 
 
 def _pugview_sections(cid: int) -> List[Dict[str, Any]]:
@@ -426,7 +429,10 @@ def measured_properties(cid: int, title: str) -> Dict[str, Dict[str, Any]]:
         # PubChem lists many values in °F with the unit only inside the string.
         # Relabelling a Fahrenheit reading as °C would be a silent 100+ unit
         # error, so detect the unit from the text itself.
-        detected = _unit_from_text(clipped, unit or default_unit)
+        detected = _unit_from_text(
+            clipped, unit or default_unit,
+            temperature_is_value=heading in TEMPERATURE_HEADINGS,
+        )
         found[key] = {
             "label": heading,
             "value": clipped,
@@ -438,13 +444,35 @@ def measured_properties(cid: int, title: str) -> Dict[str, Dict[str, Any]]:
     return found
 
 
-def _unit_from_text(text: str, fallback: str) -> str:
-    """Take the unit from the value string when it states one."""
+def _unit_from_text(text: str, fallback: str, temperature_is_value: bool = True) -> str:
+    """Take the unit from the value string when it states one.
+
+    `temperature_is_value` distinguishes two situations that the old code
+    conflated and silently mislabelled:
+
+    * Melting/boiling/flash point: the °F/°C IS the measured quantity, so a
+      temperature found in the string must win over the fallback unit.
+    * Solubility / density / vapor pressure: the °F/°C is only the *condition*
+      ("less than 1 mg/mL at 73 °F"), NOT the measured quantity. There the
+      concentration/pressure unit in the string must win, and a temperature
+      must never replace it.
+
+    The aspirin artifact used to report solubility unit=°F for a value of
+    "less than 1 mg/mL at 73 °F" — a textbook silent unit error.
+    """
     lowered = text.lower()
+    temperature = None
     if "°f" in lowered or "deg f" in lowered or " fahrenheit" in lowered:
-        return "°F"
-    if "°c" in lowered or "deg c" in lowered or "celsius" in lowered:
-        return "°C"
+        temperature = "°F"
+    elif "°c" in lowered or "deg c" in lowered or "celsius" in lowered:
+        temperature = "°C"
+
+    # For temperature-type headings the temperature IS the value and must win
+    # over secondary conditions such as "at 760 mmHg".
+    if temperature_is_value and temperature:
+        return temperature
+
+    # Units that describe a non-temperature quantity, in priority order.
     if "mg/ml" in lowered:
         return "mg/mL"
     if "g/ml" in lowered:
@@ -453,8 +481,10 @@ def _unit_from_text(text: str, fallback: str) -> str:
         return "mmHg"
     if "g/cm" in lowered:
         return "g/cm³"
-    if "mol/l" in lowered or "m " == lowered[:2]:
+    if "mol/l" in lowered:
         return "mol/L"
+    # Non-temperature heading with a detected temperature: keep the declared
+    # fallback (the temperature is only a measurement condition).
     return fallback
 
 
@@ -539,6 +569,7 @@ def permeability_heuristics(phys: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
         out["oral_absorption"] = {
             "label": "口服吸收（Egan 规则）",
             "value": "很可能良好" if egan_ok else "可能受限",
+            "unit": "",  # categorical, no physical unit
             "basis": "heuristic",
             "method": f"Egan：TPSA {tpsa:.1f} ≤ 131.6 且 logP {logp:.2f} ≤ 5.88",
             "source_url": "",
@@ -548,6 +579,7 @@ def permeability_heuristics(phys: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
         out["bbb_penetration"] = {
             "label": "血脑屏障通透（启发式）",
             "value": "较可能透过" if bbb_ok else "较难透过",
+            "unit": "",  # categorical, no physical unit
             "basis": "heuristic",
             "method": (f"常用经验阈值：TPSA ≤ 90（当前 {tpsa:.1f}）、HBD ≤ 3（{hbd:.0f}）、"
                        f"MW ≤ 450（{mw:.1f}）、logP ≥ 1（{logp if logp is not None else '—'}）"),
@@ -915,6 +947,18 @@ def ring_systems(mol) -> List[Dict[str, Any]]:
 # stage
 # --------------------------------------------------------------------------
 
+def _looks_like_registry_id(text: str) -> bool:
+    """True for CAS numbers, numeric registry IDs, and identifier prefixes."""
+    upper = text.upper().strip()
+    if not upper:
+        return True
+    if re.fullmatch(r"[\d\s\-\.]+", upper):
+        return True
+    if re.fullmatch(r"(CAS|EC|EINECS|UNII|CHEBI|CHEMBL|DTXSID|NSC|HSDB|RN|ID)[\s:\-]?[\w\-\.]+", upper):
+        return True
+    return upper.startswith(("UNII:", "CHEBI:", "CHEMBL", "DTXSID", "NSC", "EINECS", "HSDB"))
+
+
 def english_name_for(record: Dict[str, Any]) -> str:
     """A name the Western ontology services will actually match.
 
@@ -932,9 +976,7 @@ def english_name_for(record: Dict[str, Any]) -> str:
         text = str(synonym).strip()
         if not text or not text.isascii():
             continue
-        # skip registry numbers and identifiers
-        if re.fullmatch(r"[\d\-\.]+", text) or text.upper().startswith(
-                ("UNII:", "CHEBI:", "CHEMBL", "DTXSID", "NSC", "EINECS", "HSDB")):
+        if _looks_like_registry_id(text):
             continue
         if len(text) >= 3:
             return text
@@ -1047,6 +1089,8 @@ def run(record: Dict[str, Any], ctx: Dict[str, Any]) -> Any:
             ("heavy_atoms", "重原子数", "", "RDKit"),
             ("fraction_csp3", "sp³ 碳比例", "", "RDKit CalcFractionCSP3"),
             ("molar_refractivity", "摩尔折射率", "", "RDKit Crippen MolMR"),
+            ("hbd_lipinski", "氢键给体数（Lipinski 口径）", "", "RDKit Lipinski.NHOHCount（N-H/O-H 键数）"),
+            ("hba_lipinski", "氢键受体数（Lipinski 口径）", "", "RDKit Lipinski.NOCount（N+O 原子数）"),
         ]
         for key, label, unit, method in computed:
             value = raw_phys.get(key)
@@ -1196,7 +1240,7 @@ def run(record: Dict[str, Any], ctx: Dict[str, Any]) -> Any:
                 "pKa 无开源预测器；此处只给按官能团的近似区间，不冒充预测值",
             ],
         }
-        for group in groups[:1]:
+        if groups:
             step.add_evidence("local:rdkit", "",
                               f"命中 {len(groups)} 类官能团，SMARTS 库 {len(FUNCTIONAL_GROUPS)} 种")
         measured_count = sum(1 for v in phys.values() if v.get("basis") == "measured")

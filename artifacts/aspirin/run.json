@@ -104,85 +104,52 @@
             "result": "hit",
             "detail": "PubChem 名称命中 1 个 CID: [2244]"
           }
-        ],
-        "identifiers": [
-          {
-            "label": "PubChem CID",
-            "value": "2244",
-            "url": "https://pubchem.ncbi.nlm.nih.gov/compound/2244"
-          },
-          {
-            "label": "ChEMBL",
-            "value": "CHEMBL25",
-            "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL25/"
-          },
-          {
-            "label": "ChEBI",
-            "value": "15365",
-            "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=15365"
-          },
-          {
-            "label": "RxNorm",
-            "value": "1191",
-            "url": "https://mor.nlm.nih.gov/RxNav/search?searchBy=RXCUI&searchTerm=1191"
-          },
-          {
-            "label": "UNII",
-            "value": "R16CO5Y76E",
-            "url": "https://precision.fda.gov/uniisearch/srs/unii/R16CO5Y76E"
-          },
-          {
-            "label": "InChIKey",
-            "value": "BSYNRYMUTXBXSQ-UHFFFAOYSA-N",
-            "url": "https://pubchem.ncbi.nlm.nih.gov/#query=BSYNRYMUTXBXSQ-UHFFFAOYSA-N"
-          }
-        ],
-        "svg": "<svg version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='340px' height='260px' viewBox='0 0 340 260'>\n<!-- END OF HEADER -->\n<rect style='opacity:1.0;fill:#FFFFFF;stroke:none' width='340.0' height='260.0' x='0.0' y='0.0'> </rect>\n<path class='bond-0 atom-0 atom-1' d='M 319.4,178.1 L 274.6,137.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 278.5,141.2 L 283.9,115.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 283.9,115.9 L 289.3,90.6' style='fill:none;fill-rule:evenodd;stroke:#FF0000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 269.7,139.3 L 275.1,114.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 275.1,114.0 L 280.5,88.7' style='fill:none;fill-rule:evenodd;stroke:#FF0000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-1 atom-3' d='M 274.6,137.7 L 250.9,145.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-1 atom-3' d='M 250.9,145.4 L 227.1,153.1' style='fill:none;fill-rule:evenodd;stroke:#FF0000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 207.4,147.4 L 189.9,131.6' style='fill:none;fill-rule:evenodd;stroke:#FF0000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 189.9,131.6 L 172.5,115.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 172.5,115.9 L 185.1,56.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 164.7,108.9 L 175.1,60.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 185.1,56.9 L 140.3,16.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-7' d='M 140.3,16.5 L 82.9,35.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-7' d='M 138.1,26.7 L 90.7,42.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-7 atom-7 atom-8' d='M 82.9,35.1 L 70.3,94.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-8 atom-8 atom-9' d='M 70.3,94.0 L 115.1,134.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-8 atom-8 atom-9' d='M 80.3,90.8 L 117.3,124.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-9 atom-9 atom-10' d='M 115.1,134.4 L 102.5,193.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-10 atom-10 atom-11' d='M 97.5,195.0 L 116.0,211.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-10 atom-10 atom-11' d='M 116.0,211.7 L 134.4,228.3' style='fill:none;fill-rule:evenodd;stroke:#FF0000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-10 atom-10 atom-11' d='M 103.6,188.3 L 122.0,204.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-10 atom-10 atom-11' d='M 122.0,204.9 L 140.5,221.6' style='fill:none;fill-rule:evenodd;stroke:#FF0000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-11 atom-10 atom-12' d='M 102.5,193.4 L 78.7,201.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-11 atom-10 atom-12' d='M 78.7,201.1 L 54.9,208.8' style='fill:none;fill-rule:evenodd;stroke:#FF0000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-12 atom-9 atom-4' d='M 115.1,134.4 L 172.5,115.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 276.9,139.7 L 274.6,137.7 L 273.4,138.1' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 184.4,59.8 L 185.1,56.9 L 182.8,54.9' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 142.5,18.5 L 140.3,16.5 L 137.4,17.4' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 85.8,34.1 L 82.9,35.1 L 82.3,38.0' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 71.0,91.1 L 70.3,94.0 L 72.6,96.0' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 103.1,190.5 L 102.5,193.4 L 101.3,193.8' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-2' d='M 279.4 78.8\nQ 279.4 74.7, 281.4 72.4\nQ 283.4 70.1, 287.2 70.1\nQ 291.0 70.1, 293.0 72.4\nQ 295.1 74.7, 295.1 78.8\nQ 295.1 82.9, 293.0 85.3\nQ 291.0 87.6, 287.2 87.6\nQ 283.5 87.6, 281.4 85.3\nQ 279.4 82.9, 279.4 78.8\nM 287.2 85.7\nQ 289.8 85.7, 291.2 84.0\nQ 292.7 82.2, 292.7 78.8\nQ 292.7 75.4, 291.2 73.7\nQ 289.8 72.0, 287.2 72.0\nQ 284.6 72.0, 283.2 73.7\nQ 281.8 75.4, 281.8 78.8\nQ 281.8 82.2, 283.2 84.0\nQ 284.6 85.7, 287.2 85.7\n' fill='#FF0000'/>\n<path class='atom-3' d='M 209.4 156.3\nQ 209.4 152.2, 211.4 149.9\nQ 213.5 147.6, 217.2 147.6\nQ 221.0 147.6, 223.1 149.9\nQ 225.1 152.2, 225.1 156.3\nQ 225.1 160.5, 223.0 162.8\nQ 221.0 165.2, 217.2 165.2\nQ 213.5 165.2, 211.4 162.8\nQ 209.4 160.5, 209.4 156.3\nM 217.2 163.2\nQ 219.9 163.2, 221.3 161.5\nQ 222.7 159.7, 222.7 156.3\nQ 222.7 153.0, 221.3 151.3\nQ 219.9 149.6, 217.2 149.6\nQ 214.6 149.6, 213.2 151.3\nQ 211.8 152.9, 211.8 156.3\nQ 211.8 159.8, 213.2 161.5\nQ 214.6 163.2, 217.2 163.2\n' fill='#FF0000'/>\n<path class='atom-11' d='M 139.4 233.9\nQ 139.4 229.8, 141.4 227.5\nQ 143.5 225.2, 147.3 225.2\nQ 151.0 225.2, 153.1 227.5\nQ 155.1 229.8, 155.1 233.9\nQ 155.1 238.0, 153.1 240.4\nQ 151.0 242.7, 147.3 242.7\nQ 143.5 242.7, 141.4 240.4\nQ 139.4 238.0, 139.4 233.9\nM 147.3 240.8\nQ 149.9 240.8, 151.3 239.1\nQ 152.7 237.3, 152.7 233.9\nQ 152.7 230.5, 151.3 228.8\nQ 149.9 227.1, 147.3 227.1\nQ 144.7 227.1, 143.2 228.8\nQ 141.8 230.5, 141.8 233.9\nQ 141.8 237.3, 143.2 239.1\nQ 144.7 240.8, 147.3 240.8\n' fill='#FF0000'/>\n<path class='atom-12' d='M 20.4 203.5\nL 22.7 203.5\nL 22.7 210.8\nL 31.4 210.8\nL 31.4 203.5\nL 33.8 203.5\nL 33.8 220.6\nL 31.4 220.6\nL 31.4 212.7\nL 22.7 212.7\nL 22.7 220.6\nL 20.4 220.6\nL 20.4 203.5\n' fill='#FF0000'/>\n<path class='atom-12' d='M 37.3 212.0\nQ 37.3 207.9, 39.3 205.6\nQ 41.3 203.3, 45.1 203.3\nQ 48.9 203.3, 50.9 205.6\nQ 52.9 207.9, 52.9 212.0\nQ 52.9 216.2, 50.9 218.5\nQ 48.8 220.9, 45.1 220.9\nQ 41.3 220.9, 39.3 218.5\nQ 37.3 216.2, 37.3 212.0\nM 45.1 219.0\nQ 47.7 219.0, 49.1 217.2\nQ 50.5 215.5, 50.5 212.0\nQ 50.5 208.7, 49.1 207.0\nQ 47.7 205.3, 45.1 205.3\nQ 42.5 205.3, 41.1 207.0\nQ 39.7 208.7, 39.7 212.0\nQ 39.7 215.5, 41.1 217.2\nQ 42.5 219.0, 45.1 219.0\n' fill='#FF0000'/>\n</svg>"
+        ]
       },
       "evidence": [
         {
           "source": "PubChem",
           "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/2244/property/JSON",
           "note": "CID 2244 基础属性",
-          "retrieved": "2026-12-18T07:11:24+00:00"
+          "retrieved": "2026-12-19T16:34:13+00:00"
         },
         {
           "source": "PubChem",
           "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/2244/synonyms/JSON",
           "note": "CID 2244 同义词 737 条",
-          "retrieved": "2026-12-18T07:11:24+00:00"
+          "retrieved": "2026-12-19T16:34:13+00:00"
         },
         {
           "source": "local:rdkit",
           "url": "",
           "note": "canonical/isomeric SMILES、InChI、分子式由 RDKit 计算",
-          "retrieved": "2026-12-18T07:11:24+00:00"
+          "retrieved": "2026-12-19T16:34:13+00:00"
         },
         {
           "source": "PubChem 同义词前缀",
           "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/2244/synonyms/JSON",
           "note": "CHEBI:15365",
-          "retrieved": "2026-12-18T07:11:24+00:00"
+          "retrieved": "2026-12-19T16:34:13+00:00"
         },
         {
           "source": "ChEMBL",
           "url": "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__standard_inchi_key__in=BSYNRYMUTXBXSQ-UHFFFAOYSA-N&only=molecule_chembl_id,pref_name,max_phase",
           "note": "ChEMBL CHEMBL25",
-          "retrieved": "2026-12-18T07:11:24+00:00"
+          "retrieved": "2026-12-19T16:34:13+00:00"
         },
         {
           "source": "RxNorm",
           "url": "https://rxnav.nlm.nih.gov/REST/rxcui.json?name=Aspirin",
           "note": "RxCUI 1191",
-          "retrieved": "2026-12-18T07:11:24+00:00"
+          "retrieved": "2026-12-19T16:34:13+00:00"
         }
       ],
       "warnings": [
         "drugbank_id 无法获取：go.drugbank.com 返回 403，开放数据不能直连（按反幻觉规则留空）"
       ],
       "errors": [],
-      "started_at": "2026-12-18T07:11:14+00:00",
-      "duration_ms": 9574,
+      "started_at": "2026-12-19T16:34:12+00:00",
+      "duration_ms": 295,
       "skipped": false
     },
     {
@@ -404,7 +371,7 @@
           "solubility": {
             "label": "Solubility",
             "value": "less than 1 mg/mL at 73 °F (NTP, 1992)",
-            "unit": "°F",
+            "unit": "mg/mL",
             "basis": "measured",
             "method": "PubChem PUG-View 收录的实验值（原文照录，含温度/条件）",
             "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/2244#section=Solubility"
@@ -452,6 +419,7 @@
           "oral_absorption": {
             "label": "口服吸收（Egan 规则）",
             "value": "很可能良好",
+            "unit": "",
             "basis": "heuristic",
             "method": "Egan：TPSA 63.6 ≤ 131.6 且 logP 1.31 ≤ 5.88",
             "source_url": ""
@@ -459,34 +427,51 @@
           "bbb_penetration": {
             "label": "血脑屏障通透（启发式）",
             "value": "较可能透过",
+            "unit": "",
             "basis": "heuristic",
             "method": "常用经验阈值：TPSA ≤ 90（当前 63.6）、HBD ≤ 3（1）、MW ≤ 450（180.2）、logP ≥ 1（1.3101）",
+            "source_url": ""
+          },
+          "hbd_lipinski": {
+            "label": "氢键给体数（Lipinski 口径）",
+            "value": 1.0,
+            "unit": "",
+            "basis": "predicted",
+            "method": "RDKit Lipinski.NHOHCount（N-H/O-H 键数）",
+            "source_url": ""
+          },
+          "hba_lipinski": {
+            "label": "氢键受体数（Lipinski 口径）",
+            "value": 4.0,
+            "unit": "",
+            "basis": "predicted",
+            "method": "RDKit Lipinski.NOCount（N+O 原子数）",
             "source_url": ""
           }
         },
         "druglikeness": {
           "qed": 0.5501,
           "lipinski": {
-            "name": "Lipinski 五规则",
+            "name": "Lipinski 五规则（pass=零违反；≤1 条违反仍属规则内）",
             "pass": true,
             "violations": 0,
             "failed": [],
             "criteria": [
               "MW 180.2 ≤ 500",
               "logP 1.31 ≤ 5",
-              "HBD 1 ≤ 5",
-              "HBA 3 ≤ 10"
+              "HBD 1 ≤ 5（N-H/O-H，Lipinski 口径）",
+              "HBA 4 ≤ 10（N+O，Lipinski 口径）"
             ],
             "total": 4
           },
           "veber": {
-            "name": "Veber 规则",
+            "name": "Veber 规则（TPSA≤140 或 HBD+HBA≤12）",
             "pass": true,
             "violations": 0,
             "failed": [],
             "criteria": [
               "可旋转键 2 ≤ 10",
-              "TPSA 63.6 ≤ 140 Å²"
+              "TPSA 63.6 ≤ 140 Å² 或 HBD+HBA 4 ≤ 12"
             ],
             "total": 2
           },
@@ -509,9 +494,10 @@
             "criteria": [
               "MW 180.2 在 160–480",
               "logP 1.31 在 -0.4–5.6",
-              "可旋转键 2 ≤ 10"
+              "摩尔折射率 44.7 在 40–130",
+              "总原子数 21 在 20–70"
             ],
-            "total": 3
+            "total": 4
           },
           "muegge": {
             "name": "Muegge 类药性",
@@ -522,12 +508,19 @@
             ],
             "criteria": [
               "MW 180.2 在 200–600",
-              "可旋转键 2 ≤ 15"
+              "logP 1.31 在 -2–5",
+              "TPSA 63.6 ≤ 150",
+              "环数 1 ≤ 7",
+              "碳原子数 9 > 4",
+              "杂原子数 4 > 1",
+              "可旋转键 2 ≤ 15",
+              "HBA 3 ≤ 10",
+              "HBD 1 ≤ 5"
             ],
-            "total": 2
+            "total": 9
           }
         },
-        "druglikeness_conclusion": "满足 Lipinski、Veber、Egan、Ghose；Muegge 违反 1/2（MW 180.2 在 200–600）；QED 0.550（综合类药性中等）。以上均为规则性判断，不代表实际可成药性。",
+        "druglikeness_conclusion": "满足 Lipinski、Veber、Egan、Ghose；Muegge 违反 1/9（MW 180.2 在 200–600）；QED 0.550（综合类药性中等）。以上均为规则性判断，不代表实际可成药性。",
         "ontology": {
           "chebi_ids": [
             "CHEBI:15365"
@@ -1535,9 +1528,7 @@
           "PubChem 3D 是数据源提供的坐标（OEChem 生成），RDKit ETKDG 是本地独立生成，两者 RMSD 用于证明构象合理性，不是精度指标。",
           "芳香键在 visual.bonds 里用 order=4 表示（3Dmol.js 约定）。",
           "官能团标注来源：m2_fallback；m2_fallback 只是 5 类保守兜底，不是 M1 的完整官能团分析。"
-        ],
-        "sdf_text": "2244\n     RDKit          3D\n\n 21 21  0  0  0  0  0  0  0  0999 V2000\n    1.2333    0.5540    0.7792 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.6952   -2.7148   -0.7502 O   0  0  0  0  0  0  0  0  0  0  0  0\n    0.7958   -2.1843    0.8685 O   0  0  0  0  0  0  0  0  0  0  0  0\n    1.7813    0.8105   -1.4821 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.0857    0.6088    0.4403 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.7927   -0.5515    0.1244 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.7288    1.8464    0.4133 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.1426   -0.4741   -0.2184 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.0787    1.9238    0.0706 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.7855    0.7636   -0.2453 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.1409   -1.8536    0.1477 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.1094    0.6715   -0.3113 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.5305    0.5996    0.1635 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.1851    2.7545    0.6593 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.7247   -1.3605   -0.4564 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.5797    2.8872    0.0506 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.8374    0.8238   -0.5090 H   0  0  0  0  0  0  0  0  0  0  0  0\n    3.7290    1.4184    0.8593 H   0  0  0  0  0  0  0  0  0  0  0  0\n    4.2045    0.6969   -0.6924 H   0  0  0  0  0  0  0  0  0  0  0  0\n    3.7105   -0.3659    0.6426 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.2555   -3.5916   -0.7337 H   0  0  0  0  0  0  0  0  0  0  0  0\n  1  5  1  0\n  1 12  1  0\n  2 11  1  0\n  2 21  1  0\n  3 11  2  0\n  4 12  2  0\n  5  6  1  0\n  5  7  2  0\n  6  8  2  0\n  6 11  1  0\n  7  9  1  0\n  7 14  1  0\n  8 10  1  0\n  8 15  1  0\n  9 10  2  0\n  9 16  1  0\n 10 17  1  0\n 12 13  1  0\n 13 18  1  0\n 13 19  1  0\n 13 20  1  0\nM  END\n",
-        "sdf_name": "structure.sdf"
+        ]
       },
       "evidence": [
         {
@@ -3636,46 +3627,458 @@
         },
         "mechanism_chain": [
           {
-            "from": "Aspirin",
-            "relation": "inhibitor",
-            "to": "Cyclooxygenase（PTGS2 / PTGS1）",
-            "source": "ChEMBL mechanism（对蛋白家族的单一断言）",
-            "url": "https://www.ebi.ac.uk/chembl/target_report_card/CHEMBL2094253/",
-            "confidence": "curated",
-            "is_family_edge": true,
-            "derived_from_model": false
+            "from": "ASPIRIN",
+            "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+            "relation": "treats",
+            "to": "toothache",
+            "to_id": "EFO:0010072",
+            "drug_role": "subject",
+            "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:drug-repurposing-hub)",
+            "url": "https://arax.transltr.io/",
+            "provenance_detail": "4 条边属性"
           },
           {
-            "from": "Aspirin",
-            "relation": "inhibitor",
-            "to": "Cyclooxygenase inhibitor（PTGS2 / PTGS1）",
-            "targets": [
-              "PTGS2",
-              "PTGS1"
-            ],
-            "source": "OpenTargets mechanismsOfAction（一行声明 2 个靶点）",
-            "url": "https://platform.opentargets.org/",
-            "confidence": "integrated",
-            "derived_from_model": true,
-            "is_family_edge": true
+            "from": "ASPIRIN",
+            "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+            "relation": "treats",
+            "to": "toothache",
+            "to_id": "EFO:0010072",
+            "drug_role": "subject",
+            "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:drugcentral)",
+            "url": "https://arax.transltr.io/",
+            "provenance_detail": "5 条边属性"
+          },
+          {
+            "from": "ASPIRIN",
+            "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+            "relation": "treats",
+            "to": "Hematuria",
+            "to_id": "HP:0000790",
+            "drug_role": "subject",
+            "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+            "url": "https://arax.transltr.io/",
+            "provenance_detail": "6 条边属性"
+          },
+          {
+            "from": "ASPIRIN",
+            "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+            "relation": "treats",
+            "to": "Premature birth",
+            "to_id": "HP:0001622",
+            "drug_role": "subject",
+            "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+            "url": "https://arax.transltr.io/",
+            "provenance_detail": "6 条边属性"
+          },
+          {
+            "from": "ASPIRIN",
+            "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+            "relation": "treats",
+            "to": "Angina pectoris",
+            "to_id": "HP:0001681",
+            "drug_role": "subject",
+            "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+            "url": "https://arax.transltr.io/",
+            "provenance_detail": "6 条边属性"
+          },
+          {
+            "from": "ASPIRIN",
+            "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+            "relation": "treats",
+            "to": "Angina pectoris",
+            "to_id": "HP:0001681",
+            "drug_role": "subject",
+            "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-drugapprovals)",
+            "url": "https://arax.transltr.io/",
+            "provenance_detail": "7 条边属性"
+          },
+          {
+            "from": "ASPIRIN",
+            "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+            "relation": "treats",
+            "to": "Thromboembolism",
+            "to_id": "HP:0001907",
+            "drug_role": "subject",
+            "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+            "url": "https://arax.transltr.io/",
+            "provenance_detail": "6 条边属性"
+          },
+          {
+            "from": "ASPIRIN",
+            "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+            "relation": "treats",
+            "to": "Fever",
+            "to_id": "HP:0001945",
+            "drug_role": "subject",
+            "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:drug-repurposing-hub)",
+            "url": "https://arax.transltr.io/",
+            "provenance_detail": "4 条边属性"
+          },
+          {
+            "from": "ASPIRIN",
+            "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+            "relation": "treats",
+            "to": "Fever",
+            "to_id": "HP:0001945",
+            "drug_role": "subject",
+            "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+            "url": "https://arax.transltr.io/",
+            "provenance_detail": "6 条边属性"
+          },
+          {
+            "from": "ASPIRIN",
+            "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+            "relation": "treats",
+            "to": "Fever",
+            "to_id": "HP:0001945",
+            "drug_role": "subject",
+            "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-drugapprovals)",
+            "url": "https://arax.transltr.io/",
+            "provenance_detail": "7 条边属性"
+          },
+          {
+            "from": "ASPIRIN",
+            "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+            "relation": "treats",
+            "to": "Gastrointestinal hemorrhage",
+            "to_id": "HP:0002239",
+            "drug_role": "subject",
+            "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+            "url": "https://arax.transltr.io/",
+            "provenance_detail": "6 条边属性"
+          },
+          {
+            "from": "ASPIRIN",
+            "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+            "relation": "treats",
+            "to": "Headache",
+            "to_id": "HP:0002315",
+            "drug_role": "subject",
+            "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:drug-repurposing-hub)",
+            "url": "https://arax.transltr.io/",
+            "provenance_detail": "4 条边属性"
+          },
+          {
+            "from": "ASPIRIN",
+            "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+            "relation": "treats",
+            "to": "Headache",
+            "to_id": "HP:0002315",
+            "drug_role": "subject",
+            "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-drugapprovals)",
+            "url": "https://arax.transltr.io/",
+            "provenance_detail": "7 条边属性"
+          },
+          {
+            "from": "ASPIRIN",
+            "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+            "relation": "treats",
+            "to": "Arthralgia",
+            "to_id": "HP:0002829",
+            "drug_role": "subject",
+            "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:drugcentral)",
+            "url": "https://arax.transltr.io/",
+            "provenance_detail": "5 条边属性"
+          },
+          {
+            "from": "ASPIRIN",
+            "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+            "relation": "treats",
+            "to": "Arthralgia",
+            "to_id": "HP:0002829",
+            "drug_role": "subject",
+            "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-drugapprovals)",
+            "url": "https://arax.transltr.io/",
+            "provenance_detail": "7 条边属性"
+          },
+          {
+            "from": "ASPIRIN",
+            "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+            "relation": "treats",
+            "to": "Myalgia",
+            "to_id": "HP:0003326",
+            "drug_role": "subject",
+            "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:drug-repurposing-hub)",
+            "url": "https://arax.transltr.io/",
+            "provenance_detail": "4 条边属性"
+          },
+          {
+            "from": "ASPIRIN",
+            "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+            "relation": "treats",
+            "to": "Back pain",
+            "to_id": "HP:0003418",
+            "drug_role": "subject",
+            "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:drugcentral)",
+            "url": "https://arax.transltr.io/",
+            "provenance_detail": "5 条边属性"
+          },
+          {
+            "from": "ASPIRIN",
+            "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+            "relation": "treats",
+            "to": "Vascular calcification",
+            "to_id": "HP:0004934",
+            "drug_role": "subject",
+            "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+            "url": "https://arax.transltr.io/",
+            "provenance_detail": "6 条边属性"
+          },
+          {
+            "from": "ASPIRIN",
+            "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+            "relation": "treats",
+            "to": "Neoplasm of the gastrointestinal tract",
+            "to_id": "HP:0007378",
+            "drug_role": "subject",
+            "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+            "url": "https://arax.transltr.io/",
+            "provenance_detail": "6 条边属性"
+          },
+          {
+            "from": "ASPIRIN",
+            "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+            "relation": "treats",
+            "to": "Aspirin-induced asthma",
+            "to_id": "HP:0012042",
+            "drug_role": "subject",
+            "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+            "url": "https://arax.transltr.io/",
+            "provenance_detail": "6 条边属性"
+          },
+          {
+            "from": "ASPIRIN",
+            "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+            "relation": "treats",
+            "to": "Pain",
+            "to_id": "HP:0012531",
+            "drug_role": "subject",
+            "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:drugcentral)",
+            "url": "https://arax.transltr.io/",
+            "provenance_detail": "5 条边属性"
+          },
+          {
+            "from": "ASPIRIN",
+            "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+            "relation": "treats",
+            "to": "Pain",
+            "to_id": "HP:0012531",
+            "drug_role": "subject",
+            "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:ttd)",
+            "url": "https://arax.transltr.io/",
+            "provenance_detail": "5 条边属性"
+          },
+          {
+            "from": "ASPIRIN",
+            "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+            "relation": "treats",
+            "to": "Moderate albuminuria",
+            "to_id": "HP:0012594",
+            "drug_role": "subject",
+            "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+            "url": "https://arax.transltr.io/",
+            "provenance_detail": "6 条边属性"
+          },
+          {
+            "from": "ASPIRIN",
+            "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+            "relation": "treats",
+            "to": "Chills",
+            "to_id": "HP:0025143",
+            "drug_role": "subject",
+            "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-drugapprovals)",
+            "url": "https://arax.transltr.io/",
+            "provenance_detail": "7 条边属性"
+          },
+          {
+            "from": "ASPIRIN",
+            "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+            "relation": "treats",
+            "to": "Airway hyperresponsiveness",
+            "to_id": "HP:0032933",
+            "drug_role": "subject",
+            "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+            "url": "https://arax.transltr.io/",
+            "provenance_detail": "6 条边属性"
+          },
+          {
+            "from": "ASPIRIN",
+            "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+            "relation": "treats",
+            "to": "Pelvic pain",
+            "to_id": "HP:0034267",
+            "drug_role": "subject",
+            "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+            "url": "https://arax.transltr.io/",
+            "provenance_detail": "6 条边属性"
+          },
+          {
+            "from": "ASPIRIN",
+            "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+            "relation": "treats",
+            "to": "Rest limb pain",
+            "to_id": "HP:6000627",
+            "drug_role": "subject",
+            "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+            "url": "https://arax.transltr.io/",
+            "provenance_detail": "6 条边属性"
+          },
+          {
+            "from": "ASPIRIN",
+            "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+            "relation": "treats",
+            "to": "arterial disorder",
+            "to_id": "MONDO:0000473",
+            "drug_role": "subject",
+            "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-drugapprovals)",
+            "url": "https://arax.transltr.io/",
+            "provenance_detail": "7 条边属性"
+          },
+          {
+            "from": "ASPIRIN",
+            "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+            "relation": "treats",
+            "to": "pain agnosia",
+            "to_id": "MONDO:0000675",
+            "drug_role": "subject",
+            "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-drugapprovals)",
+            "url": "https://arax.transltr.io/",
+            "provenance_detail": "7 条边属性"
+          },
+          {
+            "from": "ASPIRIN",
+            "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+            "relation": "treats",
+            "to": "abdominal obesity-metabolic syndrome",
+            "to_id": "MONDO:0000816",
+            "drug_role": "subject",
+            "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+            "url": "https://arax.transltr.io/",
+            "provenance_detail": "6 条边属性"
+          },
+          {
+            "from": "ASPIRIN",
+            "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+            "relation": "treats",
+            "to": "thrombotic disease",
+            "to_id": "MONDO:0000831",
+            "drug_role": "subject",
+            "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+            "url": "https://arax.transltr.io/",
+            "provenance_detail": "6 条边属性"
+          },
+          {
+            "from": "ASPIRIN",
+            "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+            "relation": "treats",
+            "to": "tonsillitis",
+            "to_id": "MONDO:0001039",
+            "drug_role": "subject",
+            "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+            "url": "https://arax.transltr.io/",
+            "provenance_detail": "6 条边属性"
+          },
+          {
+            "from": "ASPIRIN",
+            "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+            "relation": "treats",
+            "to": "Chagas disease",
+            "to_id": "MONDO:0001444",
+            "drug_role": "subject",
+            "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+            "url": "https://arax.transltr.io/",
+            "provenance_detail": "6 条边属性"
+          },
+          {
+            "from": "ASPIRIN",
+            "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+            "relation": "treats",
+            "to": "rectal disorder",
+            "to_id": "MONDO:0001593",
+            "drug_role": "subject",
+            "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+            "url": "https://arax.transltr.io/",
+            "provenance_detail": "6 条边属性"
+          },
+          {
+            "from": "ASPIRIN",
+            "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+            "relation": "treats",
+            "to": "carotid stenosis",
+            "to_id": "MONDO:0001612",
+            "drug_role": "subject",
+            "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+            "url": "https://arax.transltr.io/",
+            "provenance_detail": "6 条边属性"
+          },
+          {
+            "from": "ASPIRIN",
+            "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+            "relation": "treats",
+            "to": "dementia",
+            "to_id": "MONDO:0001627",
+            "drug_role": "subject",
+            "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+            "url": "https://arax.transltr.io/",
+            "provenance_detail": "6 条边属性"
+          },
+          {
+            "from": "ASPIRIN",
+            "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+            "relation": "treats",
+            "to": "pharyngitis",
+            "to_id": "MONDO:0002258",
+            "drug_role": "subject",
+            "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+            "url": "https://arax.transltr.io/",
+            "provenance_detail": "6 条边属性"
+          },
+          {
+            "from": "ASPIRIN",
+            "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+            "relation": "treats",
+            "to": "pharyngitis",
+            "to_id": "MONDO:0002258",
+            "drug_role": "subject",
+            "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-drugapprovals)",
+            "url": "https://arax.transltr.io/",
+            "provenance_detail": "7 条边属性"
+          },
+          {
+            "from": "ASPIRIN",
+            "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+            "relation": "treats",
+            "to": "arteriosclerosis disorder",
+            "to_id": "MONDO:0002277",
+            "drug_role": "subject",
+            "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+            "url": "https://arax.transltr.io/",
+            "provenance_detail": "6 条边属性"
+          },
+          {
+            "from": "ASPIRIN",
+            "from_id": "CHEMBL.COMPOUND:CHEMBL25",
+            "relation": "treats",
+            "to": "cerebral infarction",
+            "to_id": "MONDO:0002679",
+            "drug_role": "subject",
+            "source": "RTX-KG2 via ARAX (infores:dogpark-tier0, infores:multiomics-clinicaltrials)",
+            "url": "https://arax.transltr.io/",
+            "provenance_detail": "6 条边属性"
           }
         ],
-        "kg_source": "OpenTargets + ChEMBL（降级，RTX-KG2/ARAX 服务端报错）",
+        "kg_source": "RTX-KG2 via ARAX（CHEMBL.COMPOUND:CHEMBL25）",
         "curies_tried": [
           "CHEMBL.COMPOUND:CHEMBL25",
           "PUBCHEM.COMPOUND:2244",
           "RXCUI:1191"
         ],
         "arax_diagnosis": {
-          "reachable": false,
-          "attempts": [
-            "CHEMBL.COMPOUND:CHEMBL25: HTTP 404：<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\"> <html><head> <title>404 Not Found</title> </head><body> <h1>Not Found</h1> <p>The requested URL was not found on this server.</p> <hr> <address>Apach",
-            "PUBCHEM.COMPOUND:2244: HTTP 404：<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\"> <html><head> <title>404 Not Found</title> </head><body> <h1>Not Found</h1> <p>The requested URL was not found on this server.</p> <hr> <address>Apach",
-            "RXCUI:1191: HTTP 404：<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\"> <html><head> <title>404 Not Found</title> </head><body> <h1>Not Found</h1> <p>The requested URL was not found on this server.</p> <hr> <address>Apach"
-          ],
+          "reachable": true,
+          "attempts": [],
           "status": null
         },
-        "working_curie": "",
+        "working_curie": "CHEMBL.COMPOUND:CHEMBL25",
         "side_effects": {
           "from_labels": [
             {
@@ -3739,6 +4142,9 @@
               "source": "DailyMed SPL"
             }
           ],
+          "from_kg_edges": {
+            "treats": 40
+          },
           "from_faers": [
             {
               "term": "gastrointestinal haemorrhage",
@@ -4245,7 +4651,7 @@
           "targets_conf": "med",
           "targets_conf_basis": "ChEMBL 仅 1 条机制记录",
           "mechanism_conf": "med",
-          "mechanism_conf_basis": "机制来自 ChEMBL/OpenTargets 的直接记录（非图推理）；其中 1 条由一次多靶点声明派生",
+          "mechanism_conf_basis": "40 条边来自知识图谱查询（图谱本身含噪声）",
           "side_effect_conf": "med",
           "side_effect_conf_basis": "说明书列明 + OpenTargets 统计学显著的不良事件",
           "basis": "置信度按证据类型粗分（curated > integrated > 图谱推断），不给百分比：本工具没有做校准，百分数会是假精确"
@@ -4253,10 +4659,10 @@
         "mechanism_note": "",
         "notes": [
           "副作用分三类互不合并：说明书列明 / 不良事件计数 / 机制延伸候选",
-          "本报告的不良事件来自 OpenTargets 对 FAERS 的统计学显著性筛选，既不是原始全量计数，也不是发生率",
+          "不良事件同时保留两个来源：OpenTargets 基于 FAERS 的统计学显著筛选结果，以及 openFDA FAERS 的原始上报计数；两者口径不同，不可互相比较",
           "机理链每条边都来自某次真实响应的节点与断言；一次声明多个靶点时标注 derived_from_model 并以家族/多靶点形式呈现",
           "靶点区分单一蛋白与蛋白家族：家族靶点（如 COX = PTGS1+PTGS2）并列展示全部成员，不取单一基因代表",
-          "亲和力按靶点分组统计，只汇总本靶点、同标准类型与同单位的记录，不跨靶点求中位数"
+          "亲和力按靶点、类型、单位和物种分组统计；仅精确关系值纳入点估计，家族靶点额外给出同一 component 映射的成员靶点活性"
         ]
       },
       "evidence": [
@@ -4264,62 +4670,52 @@
           "source": "ChEMBL",
           "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL25/",
           "note": "1 条机制记录，PTGS2 + PTGS1",
-          "retrieved": "2026-12-19T15:17:06+00:00"
+          "retrieved": "2026-12-20T05:07:32+00:00"
         },
         {
           "source": "ChEMBL",
           "url": "https://www.ebi.ac.uk/chembl/api/data/activity.json",
           "note": "精确靶点活性汇总：1/1 个机制靶点有对应记录；另映射到 2 个家族成员靶点（共 620 条原始记录）",
-          "retrieved": "2026-12-19T15:17:06+00:00"
+          "retrieved": "2026-12-20T05:07:32+00:00"
         },
         {
           "source": "UniProt",
           "url": "https://www.uniprot.org/uniprotkb/A8K802/entry",
           "note": "Lipid metabolism; prostaglandin biosynthesis",
-          "retrieved": "2026-12-19T15:17:06+00:00"
+          "retrieved": "2026-12-20T05:07:32+00:00"
         },
         {
           "source": "OpenTargets",
           "url": "https://platform.opentargets.org/drug/CHEMBL25",
           "note": "ASPIRIN",
-          "retrieved": "2026-12-19T15:17:06+00:00"
+          "retrieved": "2026-12-20T05:07:32+00:00"
         },
         {
           "source": "RTX-KG2 / ARAX",
-          "url": "https://arax.ncats.io/",
-          "note": "探针失败：CHEMBL.COMPOUND:CHEMBL25: HTTP 404：<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\"> <html><head> <title>404 Not Found</title> </head><body> <h1>Not Found</h1> <p>The requested URL was not found on this server.</p> <hr> <address>Apach",
-          "retrieved": "2026-12-19T15:17:09+00:00"
-        },
-        {
-          "source": "RTX-KG2 / ARAX",
-          "url": "https://arax.ncats.io/",
-          "note": "探针失败：PUBCHEM.COMPOUND:2244: HTTP 404：<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\"> <html><head> <title>404 Not Found</title> </head><body> <h1>Not Found</h1> <p>The requested URL was not found on this server.</p> <hr> <address>Apach",
-          "retrieved": "2026-12-19T15:17:09+00:00"
+          "url": "https://arax.transltr.io/",
+          "note": "40 条图谱边",
+          "retrieved": "2026-12-20T05:08:10+00:00"
         },
         {
           "source": "OpenTargets",
           "url": "https://platform.opentargets.org/",
           "note": "20 条统计学显著的不良事件",
-          "retrieved": "2026-12-19T15:17:09+00:00"
+          "retrieved": "2026-12-20T05:08:10+00:00"
         },
         {
           "source": "OpenTargets",
           "url": "https://platform.opentargets.org/drug/CHEMBL25",
           "note": "184 条适应症证据",
-          "retrieved": "2026-12-19T15:17:09+00:00"
+          "retrieved": "2026-12-20T05:08:10+00:00"
         }
       ],
       "warnings": [
         "部分靶点是蛋白家族/复合体而非单一基因（Cyclooxygenase(PTGS2/PTGS1)），已按成员并列展示，不取单一基因代表",
-        "592 条 ChEMBL 活性记录未纳入机制靶点汇总：包括其他靶点、非蛋白目标、跨物种未映射记录或非精确关系值；已排除，避免误标为精确靶点亲和力",
-        "ARAX 探针失败：CHEMBL.COMPOUND:CHEMBL25: HTTP 404：<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\"> <html><head> <title>404 Not Found</title> </head><body> <h1>Not Found</h1> <p>The requested URL was not found on this server.</p> <hr> <address>Apach",
-        "ARAX 探针失败：PUBCHEM.COMPOUND:2244: HTTP 404：<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\"> <html><head> <title>404 Not Found</title> </head><body> <h1>Not Found</h1> <p>The requested URL was not found on this server.</p> <hr> <address>Apach",
-        "ARAX 探针失败：RXCUI:1191: HTTP 404：<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\"> <html><head> <title>404 Not Found</title> </head><body> <h1>Not Found</h1> <p>The requested URL was not found on this server.</p> <hr> <address>Apach",
-        "RTX-KG2/ARAX 不可用，机理链降级：改用 OpenTargets + ChEMBL 证据，不构造未经证实的通路"
+        "592 条 ChEMBL 活性记录未纳入机制靶点汇总：包括其他靶点、非蛋白目标、跨物种未映射记录或非精确关系值；已排除，避免误标为精确靶点亲和力"
       ],
       "errors": [],
-      "started_at": "2026-12-19T15:17:06+00:00",
-      "duration_ms": 3127,
+      "started_at": "2026-12-20T05:07:32+00:00",
+      "duration_ms": 38359,
       "skipped": false
     },
     {
@@ -4369,31 +4765,31 @@
           }
         ],
         "sizes": {
-          "html": 240158,
-          "pdf": 302849,
-          "run_json": 194282
+          "html": 251128,
+          "pdf": 301594,
+          "run_json": 198642
         },
         "pdf_fallback": "",
-        "note": "HTML 自包含；3D 视图需联网加载 3Dmol.js，其余全部内嵌"
+        "note": "HTML 自包含；3D 视图需联网加载 3Dmol.js（CDN），其余全部内嵌"
       },
       "evidence": [
         {
           "source": "local:biopredict",
           "url": "",
           "note": "本步在本地汇总已有步骤，未请求外部数据",
-          "retrieved": "2026-12-19T15:23:56+00:00"
+          "retrieved": "2026-12-20T05:08:40+00:00"
         },
         {
           "source": "local:biopredict.report",
           "url": "",
           "note": "生成 report.html 与 report.pdf",
-          "retrieved": "2026-12-19T15:23:57+00:00"
+          "retrieved": "2026-12-20T05:08:41+00:00"
         }
       ],
       "warnings": [],
       "errors": [],
-      "started_at": "2026-12-19T15:23:56+00:00",
-      "duration_ms": 759,
+      "started_at": "2026-12-20T05:08:40+00:00",
+      "duration_ms": 826,
       "skipped": false
     }
   ]

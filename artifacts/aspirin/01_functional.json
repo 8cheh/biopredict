@@ -217,7 +217,7 @@
       "solubility": {
         "label": "Solubility",
         "value": "less than 1 mg/mL at 73 °F (NTP, 1992)",
-        "unit": "°F",
+        "unit": "mg/mL",
         "basis": "measured",
         "method": "PubChem PUG-View 收录的实验值（原文照录，含温度/条件）",
         "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/2244#section=Solubility"
@@ -265,6 +265,7 @@
       "oral_absorption": {
         "label": "口服吸收（Egan 规则）",
         "value": "很可能良好",
+        "unit": "",
         "basis": "heuristic",
         "method": "Egan：TPSA 63.6 ≤ 131.6 且 logP 1.31 ≤ 5.88",
         "source_url": ""
@@ -272,34 +273,51 @@
       "bbb_penetration": {
         "label": "血脑屏障通透（启发式）",
         "value": "较可能透过",
+        "unit": "",
         "basis": "heuristic",
         "method": "常用经验阈值：TPSA ≤ 90（当前 63.6）、HBD ≤ 3（1）、MW ≤ 450（180.2）、logP ≥ 1（1.3101）",
+        "source_url": ""
+      },
+      "hbd_lipinski": {
+        "label": "氢键给体数（Lipinski 口径）",
+        "value": 1.0,
+        "unit": "",
+        "basis": "predicted",
+        "method": "RDKit Lipinski.NHOHCount（N-H/O-H 键数）",
+        "source_url": ""
+      },
+      "hba_lipinski": {
+        "label": "氢键受体数（Lipinski 口径）",
+        "value": 4.0,
+        "unit": "",
+        "basis": "predicted",
+        "method": "RDKit Lipinski.NOCount（N+O 原子数）",
         "source_url": ""
       }
     },
     "druglikeness": {
       "qed": 0.5501,
       "lipinski": {
-        "name": "Lipinski 五规则",
+        "name": "Lipinski 五规则（pass=零违反；≤1 条违反仍属规则内）",
         "pass": true,
         "violations": 0,
         "failed": [],
         "criteria": [
           "MW 180.2 ≤ 500",
           "logP 1.31 ≤ 5",
-          "HBD 1 ≤ 5",
-          "HBA 3 ≤ 10"
+          "HBD 1 ≤ 5（N-H/O-H，Lipinski 口径）",
+          "HBA 4 ≤ 10（N+O，Lipinski 口径）"
         ],
         "total": 4
       },
       "veber": {
-        "name": "Veber 规则",
+        "name": "Veber 规则（TPSA≤140 或 HBD+HBA≤12）",
         "pass": true,
         "violations": 0,
         "failed": [],
         "criteria": [
           "可旋转键 2 ≤ 10",
-          "TPSA 63.6 ≤ 140 Å²"
+          "TPSA 63.6 ≤ 140 Å² 或 HBD+HBA 4 ≤ 12"
         ],
         "total": 2
       },
@@ -322,9 +340,10 @@
         "criteria": [
           "MW 180.2 在 160–480",
           "logP 1.31 在 -0.4–5.6",
-          "可旋转键 2 ≤ 10"
+          "摩尔折射率 44.7 在 40–130",
+          "总原子数 21 在 20–70"
         ],
-        "total": 3
+        "total": 4
       },
       "muegge": {
         "name": "Muegge 类药性",
@@ -335,12 +354,19 @@
         ],
         "criteria": [
           "MW 180.2 在 200–600",
-          "可旋转键 2 ≤ 15"
+          "logP 1.31 在 -2–5",
+          "TPSA 63.6 ≤ 150",
+          "环数 1 ≤ 7",
+          "碳原子数 9 > 4",
+          "杂原子数 4 > 1",
+          "可旋转键 2 ≤ 15",
+          "HBA 3 ≤ 10",
+          "HBD 1 ≤ 5"
         ],
-        "total": 2
+        "total": 9
       }
     },
-    "druglikeness_conclusion": "满足 Lipinski、Veber、Egan、Ghose；Muegge 违反 1/2（MW 180.2 在 200–600）；QED 0.550（综合类药性中等）。以上均为规则性判断，不代表实际可成药性。",
+    "druglikeness_conclusion": "满足 Lipinski、Veber、Egan、Ghose；Muegge 违反 1/9（MW 180.2 在 200–600）；QED 0.550（综合类药性中等）。以上均为规则性判断，不代表实际可成药性。",
     "ontology": {
       "chebi_ids": [
         "CHEBI:15365"

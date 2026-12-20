@@ -320,7 +320,7 @@
     var pane = '<div class="viewer-pane">' +
       '<div id="viewer3d" class="viewer3d"></div>' +
       '<div id="viewer-fallback" class="viewer-fallback">' +
-      '<div class="fb-note">3D 视图需要联网加载 3Dmol.js，当前不可用。</div>' +
+      '<div class="fb-note">3D 视图需要 3Dmol.js，当前不可用。</div>' +
       '<div class="fb-note">结构数据已随本页保存，可下载 structure.pdb 用本地软件查看。</div>' +
       '</div>' +
       '<div class="view-controls no-print">' +
@@ -558,7 +558,14 @@
               'font-size:12.4px"><div>' + esc(s.zh || '') + '</div>' +
               '<div class="src-line" style="margin-top:3px">原文：' + esc(s.source_en || '') +
               (s.template ? '　·　模板 ' + esc(s.template) : '') +
-              (typeof s.source_index === 'number' ? '　·　原文第 ' + (s.source_index + 1) + ' 句' : '') +
+              (function () {
+                var idxs = Array.isArray(s.source_indices) && s.source_indices.length
+                  ? s.source_indices
+                  : (typeof s.source_index === 'number' ? [s.source_index] : [])
+                return idxs.length
+                  ? '　·　原文第 ' + idxs.map(function (i) { return i + 1 }).join('、') + ' 句'
+                  : ''
+              })() +
               '</div></div>'
           }).join('')
           h += '<details style="margin-top:6px"><summary style="cursor:pointer;font-size:11.8px;' +
@@ -726,8 +733,8 @@
       var detail = attempts.length
         ? esc(String(attempts[0]).slice(0, 200)) : ''
       return '<div class="notice warn" style="margin-top:8px"><b>ARAX/RTX-KG2 未使用</b>：' +
-        '服务端故障（HTTP ' + esc(num(ad.status, 0)) + '，KeyError infores:rtx-kg2，' +
-        '是服务端问题不是查询写错）。机理链已降级为 OpenTargets + ChEMBL 直接机制记录' +
+        '查询失败（' + (has(ad.status) ? 'HTTP ' + esc(num(ad.status, 0)) + '，' : '') +
+        '是服务端或网络问题，不是查询写错）。机理链已降级为 OpenTargets + ChEMBL 直接机制记录' +
         (attempts.length > 1 ? '；探测 ' + attempts.length + ' 次' : '') + '。' +
         (detail ? '<div class="src-line" style="margin:4px 0 0">' + detail + '…</div>' : '') +
         '</div>'
@@ -875,7 +882,7 @@
         var html = '<div class="chain">' +
           '<div class="chain-node"><div class="n-name">' + esc(g.from) + '</div></div>' +
           '<div class="chain-edge"><span class="e-label">' + esc(g.relation) + '</span>' +
-          (g.tos[0].confidence ? '<span class="e-conf">' + esc(g.tos[0].confidence) + '</span>' : '') +
+          (g.tos[0].provenance_detail ? '<span class="e-conf">' + esc(g.tos[0].provenance_detail) + '</span>' : '') +
           '</div>' +
           '<div class="chain-col">' + g.tos.map(function (e) {
             return '<div class="chain-node">' +
@@ -1036,7 +1043,8 @@
     if (d.sections && d.sections.length) {
       body += srcLine('章节：' + d.sections.map(function (s) { return esc(s.title || s) }).join(' · '))
     }
-    body += srcLine('本控制台可直接离线打开；仅 3D 视图需要联网加载 3Dmol.js，其余内容全部内嵌。' +
+    body += srcLine('本控制台可直接离线打开；3D 视图优先使用内嵌的 3Dmol 库，' +
+      '没有时从 CDN 加载，其余内容全部内嵌。' +
       '打印或导出 PDF 时，浏览器会先自动把六个步骤全部展开再出纸（打印专用视图），' +
       '不必逐页切换。')
     return card('导出与产物', body)
