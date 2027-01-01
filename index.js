@@ -12,7 +12,7 @@
  * pharmacology. This file only shells out to it and shapes the answers, so the
  * science can be tested and re-run without DSH.
  */
-import { spawn } from 'node:child_process'
+import { spawn, spawnSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -20,7 +20,34 @@ import { createRequire } from 'node:module'
 
 const ROOT = dirname(fileURLToPath(import.meta.url))
 const PY_ROOT = join(ROOT, 'python')
-const VENV_PY = join(ROOT, '.venv', 'Scripts', 'python.exe')
+export function venvPythonPath(root = ROOT, platform = process.platform) {
+  return platform === 'win32'
+    ? join(root, '.venv', 'Scripts', 'python.exe')
+    : join(root, '.venv', 'bin', 'python')
+}
+
+function hasRequiredDeps(pythonCmd) {
+  const probe = spawnSync(pythonCmd, ['-c', 'import rdkit, reportlab, requests'], {
+    encoding: 'utf8',
+    timeout: 15_000,
+    windowsHide: true,
+  })
+  return !probe.error && probe.status === 0
+}
+
+export function resolvePython({ root = ROOT, platform = process.platform, checkImport = hasRequiredDeps } = {}) {
+  const venvPy = venvPythonPath(root, platform)
+  if (existsSync(venvPy)) {
+    return { python: venvPy, source: 'venv' }
+  }
+  const candidates = platform === 'win32' ? ['python', 'python3'] : ['python3', 'python']
+  for (const cmd of candidates) {
+    if (checkImport(cmd)) {
+      return { python: cmd, source: 'system' }
+    }
+  }
+  return null
+}
 const SKILL = readFileSync(join(ROOT, 'skills', 'biopredict', 'SKILL.md'), 'utf8')
 const VERSION = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).version
 
@@ -82,7 +109,7 @@ export async function hostImport(specifier, anchors) {
  * tempfile module fail during any pip/venv work.
  */
 function runPython(args, { cwd = ROOT, timeoutMs = 600_000, signal } = {}) {
-  const python = existsSync(VENV_PY) ? VENV_PY : 'python'
+  const python = resolvePython()?.python || venvPythonPath()
   const env = {
     ...process.env,
     PYTHONPATH: PY_ROOT,
@@ -128,7 +155,7 @@ function runPython(args, { cwd = ROOT, timeoutMs = 600_000, signal } = {}) {
       if (settled) return
       settled = true
       clearTimeout(timer)
-      reject(new Error(`无法启动 Python：${error.message}。请确认 ${VENV_PY} 存在。`))
+      reject(new Error(`无法启动 Python：${error.message}。请确认 ${python} 存在。`))
     })
     child.on('close', code => {
       if (settled) return
@@ -226,15 +253,19 @@ function summarise(run, outDir) {
 }
 
 /** Check the runtime before spending minutes on a pipeline run. */
-function preflight() {
+export function preflight({ root = ROOT, platform = process.platform, checkImport = hasRequiredDeps } = {}) {
   const problems = []
-  if (!existsSync(VENV_PY)) {
+  const resolved = resolvePython({ root, platform, checkImport })
+  if (!resolved) {
+    const venvPy = venvPythonPath(root, platform)
+    const relVenvPy = platform === 'win32' ? '.venv\\Scripts\\python.exe' : '.venv/bin/python'
+    const pyCmd = platform === 'win32' ? 'python' : 'python3'
     problems.push(
-      `缺少 Python 环境：${VENV_PY}。\n`
+      `缺少 Python 环境：${venvPy}（且系统 Python 未安装 rdkit / reportlab / requests）。\n`
       + '  修复：在插件根目录执行\n'
-      + '    python -m venv .venv\n'
-      + '    .venv\\Scripts\\python.exe -m pip install rdkit reportlab requests\n'
-      + '  （本机可用 uv 更快：uv pip install --python .venv\\Scripts\\python.exe rdkit reportlab requests）',
+      + `    ${pyCmd} -m venv .venv\n`
+      + `    ${relVenvPy} -m pip install rdkit reportlab requests\n`
+      + `  （本机可用 uv 更快：uv pip install --python ${relVenvPy} rdkit reportlab requests）`,
     )
   }
   return problems
@@ -319,7 +350,8 @@ export async function apply(ctx) {
           const probe = await runPython(['-c', 'import rdkit, reportlab, requests;'
             + 'print("rdkit", rdkit.__version__);'
             + 'print("reportlab", reportlab.Version)'], { timeoutMs: 60_000, signal: exec.signal })
-          return `环境正常。\n插件版本 ${VERSION}\nPython ${VENV_PY}\n${probe.stdout.trim()}\n`
+          const activePy = resolvePython()?.python || venvPythonPath()
+          return `环境正常。\n插件版本 ${VERSION}\nPython ${activePy}\n${probe.stdout.trim()}\n`
             + `工作目录 ${ROOT}`
         }
 
